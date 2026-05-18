@@ -19,8 +19,9 @@ class SocialAccountAdapter(DefaultSocialAccountAdapter):
         return user
 
     def save_user(self, request, sociallogin, form=None):
+        is_new = not sociallogin.is_existing
         user = super().save_user(request, sociallogin, form)
-        if sociallogin.account.provider == 'google' and user.email:
+        if is_new and sociallogin.account.provider == 'google' and user.email:
             try:
                 body = render_to_string('accounts/welcome_google_email.txt', {
                     'domain': settings.SITE_DOMAIN,

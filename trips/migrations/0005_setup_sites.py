@@ -7,6 +7,7 @@ def setup_sites(apps, schema_editor):
     Site = apps.get_model('sites', 'Site')
     Site.objects.update_or_create(id=1, defaults={'domain': 'localhost:8000', 'name': 'PokeTrip local'})
     Site.objects.update_or_create(id=2, defaults={'domain': 'poketrip.es', 'name': 'PokeTrip'})
+    Site.objects.update_or_create(id=3, defaults={'domain': '127.0.0.1:8000', 'name': 'PokeTrip 127'})
 
 
 class Migration(migrations.Migration):
