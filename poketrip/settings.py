@@ -161,6 +161,7 @@ ACCOUNT_LOGIN_METHODS = {'email'}
 SOCIALACCOUNT_EMAIL_REQUIRED = False
 SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
 SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
+SOCIALACCOUNT_ADAPTER = 'accounts.adapters.SocialAccountAdapter'
 
 # Email — usa Resend HTTP API si hay API key, si no imprime en consola (desarrollo)
 RESEND_API_KEY = config('RESEND_API_KEY', default='')

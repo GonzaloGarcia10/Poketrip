@@ -1,0 +1,7 @@
+Hola {{ username }},
+
+Tu cuenta en PokeTrip ya está lista. Empieza creando tu primer viaje y organiza todo en un solo lugar: itinerario, gastos, reservas y documentos.
+
+Entra en {{ protocol }}://{{ domain }} y comienza a planificar.
+
+— El equipo de PokeTrip

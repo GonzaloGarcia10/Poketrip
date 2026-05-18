@@ -1,0 +1,7 @@
+Hola,
+
+Te has registrado en PokeTrip con tu cuenta de Google. Ya puedes empezar a planificar tu próximo viaje: crea un viaje, añade el itinerario, controla los gastos y comparte con quien quieras.
+
+Entra en {{ protocol }}://{{ domain }}
+
+— El equipo de PokeTrip

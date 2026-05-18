@@ -1,0 +1,38 @@
+import uuid
+from allauth.socialaccount.adapter import DefaultSocialAccountAdapter
+from django.core.mail import send_mail
+from django.template.loader import render_to_string
+from django.conf import settings
+
+
+class SocialAccountAdapter(DefaultSocialAccountAdapter):
+
+    def is_auto_signup_allowed(self, request, sociallogin):
+        return True
+
+    def populate_user(self, request, sociallogin, data):
+        user = super().populate_user(request, sociallogin, data)
+        if not user.username:
+            email = data.get('email', '')
+            base = email.split('@')[0] if email else 'user'
+            user.username = f"{base}_{uuid.uuid4().hex[:6]}"
+        return user
+
+    def save_user(self, request, sociallogin, form=None):
+        user = super().save_user(request, sociallogin, form)
+        if sociallogin.account.provider == 'google' and user.email:
+            try:
+                body = render_to_string('accounts/welcome_google_email.txt', {
+                    'domain': settings.SITE_DOMAIN,
+                    'protocol': settings.SITE_PROTOCOL,
+                })
+                send_mail(
+                    subject='Ya formas parte de PokeTrip 🌍',
+                    message=body,
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    recipient_list=[user.email],
+                    fail_silently=True,
+                )
+            except Exception:
+                pass
+        return user
