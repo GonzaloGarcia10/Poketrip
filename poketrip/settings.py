@@ -185,6 +185,9 @@ OPENAI_API_KEY = config('OPENAI_API_KEY', default='')
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+# Permitir que los archivos media se puedan previsualizar en iframe desde el mismo origen
+X_FRAME_OPTIONS = 'SAMEORIGIN'
+
 # Seguridad en producción (HTTPS)
 if not DEBUG:
     SESSION_COOKIE_SECURE = True
@@ -196,7 +199,6 @@ if not DEBUG:
     SECURE_CONTENT_TYPE_NOSNIFF = True
     SECURE_REFERRER_POLICY = 'same-origin'
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
-    X_FRAME_OPTIONS = 'DENY'
 
 LOGGING = {
     'version': 1,

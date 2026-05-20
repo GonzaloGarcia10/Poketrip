@@ -45,6 +45,12 @@
           <span class="doc-item__meta">{{ doc.uploaded_by.username }} &nbsp;·&nbsp; {{ doc.uploaded_at|date:"d/m/Y" }}</span>
         </div>
         <div class="doc-item__actions">
+          <!-- Previsualizar -->
+          <button type="button" class="doc-action" title="Previsualizar"
+            onclick="previewDoc('{{ doc.file.url }}', '{{ doc.name }}', '{{ doc.mime_type }}')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <!-- Descargar -->
           <a href="{{ doc.file.url }}" download class="doc-action" title="Descargar">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           </a>
@@ -95,8 +101,58 @@
 </div>
 {% endblock %}
 
+<!-- Preview Modal -->
+{% block modals %}
+<div class="preview-modal" id="preview-modal" style="display:none;">
+  <div class="preview-modal__backdrop" onclick="closePreview()"></div>
+  <div class="preview-modal__box">
+    <div class="preview-modal__header">
+      <span id="preview-title"></span>
+      <button class="preview-modal__close" onclick="closePreview()" title="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="preview-modal__body" id="preview-body"></div>
+  </div>
+</div>
+{% endblock modals %}
+
 {% block extra_js %}
 <script>
+  function previewDoc(url, name, mime) {
+    const modal = document.getElementById('preview-modal');
+    const body = document.getElementById('preview-body');
+    document.getElementById('preview-title').textContent = name;
+    body.innerHTML = '';
+
+    if (mime && mime.startsWith('image/')) {
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = name;
+      img.style.cssText = 'max-width:100%;max-height:70vh;display:block;margin:auto;border-radius:8px;';
+      body.appendChild(img);
+    } else if (mime === 'application/pdf') {
+      const iframe = document.createElement('iframe');
+      iframe.src = url;
+      iframe.style.cssText = 'width:100%;height:70vh;border:none;border-radius:4px;';
+      body.appendChild(iframe);
+    } else {
+      body.innerHTML = '<p style="text-align:center;color:#aaa;padding:40px 0;">Vista previa no disponible para este tipo de archivo.</p>';
+    }
+
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePreview() {
+    document.getElementById('preview-modal').style.display = 'none';
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closePreview();
+  });
+
   const dropzone = document.getElementById('dropzone');
   const fileInput = document.getElementById('file-input');
   const filenameLabel = document.getElementById('filename-label');
