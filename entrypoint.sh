@@ -1,4 +1,5 @@
 #!/bin/sh
+# entrypoint de Railway y Docker
 set -e
 
 PORT="${PORT:-8000}"
