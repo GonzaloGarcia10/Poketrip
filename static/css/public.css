@@ -298,6 +298,29 @@ ul, ol { list-style: none; }
 .pk-footer__nav a { font-size: 0.88rem; font-weight: 600; color: var(--pk-ink-soft); }
 .pk-footer__nav a:hover { color: var(--pk-ink); }
 
+/* Cookie banner */
+.pk-cookie-banner {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(640px, calc(100% - 32px));
+  background: #ffffff;
+  border: 1px solid var(--pk-line);
+  border-radius: var(--pk-radius);
+  box-shadow: var(--pk-shadow-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  z-index: 900;
+  flex-wrap: wrap;
+}
+.pk-cookie-banner[hidden] { display: none; }
+.pk-cookie-banner__text { font-size: 0.9rem; color: var(--pk-ink-soft); flex: 1; }
+.pk-cookie-banner__text a { color: var(--pk-accent); text-decoration: underline; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
   .pk-overview__grid { grid-template-columns: 1fr; gap: 20px; }

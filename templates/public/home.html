@@ -314,9 +314,31 @@
     <nav class="pk-footer__nav">
       <a href="{% url 'login' %}">Iniciar sesión</a>
       <a href="{% url 'register' %}">Crear cuenta</a>
+      <a href="{% url 'cookie_policy' %}">Política de cookies</a>
     </nav>
   </div>
 </footer>
 
+<!-- Banner de cookies -->
+<div id="cookie-banner" class="pk-cookie-banner" role="dialog" aria-label="Aviso de cookies" hidden>
+  <p class="pk-cookie-banner__text">
+    Usamos cookies técnicas necesarias para el funcionamiento del sitio. No hay cookies de seguimiento ni publicidad.
+    <a href="{% url 'cookie_policy' %}">Más información</a>
+  </p>
+  <button class="pk-btn pk-btn--primary pk-btn--sm" id="cookie-accept">Entendido</button>
+</div>
+
+<script>
+  (function () {
+    var banner = document.getElementById('cookie-banner');
+    if (!localStorage.getItem('cookies_accepted')) {
+      banner.removeAttribute('hidden');
+    }
+    document.getElementById('cookie-accept').addEventListener('click', function () {
+      localStorage.setItem('cookies_accepted', '1');
+      banner.setAttribute('hidden', '');
+    });
+  })();
+</script>
 </body>
 </html>

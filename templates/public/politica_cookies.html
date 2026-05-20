@@ -1,0 +1,157 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de cookies · PokeTrip</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/public.css' %}">
+  <style>
+    .pk-legal { max-width: 740px; margin: 0 auto; padding: 64px 20px 80px; }
+    .pk-legal h1 { font-size: 2rem; font-weight: 700; margin-bottom: 8px; }
+    .pk-legal .pk-legal__meta { color: var(--pk-ink-soft); font-size: 0.9rem; margin-bottom: 40px; }
+    .pk-legal h2 { font-size: 1.15rem; font-weight: 700; margin: 36px 0 10px; }
+    .pk-legal p { color: var(--pk-ink-soft); margin-bottom: 14px; line-height: 1.7; }
+    .pk-legal table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.9rem; }
+    .pk-legal th, .pk-legal td { text-align: left; padding: 10px 14px; border: 1px solid var(--pk-line); }
+    .pk-legal th { background: var(--pk-accent-soft); font-weight: 600; color: var(--pk-ink); }
+    .pk-legal td { color: var(--pk-ink-soft); }
+    .pk-back { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; color: var(--pk-accent); margin-bottom: 32px; }
+    .pk-back:hover { text-decoration: underline; }
+  </style>
+</head>
+<body class="pk">
+
+<header class="pk-header">
+  <div class="pk-container pk-header__inner">
+    <a href="{% url 'home' %}" class="pk-logo">
+      <span class="pk-logo__mark">P</span>
+      <span class="pk-logo__text">PokeTrip</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <div class="pk-legal">
+    <a href="{% url 'home' %}" class="pk-back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+      Volver al inicio
+    </a>
+
+    <h1>Política de cookies</h1>
+    <p class="pk-legal__meta">Última actualización: mayo de 2026</p>
+
+    <p>
+      Esta política explica qué cookies utiliza PokeTrip (<strong>https://poketrip.es</strong>),
+      para qué sirven y cómo puedes gestionarlas. Al continuar navegando por el sitio,
+      aceptas el uso de las cookies descritas a continuación.
+    </p>
+
+    <h2>¿Qué es una cookie?</h2>
+    <p>
+      Una cookie es un pequeño archivo de texto que un sitio web almacena en tu navegador
+      cuando lo visitas. Las cookies permiten que el sitio recuerde tus acciones y preferencias
+      durante un tiempo, para que no tengas que volver a indicarlas cada vez que regreses
+      o navegues entre páginas.
+    </p>
+
+    <h2>¿Qué cookies utiliza PokeTrip?</h2>
+    <p>
+      PokeTrip usa exclusivamente cookies técnicas estrictamente necesarias para el
+      funcionamiento de la aplicación. No utiliza cookies de seguimiento, publicidad,
+      análisis de terceros ni redes sociales.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Tipo</th>
+          <th>Duración</th>
+          <th>Finalidad</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>sessionid</code></td>
+          <td>Técnica necesaria</td>
+          <td>2 semanas (o hasta cerrar sesión)</td>
+          <td>
+            Identifica tu sesión activa en la aplicación. Sin esta cookie no es posible
+            mantener la sesión iniciada entre páginas.
+          </td>
+        </tr>
+        <tr>
+          <td><code>csrftoken</code></td>
+          <td>Técnica necesaria</td>
+          <td>1 año</td>
+          <td>
+            Protege todos los formularios del sitio frente a ataques de falsificación de
+            petición en sitios cruzados (CSRF). Es obligatoria para garantizar la seguridad.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Almacenamiento local (localStorage)</h2>
+    <p>
+      Además de las cookies anteriores, PokeTrip utiliza el almacenamiento local del
+      navegador (<code>localStorage</code>) para guardar tu preferencia de aceptación
+      del aviso de cookies. Este dato no abandona tu dispositivo ni se envía a ningún servidor.
+    </p>
+
+    <h2>Cookies de terceros</h2>
+    <p>
+      PokeTrip no incluye servicios de analítica, publicidad ni widgets sociales que
+      generen cookies de terceros. Si en el futuro se incorporara algún servicio de este
+      tipo, esta política se actualizará antes de su activación.
+    </p>
+
+    <h2>¿Cómo puedes gestionar o eliminar las cookies?</h2>
+    <p>
+      Puedes configurar tu navegador para bloquear o eliminar cookies en cualquier momento.
+      Ten en cuenta que si deshabilitas <code>sessionid</code> o <code>csrftoken</code>,
+      la aplicación no funcionará correctamente y no podrás iniciar sesión.
+    </p>
+    <p>Instrucciones por navegador:</p>
+    <ul style="margin: 0 0 14px 20px; color: var(--pk-ink-soft); line-height: 1.8; list-style: disc;">
+      <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer" style="color:var(--pk-accent)">Google Chrome</a></li>
+      <li><a href="https://support.mozilla.org/es/kb/cookies-informacion-que-los-sitios-web-guardan-en-" target="_blank" rel="noopener noreferrer" style="color:var(--pk-accent)">Mozilla Firefox</a></li>
+      <li><a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer" style="color:var(--pk-accent)">Safari</a></li>
+      <li><a href="https://support.microsoft.com/es-es/microsoft-edge/eliminar-las-cookies-en-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener noreferrer" style="color:var(--pk-accent)">Microsoft Edge</a></li>
+    </ul>
+
+    <h2>Base legal</h2>
+    <p>
+      El uso de las cookies técnicas descritas se ampara en el interés legítimo del titular
+      del sitio y en la necesidad de prestar el servicio solicitado por el usuario,
+      de conformidad con el artículo 22.2 de la Ley 34/2002 de Servicios de la Sociedad
+      de la Información (LSSI) y el Reglamento (UE) 2016/679 (RGPD).
+    </p>
+
+    <h2>Contacto</h2>
+    <p>
+      Si tienes alguna duda sobre esta política, puedes contactar con el responsable del
+      sitio a través de la dirección
+      <a href="mailto:admin@poketrip.es" style="color:var(--pk-accent)">admin@poketrip.es</a>.
+    </p>
+  </div>
+</main>
+
+<footer class="pk-footer">
+  <div class="pk-container pk-footer__inner">
+    <div class="pk-footer__brand">
+      <span class="pk-logo__mark">P</span>
+      <span>PokeTrip</span>
+    </div>
+    <p class="pk-footer__text">© {% now "Y" %} PokeTrip · Proyecto TFG · Hecho con Django</p>
+    <nav class="pk-footer__nav">
+      <a href="{% url 'cookie_policy' %}">Política de cookies</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

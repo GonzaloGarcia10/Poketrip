@@ -31,5 +31,26 @@
 
 {% block extra_js %}{% endblock %}
 <script src="{% static 'js/forms.js' %}"></script>
+
+<!-- Banner de cookies -->
+<div id="cookie-banner" class="pk-cookie-banner" role="dialog" aria-label="Aviso de cookies" hidden>
+  <p class="pk-cookie-banner__text">
+    Usamos cookies técnicas necesarias para el funcionamiento del sitio.
+    <a href="{% url 'cookie_policy' %}">Política de cookies</a>
+  </p>
+  <button class="pk-cookie-banner__btn" id="cookie-accept">Entendido</button>
+</div>
+<script>
+  (function () {
+    var banner = document.getElementById('cookie-banner');
+    if (!localStorage.getItem('cookies_accepted')) {
+      banner.removeAttribute('hidden');
+    }
+    document.getElementById('cookie-accept').addEventListener('click', function () {
+      localStorage.setItem('cookies_accepted', '1');
+      banner.setAttribute('hidden', '');
+    });
+  })();
+</script>
 </body>
 </html>
