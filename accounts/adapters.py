@@ -22,6 +22,7 @@ class SocialAccountAdapter(DefaultSocialAccountAdapter):
         is_new = not sociallogin.is_existing
         user = super().save_user(request, sociallogin, form)
         if is_new and sociallogin.account.provider == 'google' and user.email:
+            _accept_pending_invites(user)
             try:
                 body = render_to_string('accounts/welcome_google_email.txt', {
                     'domain': settings.SITE_DOMAIN,
@@ -37,3 +38,16 @@ class SocialAccountAdapter(DefaultSocialAccountAdapter):
             except Exception:
                 pass
         return user
+
+    def pre_social_login(self, request, sociallogin):
+        if sociallogin.is_existing:
+            _accept_pending_invites(sociallogin.user)
+
+
+def _accept_pending_invites(user):
+    from trips.models import TripMembership
+    pending = TripMembership.objects.filter(invited_email=user.email, status='pending')
+    for membership in pending:
+        membership.user = user
+        membership.status = 'accepted'
+        membership.save()

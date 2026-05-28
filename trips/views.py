@@ -611,7 +611,6 @@ def trip_accept_invite(request, token):
         return redirect('login')
 
     if not request.user.is_authenticated:
-        request.session['pending_invite_token'] = token
         return redirect(f'/accounts/login/?next=/trips/invite/{token}/accept/')
 
     if membership.trip.owner == request.user:

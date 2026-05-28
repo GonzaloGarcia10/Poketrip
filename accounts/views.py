@@ -8,6 +8,15 @@ from django.conf import settings
 from .forms import RegisterForm, ProfileForm
 
 
+def _accept_pending_invites(user):
+    from trips.models import TripMembership
+    pending = TripMembership.objects.filter(invited_email=user.email, status='pending')
+    for membership in pending:
+        membership.user = user
+        membership.status = 'accepted'
+        membership.save()
+
+
 def _send_welcome_email(email, username, template):
     domain = settings.SITE_DOMAIN
     protocol = settings.SITE_PROTOCOL
@@ -28,17 +37,19 @@ def _send_welcome_email(email, username, template):
 def register(request):
     if request.user.is_authenticated:
         return redirect('dashboard')
+    next_url = request.GET.get('next') or request.POST.get('next', '')
     if request.method == 'POST':
         form = RegisterForm(request.POST)
         if form.is_valid():
             user = form.save()
             login(request, user, backend='django.contrib.auth.backends.ModelBackend')
             _send_welcome_email(user.email, user.username, 'accounts/welcome_email.txt')
+            _accept_pending_invites(user)
             messages.success(request, f'Bienvenido, {user.username}!')
-            return redirect('dashboard')
+            return redirect(next_url or 'dashboard')
     else:
         form = RegisterForm()
-    return render(request, 'accounts/register.html', {'form': form})
+    return render(request, 'accounts/register.html', {'form': form, 'next': next_url})
 
 
 @login_required
