@@ -6,7 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light">
     <title>{% block title %}PokeTrip · Planifica tu viaje{% endblock %} — PokeTrip</title>
+    <meta name="description" content="{% block meta_description %}PokeTrip: planifica tu viaje completo con itinerario por días, gastos, reservas, documentos y asistente IA. Gratis y online.{% endblock %}">
     <meta name="robots" content="noindex, nofollow">
+    {% block canonical %}{% endblock %}
+    {% block og_tags %}{% endblock %}
     <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
     <link rel="stylesheet" href="{% static 'css/global.css' %}">
     {% block extra_css %}{% endblock %}
