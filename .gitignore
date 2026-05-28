@@ -166,6 +166,7 @@ env.bak/
 venv.bak/
 .env.local
 .env.*.local
+.agents/skills
 
 # Spyder project settings
 .spyderproject
