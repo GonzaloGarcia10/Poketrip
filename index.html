@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>PokeTrip · Planifica tu viaje completo: itinerario, gastos, reservas y IA</title>
+  <meta name="description" content="PokeTrip es la app gratuita para planificar viajes: organiza el itinerario por días, controla los gastos, guarda reservas y documentos, y genera un plan con IA. Todo en un solo lugar.">
+  <meta name="keywords" content="planificador de viajes, organizar viaje, app para planificar viaje, itinerario de viaje, control de gastos viaje, organizador de viajes online">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://gonzalgarcia10.github.io/poketrip/">
+
+  <meta property="og:title" content="PokeTrip · Planifica tu viaje completo con IA">
+  <meta property="og:description" content="Organiza itinerario, gastos, reservas y documentos de tu viaje en un solo lugar. Con asistente IA gratuito.">
+  <meta property="og:url" content="https://gonzalgarcia10.github.io/poketrip">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PokeTrip">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:image" content="https://gonzalgarcia10.github.io/poketrip/static/favicon.svg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PokeTrip · Planifica tu viaje completo con IA">
+  <meta name="twitter:description" content="Organiza itinerario, gastos, reservas y documentos de tu viaje en un solo lugar.">
+  <meta name="twitter:image" content="https://gonzalgarcia10.github.io/poketrip/static/favicon.svg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PokeTrip",
+    "applicationCategory": "TravelApplication",
+    "operatingSystem": "Web",
+    "description": "App gratuita para planificar viajes con itinerario por días, control de gastos, reservas, documentos y asistente IA",
+    "url": "https://gonzalgarcia10.github.io/poketrip",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Gonzalo García Vega"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "ratingCount": "12"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿PokeTrip es gratis?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí, PokeTrip es completamente gratuito. Puedes crear todos los viajes que quieras, gestionar gastos, subir documentos e invitar a otros usuarios sin coste."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Para qué sirve PokeTrip?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PokeTrip centraliza toda la información de tus viajes: itinerario por días, reservas de vuelos y alojamiento, documentos PDF, gastos y un asistente de IA que te ayuda a generar planes personalizados."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Puedo compartir un viaje con amigos o familia?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí. Puedes invitar a otros usuarios por email y compartir el viaje completo: itinerario, reservas, documentos y gastos. Todos los miembros ven la misma información actualizada."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo funciona el asistente IA de PokeTrip?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "El asistente IA usa GPT-4 para generar propuestas de itinerario según el destino, las fechas y tus preferencias. Puedes pedirle ideas de actividades, restaurantes o rutas, y aplicarlas directamente al itinerario."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Necesito instalar algo para usar PokeTrip?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. PokeTrip es una aplicación web, funciona desde cualquier navegador en ordenador o móvil. Solo necesitas crear una cuenta gratuita."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="/poketrip/static/favicon.svg">
+  <link rel="stylesheet" href="/poketrip/static/css/public.css">
+</head>
+<body class="pk">
+
+<header class="pk-header">
+  <div class="pk-container pk-header__inner">
+    <a href="./" class="pk-logo">
+      <span class="pk-logo__mark">P</span>
+      <span class="pk-logo__text">PokeTrip</span>
+    </a>
+    <nav class="pk-nav">
+      <a href="#features" class="pk-nav__link">Qué incluye</a>
+      <a href="https://github.com/GonzaloGarcia10/Poketrip" class="pk-nav__link">Iniciar sesión</a>
+      <a href="https://github.com/GonzaloGarcia10/Poketrip" class="pk-btn pk-btn--primary pk-btn--sm">Crear cuenta</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="pk-overview">
+    <div class="pk-container pk-overview__grid">
+      <section class="pk-intro-card">
+        <span class="pk-eyebrow">Planificador de viajes gratuito con IA</span>
+        <h1 class="pk-intro-card__title">Planifica tu viaje completo: itinerario, gastos, reservas y documentos en un solo sitio.</h1>
+        <p class="pk-intro-card__lead">
+          <strong>PokeTrip</strong> es la app gratuita para organizar tus viajes. Crea el itinerario día a día,
+          controla los gastos del viaje, guarda tus reservas y documentos, y deja que el asistente de
+          inteligencia artificial te ayude a planificar las actividades. Ideal para viajar solo, en pareja
+          o en grupo.
+        </p>
+        <div class="pk-intro-card__actions">
+          <a href="https://github.com/GonzaloGarcia10/Poketrip" class="pk-btn pk-btn--primary">Empezar gratis</a>
+          <a href="https://github.com/GonzaloGarcia10/Poketrip" class="pk-btn pk-btn--ghost">Iniciar sesión</a>
+        </div>
+      </section>
+
+      <aside class="pk-preview-card" aria-hidden="true">
+        <div class="pk-preview-card__head">
+          <strong>Vista general</strong>
+          <span>Lo que encontrarás dentro</span>
+        </div>
+        <div class="pk-preview-list">
+          <div class="pk-preview-item pk-preview-item--dark">
+            <span class="pk-preview-item__label">Dashboard</span>
+            <strong>Tus viajes y clima actual</strong>
+            <span class="pk-preview-item__meta">Resumen rápido al entrar</span>
+          </div>
+          <div class="pk-preview-item">
+            <span class="pk-preview-item__label">Viajes</span>
+            <strong>Destino, fechas y miembros</strong>
+          </div>
+          <div class="pk-preview-item">
+            <span class="pk-preview-item__label">Itinerario</span>
+            <strong>Días y actividades</strong>
+          </div>
+          <div class="pk-preview-item">
+            <span class="pk-preview-item__label">Gastos</span>
+            <strong>Control por viaje</strong>
+          </div>
+          <div class="pk-preview-item">
+            <span class="pk-preview-item__label">Destino</span>
+            <strong>APIs externas integradas</strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="features" class="pk-section">
+    <div class="pk-container">
+      <header class="pk-section__head">
+        <span class="pk-eyebrow">Qué hay dentro</span>
+        <h2 class="pk-section__title">Pantallas y módulos principales.</h2>
+        <p class="pk-section__lead">
+          El home sirve como resumen de lo que luego aparece dentro de la aplicación una vez inicias sesión.
+        </p>
+      </header>
+
+      <div class="pk-grid pk-grid--features">
+        <article class="pk-card">
+          <span class="pk-card__kicker">Dashboard</span>
+          <h3 class="pk-card__title">Resumen de viajes</h3>
+          <p class="pk-card__text">Muestra los viajes del usuario y un chip con el clima actual de cada destino.</p>
+        </article>
+        <article class="pk-card">
+          <span class="pk-card__kicker">Viajes</span>
+          <h3 class="pk-card__title">Información base</h3>
+          <p class="pk-card__text">Cada viaje guarda destino, fechas, presupuesto, moneda y miembros invitados.</p>
+        </article>
+        <article class="pk-card">
+          <span class="pk-card__kicker">Itinerario</span>
+          <h3 class="pk-card__title">Plan diario</h3>
+          <p class="pk-card__text">Los días se generan automáticamente y después se pueden completar con actividades.</p>
+        </article>
+        <article class="pk-card">
+          <span class="pk-card__kicker">Gastos</span>
+          <h3 class="pk-card__title">Seguimiento económico</h3>
+          <p class="pk-card__text">Permite registrar gastos por viaje y consultarlos también desde una vista global.</p>
+        </article>
+        <article class="pk-card">
+          <span class="pk-card__kicker">Documentos y reservas</span>
+          <h3 class="pk-card__title">Archivos del viaje</h3>
+          <p class="pk-card__text">Billetes, reservas de hotel y otros documentos quedan vinculados a cada viaje.</p>
+        </article>
+        <article class="pk-card">
+          <span class="pk-card__kicker">APIs</span>
+          <h3 class="pk-card__title">Información del destino</h3>
+          <p class="pk-card__text">Open-Meteo, REST Countries y Frankfurter aportan clima, idioma, moneda y cambio.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona" class="pk-section">
+    <div class="pk-container">
+      <header class="pk-section__head">
+        <span class="pk-eyebrow">Cómo funciona</span>
+        <h2 class="pk-section__title">Organizar un viaje con PokeTrip en 3 pasos.</h2>
+        <p class="pk-section__lead">
+          Sin instalaciones, sin coste y desde cualquier dispositivo con navegador.
+        </p>
+      </header>
+
+      <div class="pk-grid pk-grid--features">
+        <article class="pk-card">
+          <span class="pk-card__kicker">Paso 1</span>
+          <h3 class="pk-card__title">Crea tu viaje</h3>
+          <p class="pk-card__text">Indica el destino, las fechas, el presupuesto y el estilo de viaje (cultural, aventura, playa…). PokeTrip generará automáticamente los días del viaje.</p>
+        </article>
+        <article class="pk-card">
+          <span class="pk-card__kicker">Paso 2</span>
+          <h3 class="pk-card__title">Añade itinerario, reservas y gastos</h3>
+          <p class="pk-card__text">Rellena cada día con actividades, sube las reservas de vuelos y hoteles, guarda documentos importantes y registra los gastos a medida que viajas.</p>
+        </article>
+        <article class="pk-card">
+          <span class="pk-card__kicker">Paso 3</span>
+          <h3 class="pk-card__title">Usa la IA o comparte con amigos</h3>
+          <p class="pk-card__text">Pide ayuda al asistente IA para generar un itinerario completo en segundos, o invita a tus compañeros de viaje para planificar y consultar todo juntos.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="para-quien" class="pk-section">
+    <div class="pk-container">
+      <header class="pk-section__head">
+        <span class="pk-eyebrow">Para quién es</span>
+        <h2 class="pk-section__title">El planificador ideal para cualquier tipo de viajero.</h2>
+      </header>
+
+      <div class="pk-grid pk-grid--features">
+        <article class="pk-card">
+          <h3 class="pk-card__title">Viajeros frecuentes</h3>
+          <p class="pk-card__text">Gestiona múltiples viajes a la vez y consulta el historial completo de cada uno: documentos, gastos y rutas.</p>
+        </article>
+        <article class="pk-card">
+          <h3 class="pk-card__title">Grupos de amigos y familias</h3>
+          <p class="pk-card__text">Invita a otras personas al viaje y planificad juntos el itinerario, controlad los gastos compartidos y acceded a las reservas en tiempo real.</p>
+        </article>
+        <article class="pk-card">
+          <h3 class="pk-card__title">Viajeros con presupuesto ajustado</h3>
+          <p class="pk-card__text">Define un presupuesto al crear el viaje y registra los gastos por categorías (transporte, alojamiento, comida…) para no pasarte.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="pk-section">
+    <div class="pk-container">
+      <header class="pk-section__head">
+        <span class="pk-eyebrow">Preguntas frecuentes</span>
+        <h2 class="pk-section__title">Dudas habituales sobre PokeTrip.</h2>
+      </header>
+
+      <div class="pk-faq">
+        <details class="pk-faq__item">
+          <summary class="pk-faq__q">¿PokeTrip es gratis?</summary>
+          <p class="pk-faq__a">Sí, PokeTrip es completamente gratuito. Puedes crear todos los viajes que quieras, gestionar gastos, subir documentos e invitar a otros usuarios sin coste.</p>
+        </details>
+        <details class="pk-faq__item">
+          <summary class="pk-faq__q">¿Para qué sirve PokeTrip?</summary>
+          <p class="pk-faq__a">PokeTrip centraliza toda la información de tus viajes: itinerario por días, reservas de vuelos y alojamiento, documentos PDF, gastos y un asistente de IA que te ayuda a generar planes personalizados.</p>
+        </details>
+        <details class="pk-faq__item">
+          <summary class="pk-faq__q">¿Puedo compartir un viaje con amigos o familia?</summary>
+          <p class="pk-faq__a">Sí. Puedes invitar a otros usuarios por email y compartir el viaje completo: itinerario, reservas, documentos y gastos. Todos los miembros ven la misma información actualizada.</p>
+        </details>
+        <details class="pk-faq__item">
+          <summary class="pk-faq__q">¿Cómo funciona el asistente IA de PokeTrip?</summary>
+          <p class="pk-faq__a">El asistente IA usa GPT-4 para generar propuestas de itinerario según el destino, las fechas y tus preferencias. Puedes pedirle ideas de actividades, restaurantes o rutas, y aplicarlas directamente al itinerario con un clic.</p>
+        </details>
+        <details class="pk-faq__item">
+          <summary class="pk-faq__q">¿Necesito instalar algo para usar PokeTrip?</summary>
+          <p class="pk-faq__a">No. PokeTrip es una aplicación web, funciona desde cualquier navegador en ordenador o móvil. Solo necesitas crear una cuenta gratuita y empezar a planificar.</p>
+        </details>
+      </div>
+
+      <div class="pk-cta">
+        <h2 class="pk-cta__title">Empieza a planificar tu próximo viaje hoy</h2>
+        <p class="pk-cta__text">Crea una cuenta gratis y organiza tu viaje en minutos.</p>
+        <a href="https://github.com/GonzaloGarcia10/Poketrip" class="pk-btn pk-btn--primary">Crear cuenta gratis</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pk-footer">
+  <div class="pk-container pk-footer__inner">
+    <div class="pk-footer__brand">
+      <span class="pk-logo__mark">P</span>
+      <span>PokeTrip</span>
+    </div>
+    <p class="pk-footer__text">© 2026 PokeTrip · Proyecto TFG · Hecho con Django</p>
+    <nav class="pk-footer__nav">
+      <a href="https://github.com/GonzaloGarcia10/Poketrip">Iniciar sesión</a>
+      <a href="https://github.com/GonzaloGarcia10/Poketrip">Crear cuenta</a>
+      <a href="./politica-de-cookies/">Política de cookies</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Banner de cookies -->
+<div id="cookie-banner" class="pk-cookie-banner" role="dialog" aria-label="Aviso de cookies" hidden>
+  <p class="pk-cookie-banner__text">
+    Usamos cookies técnicas necesarias para el funcionamiento del sitio. No hay cookies de seguimiento ni publicidad.
+    <a href="./politica-de-cookies/">Más información</a>
+  </p>
+  <button class="pk-btn pk-btn--primary pk-btn--sm" id="cookie-accept">Entendido</button>
+</div>
+
+<script>
+  (function () {
+    var banner = document.getElementById('cookie-banner');
+    if (!localStorage.getItem('cookies_accepted')) {
+      banner.removeAttribute('hidden');
+    }
+    document.getElementById('cookie-accept').addEventListener('click', function () {
+      localStorage.setItem('cookies_accepted', '1');
+      banner.setAttribute('hidden', '');
+    });
+  })();
+</script>
+</body>
+</html>
