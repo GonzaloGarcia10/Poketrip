@@ -239,6 +239,43 @@ Archivos relevantes del despliegue:
 - `docker-compose.yml`: orquestación de servicios.
 - `nginx.conf`: configuración de proxy inverso cuando se usa Nginx en contenedores.
 
+## Publicación en GitHub Pages
+
+La versión pública del sitio (página de inicio y política de cookies) está publicada en GitHub Pages:
+
+<https://gonzalgarcia10.github.io/poketrip/>
+
+GitHub Pages solo sirve archivos estáticos, por lo que esta versión no incluye el
+backend Django (login, viajes, gastos ni IA); los botones de "Iniciar sesión" y
+"Crear cuenta" apuntan al repositorio.
+
+El sitio estático se genera desde las plantillas reales del proyecto, así no se
+desincroniza de la app:
+
+```bash
+python scripts/build_gh_pages.py
+```
+
+El resultado se crea en `dist/`. Para actualizar la web:
+
+```bash
+# Genera el sitio estático (crea dist/)
+python scripts/build_gh_pages.py
+
+# Copia el contenido a la rama gh-pages y lo publica
+git worktree add --detach /tmp/poketrip-pages gh-pages
+rsync -a --delete dist/ /tmp/poketrip-pages/
+git -C /tmp/poketrip-pages add -A
+git -C /tmp/poketrip-pages commit -m "Actualizar sitio estático de GitHub Pages"
+git -C /tmp/poketrip-pages push
+git worktree remove /tmp/poketrip-pages
+```
+
+El sitio se refresca en unos minutos en la misma URL.
+
+Configuración única ya aplicada: GitHub → Settings → Pages → Source:
+*Deploy from a branch* → rama `gh-pages` / carpeta `(root)`.
+
 ## Estructura del proyecto
 
 ```text
