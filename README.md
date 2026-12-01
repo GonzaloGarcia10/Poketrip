@@ -243,7 +243,7 @@ Archivos relevantes del despliegue:
 
 La versión pública del sitio (página de inicio y política de cookies) está publicada en GitHub Pages:
 
-<https://gonzalgarcia10.github.io/Poketrip/>
+<https://GonzaloGarcia10.github.io/Poketrip/>
 
 GitHub Pages solo sirve archivos estáticos, por lo que esta versión no incluye el
 backend Django (login, viajes, gastos ni IA); los botones de "Iniciar sesión" y

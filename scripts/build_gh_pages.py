@@ -25,9 +25,10 @@ from django.conf import settings
 BASE_DIR = Path(__file__).resolve().parent.parent
 DIST_DIR = BASE_DIR / 'dist'
 
-# URL pública del sitio en GitHub Pages (página de proyecto; el prefijo debe
-# coincidir exactamente en mayúsculas con el nombre del repo).
-SITE_URL = 'https://gonzalgarcia10.github.io/Poketrip'
+# URL pública del sitio en GitHub Pages. IMPORTANTE: GitHub Pages distingue
+# mayúsculas de minúsculas en el host *y* en el prefijo (nombre del repo), así
+# que hay que mantener exactamente "GonzaloGarcia10" (CamelCase) y "Poketrip".
+SITE_URL = 'https://GonzaloGarcia10.github.io/Poketrip'
 # A donde apuntan los botones de login/registro (no hay backend en Pages).
 APP_URL = 'https://github.com/GonzaloGarcia10/Poketrip'
 # Dominio antiguo del sitio, que se sustituye por la URL de GitHub Pages.
