@@ -25,8 +25,9 @@ from django.conf import settings
 BASE_DIR = Path(__file__).resolve().parent.parent
 DIST_DIR = BASE_DIR / 'dist'
 
-# URL pública del sitio en GitHub Pages (página de proyecto).
-SITE_URL = 'https://gonzalgarcia10.github.io/poketrip'
+# URL pública del sitio en GitHub Pages (página de proyecto; el prefijo debe
+# coincidir exactamente en mayúsculas con el nombre del repo).
+SITE_URL = 'https://gonzalgarcia10.github.io/Poketrip'
 # A donde apuntan los botones de login/registro (no hay backend en Pages).
 APP_URL = 'https://github.com/GonzaloGarcia10/Poketrip'
 # Dominio antiguo del sitio, que se sustituye por la URL de GitHub Pages.
@@ -48,8 +49,8 @@ settings.configure(
             'APP_DIRS': True,
         },
     ],
-    # El sitio se publica bajo /poketrip/, así que los estáticos usan ese prefijo.
-    STATIC_URL='/poketrip/static/',
+    # El sitio se publica bajo /Poketrip/, así que los estáticos usan ese prefijo.
+    STATIC_URL='/Poketrip/static/',
     STATICFILES_DIRS=[BASE_DIR / 'static'],
 )
 django.setup()
@@ -82,8 +83,8 @@ def adapt_urls(html: str, depth: int = 0) -> str:
     html = html.replace(f'{LEGACY_DOMAIN}/', f'{SITE_URL}/')
     html = html.replace(LEGACY_DOMAIN, SITE_URL)
     # og:image y twitter:image combinan el dominio con {% static %}, lo que
-    # produce un doble prefijo /poketrip/poketrip; se corrige aquí.
-    html = html.replace(f'{SITE_URL}/poketrip/static/', f'{SITE_URL}/static/')
+    # produce un doble prefijo /Poketrip/Poketrip; se corrige aquí.
+    html = html.replace(f'{SITE_URL}/Poketrip/static/', f'{SITE_URL}/static/')
 
     return html
 
@@ -96,14 +97,14 @@ def _404() -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Página no encontrada · PokeTrip</title>
   <meta name="robots" content="noindex">
-  <link rel="icon" type="image/svg+xml" href="/poketrip/static/favicon.svg">
-  <link rel="stylesheet" href="/poketrip/static/css/public.css">
+  <link rel="icon" type="image/svg+xml" href="/Poketrip/static/favicon.svg">
+  <link rel="stylesheet" href="/Poketrip/static/css/public.css">
 </head>
 <body class="pk">
   <main style="min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;">
     <h1 style="font-size: 3rem; font-weight: 800; margin-bottom: 8px;">404</h1>
     <p style="margin-bottom: 24px;">La página que buscas no existe.</p>
-    <a href="/poketrip/" class="pk-btn pk-btn--primary">Volver al inicio</a>
+    <a href="/Poketrip/" class="pk-btn pk-btn--primary">Volver al inicio</a>
   </main>
 </body>
 </html>
