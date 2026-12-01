@@ -276,6 +276,38 @@ El sitio se refresca en unos minutos en la misma URL.
 Configuración única ya aplicada: GitHub → Settings → Pages → Source:
 *Deploy from a branch* → rama `gh-pages` / carpeta `(root)`.
 
+> **Importante:** GitHub Pages distingue mayúsculas y minúsculas en el
+> subdominio. La URL correcta es <https://GonzaloGarcia10.github.io/Poketrip/>
+> (con `GonzaloGarcia10` en CamelCase); la versión todo en minúsculas devuelve
+> 404.
+
+### App completa (backend) en Railway
+
+La versión de GitHub Pages es solo la parte pública. Para tener la aplicación
+funcionando al completo (registro, login, viajes, gastos, IA…) hay que desplegar
+el backend Django en Railway:
+
+```bash
+railway login               # autentica en el navegador
+sh scripts/deploy_railway.sh
+```
+
+El script crea el proyecto, añade PostgreSQL, configura las variables de
+entorno desde `.env` y despliega. Requiere un plan de Railway activo.
+
+Variables relevantes en producción:
+
+- `DEBUG=False`
+- `ALLOWED_HOSTS=<tu-dominio>.up.railway.app`
+- `SITE_DOMAIN=<tu-dominio>.up.railway.app` y `SITE_PROTOCOL=https`
+- `DATABASE_URL` (la inyecta Railway al añadir PostgreSQL)
+- `SECRET_KEY`, `OPENAI_API_KEY`, `RESEND_API_KEY`, `DEFAULT_FROM_EMAIL`
+
+> `SECURE_SSL_REDIRECT` debe quedarse en `True` en producción: el proyecto ya
+> confía en `X-Forwarded-Proto` (`SECURE_PROXY_SSL_HEADER`), que es la cabecera
+> que envía Railway. Si se quita esa cabecera o se pone `False` con HSTS activo,
+> aparecen bucles de redirección 301 → HTTPS → 301.
+
 ## Estructura del proyecto
 
 ```text

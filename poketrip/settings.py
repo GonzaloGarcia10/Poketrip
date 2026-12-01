@@ -192,13 +192,18 @@ X_FRAME_OPTIONS = 'SAMEORIGIN'
 if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
-    SECURE_SSL_REDIRECT = True
+    # Detrás de un proxy que termina TLS (Railway, Render, Fly, Nginx) la
+    # petición llega por HTTP interno: sin esto Django no sabe que el cliente
+    # ya iba por HTTPS y entra en un bucle de redirecciones 301 -> HTTPS -> 301…
+    # Con SECURE_PROXY_SSL_HEADER Django confía en X-Forwarded-Proto y deja de
+    # redirigir. Se puede desactivar (p. ej. en local) con SECURE_SSL_REDIRECT=false.
+    SECURE_SSL_REDIRECT = config('SECURE_SSL_REDIRECT', cast=bool, default=True)
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
     SECURE_HSTS_SECONDS = 31536000
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
     SECURE_CONTENT_TYPE_NOSNIFF = True
     SECURE_REFERRER_POLICY = 'same-origin'
-    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 LOGGING = {
     'version': 1,
