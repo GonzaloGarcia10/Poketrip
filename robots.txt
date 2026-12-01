@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gonzalgarcia10.github.io/poketrip/sitemap.xml
+Sitemap: https://gonzalgarcia10.github.io/Poketrip/sitemap.xml
