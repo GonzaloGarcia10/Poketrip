@@ -2671,3 +2671,62 @@ img { display: block; max-width: 100%; }
     .trip-card__cover { height: 112px; }
     .trip-detail__banner { height: 150px; }
 }
+
+/* ── Crear/editar viaje: página ancha con hero y rejilla ── */
+.form-page--trip { max-width: 860px; }
+
+.form-hero { margin-bottom: 26px; }
+
+.form-hero__kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+}
+
+.form-hero__title {
+    font-family: var(--font-display, inherit);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--black);
+    margin: 0 0 8px;
+}
+
+.form-hero__text {
+    color: var(--gray-500, #6b7280);
+    font-size: 0.95rem;
+    max-width: 52ch;
+    margin: 0;
+}
+
+.form-card--trip { padding: 36px 40px 40px; }
+
+.trip-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 22px;
+}
+
+.trip-form .form-field--wide,
+.trip-form .form-actions--trip { grid-column: 1 / -1; }
+
+.trip-form .form-input,
+.trip-form .form-field select {
+    padding: 12px 15px;
+    font-size: 0.95rem;
+}
+
+.form-actions--trip { margin-top: 18px; }
+
+.btn-primary--lg, .btn-secondary--lg {
+    padding: 13px 26px;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 640px) {
+    .trip-form { grid-template-columns: 1fr; }
+    .form-card--trip { padding: 26px 20px 30px; }
+    .form-hero__title { font-size: 1.6rem; }
+}

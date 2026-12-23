@@ -10,9 +10,21 @@ class TripForm(forms.ModelForm):
             'title', 'destination', 'start_date', 'end_date',
             'budget', 'currency', 'travel_style',
         ]
+        labels = {
+            'title': 'Título del viaje',
+            'destination': 'Destino',
+            'start_date': 'Fecha de inicio',
+            'end_date': 'Fecha de fin',
+            'budget': 'Presupuesto',
+            'currency': 'Moneda',
+            'travel_style': 'Estilo de viaje',
+        }
         widgets = {
             'start_date': forms.DateInput(attrs={'type': 'date'}),
             'end_date': forms.DateInput(attrs={'type': 'date'}),
+            'title': forms.TextInput(attrs={'placeholder': 'p. ej. escapada a Lisboa'}),
+            'destination': forms.TextInput(attrs={'placeholder': 'p. ej. Lisboa, Portugal'}),
+            'budget': forms.NumberInput(attrs={'placeholder': 'opcional', 'min': '0', 'step': '0.01'}),
         }
 
     def clean(self):
