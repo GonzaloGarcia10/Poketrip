@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
@@ -119,6 +119,65 @@ def trip_detail(request, pk):
     members = list(TripMembership.objects.filter(trip=trip, status='accepted').select_related('user'))
     trip_summary = _build_trip_summary(trip, members=members)
 
+    # Datos operativos para las tarjetas rápidas del resumen: nada de
+    # placeholders, cada tarjeta enseña el estado real de su sección.
+    today = date.today()
+    days_qs = trip.days.prefetch_related('items').order_by('day_index')
+    items_count = 0
+    next_item = None
+    for day in days_qs:
+        day_items = list(day.items.all().order_by('start_time'))
+        items_count += len(day_items)
+        if next_item is None and day.date and day.date >= today and day_items:
+            first = day_items[0]
+            next_item = {
+                'day_index': day.day_index,
+                'title': first.title,
+                'start_time': first.start_time,
+            }
+    if next_item is None and items_count:
+        first_day = days_qs.first()
+        first_items = list(first_day.items.all().order_by('start_time')) if first_day else []
+        if first_items:
+            next_item = {
+                'day_index': first_day.day_index,
+                'title': first_items[0].title,
+                'start_time': first_items[0].start_time,
+            }
+
+    expenses_list = list(trip.expenses.all())
+    spent = sum(e.amount for e in expenses_list)
+    category_totals = {}
+    for e in expenses_list:
+        label = e.get_category_display()
+        category_totals[label] = category_totals.get(label, Decimal('0')) + e.amount
+    top_category = None
+    if category_totals:
+        label, amount = max(category_totals.items(), key=lambda kv: kv[1])
+        top_category = {'label': label, 'amount': amount}
+
+    next_reservation = (
+        trip.reservations.filter(start_date__gte=today).order_by('start_date').first()
+        or trip.reservations.order_by('-start_date').first()
+    )
+
+    has_budget = bool(trip.budget)
+    overview = {
+        'days_count': trip.days.count(),
+        'items_count': items_count,
+        'next_item': next_item,
+        'spent': spent,
+        'budget': trip.budget,
+        'has_budget': has_budget,
+        'spent_pct': min(100, int(float(spent) / float(trip.budget) * 100)) if has_budget else 0,
+        'over_budget': has_budget and spent > trip.budget,
+        'top_category': top_category,
+        'reservations_count': trip.reservations.count(),
+        'next_reservation': next_reservation,
+        'documents_count': trip.documents.count(),
+        'last_document': trip.documents.order_by('-uploaded_at').first(),
+    }
+
     # Mostrar enlace de la ultima invitación creada en este viaje (una sola vez)
     last_invite = None
     pending = request.session.get('last_invite')
@@ -131,6 +190,7 @@ def trip_detail(request, pk):
         'role': role,
         'members': members,
         'trip_summary': trip_summary,
+        'overview': overview,
         'last_invite': last_invite,
     })
 

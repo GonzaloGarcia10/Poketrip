@@ -7,7 +7,6 @@
 {% block back_btn %}<button class="back-btn" onclick="history.back()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20"><polyline points="15 18 9 12 15 6"/></svg></button>{% endblock %}
 
 {% block content %}
-{% with active='reservas' %}{% include 'trips/_trip_tabs.html' %}{% endwith %}
 <div class="expenses-page">
 
   <div class="expenses-header">
@@ -17,6 +16,8 @@
     </div>
     <a href="{% url 'trip_detail' trip.pk %}" class="btn-secondary">← Volver</a>
   </div>
+
+  {% with active='reservas' %}{% include 'trips/_trip_tabs.html' %}{% endwith %}
 
   <!-- Lista de reservas -->
   <div class="docs-section">

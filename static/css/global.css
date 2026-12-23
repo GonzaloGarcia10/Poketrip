@@ -2499,7 +2499,7 @@ img { display: block; max-width: 100%; }
 .trip-tabs {
     display: flex;
     gap: 5px;
-    margin-bottom: 22px;
+    margin: 8px 0 22px;
     padding: 5px;
     background: var(--white);
     border: 1px solid var(--line);
@@ -2556,4 +2556,76 @@ img { display: block; max-width: 100%; }
         padding: 14px 16px;
     }
     .pk-cookie-banner__btn { width: 100%; }
+}
+
+/* ── Resumen del viaje: tarjetas rápidas con datos reales ── */
+.trip-quick {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 4px 0 18px;
+}
+.trip-quick__card {
+    display: block;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.trip-quick__card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(15, 118, 110, 0.35);
+    box-shadow: var(--shadow-md);
+}
+.trip-quick__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-600);
+}
+.trip-quick__arrow { color: var(--teal); font-size: 0.95rem; }
+.trip-quick__value {
+    display: block;
+    margin: 10px 0 4px;
+    font-family: var(--font-display);
+    font-size: 1.16rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--black);
+}
+.trip-quick__sub {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--gray-600);
+}
+.trip-quick__bar {
+    height: 6px;
+    margin-top: 12px;
+    border-radius: 999px;
+    background: var(--gray-100);
+    overflow: hidden;
+}
+.trip-quick__bar span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--teal), var(--teal-deep));
+}
+.trip-quick__bar--over span { background: #dc2626; }
+.trip-section--members { margin-top: 4px; }
+
+@media (max-width: 1100px) {
+    .trip-quick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .trip-quick { grid-template-columns: 1fr; }
 }

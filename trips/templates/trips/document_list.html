@@ -7,7 +7,6 @@
 {% block back_btn %}<button class="back-btn" onclick="history.back()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20"><polyline points="15 18 9 12 15 6"/></svg></button>{% endblock %}
 
 {% block content %}
-{% with active='documentos' %}{% include 'trips/_trip_tabs.html' %}{% endwith %}
 <div class="docs-page">
 
   <!-- Cabecera -->
@@ -21,6 +20,8 @@
       <input type="text" name="q" value="{{ q }}" placeholder="Buscar documentos…" class="docs-search__input">
     </form>
   </div>
+
+  {% with active='documentos' %}{% include 'trips/_trip_tabs.html' %}{% endwith %}
 
   <!-- Lista de documentos -->
   <div class="docs-section">

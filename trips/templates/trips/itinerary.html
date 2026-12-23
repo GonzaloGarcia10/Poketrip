@@ -32,7 +32,6 @@
 {% endblock %}
 
 {% block content %}
-{% with active='itinerario' %}{% include 'trips/_trip_tabs.html' %}{% endwith %}
 <div class="itinerary-page" data-destination="{{ trip.destination|escape }}">
 
   <div class="expenses-header">
@@ -42,6 +41,8 @@
     </div>
     <a href="{% url 'trip_detail' trip.pk %}" class="btn-secondary">← Volver</a>
   </div>
+
+  {% with active='itinerario' %}{% include 'trips/_trip_tabs.html' %}{% endwith %}
 
   {% if days %}
   <div class="itinerary-days">

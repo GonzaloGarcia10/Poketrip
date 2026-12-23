@@ -125,7 +125,6 @@
 {% endblock %}
 
 {% block content %}
-{% with active='resumen' %}{% include 'trips/_trip_tabs.html' %}{% endwith %}
 <div class="trip-detail">
 
   <!-- Cabecera -->
@@ -148,13 +147,10 @@
     {% endif %}
   </div>
 
-  <!-- Resumen rápido -->
-  <section class="trip-summary" aria-labelledby="trip-summary-title" aria-describedby="trip-summary-copy">
-    <header class="trip-summary__intro">
-      <span class="trip-summary__eyebrow">Resumen rápido</span>
-      <h2 id="trip-summary-title" class="trip-summary__title">Todo lo importante, en un vistazo.</h2>
-      <p id="trip-summary-copy" class="trip-summary__copy">Duración, gasto y actividad del viaje de un vistazo.</p>
-    </header>
+  {% with active='resumen' %}{% include 'trips/_trip_tabs.html' %}{% endwith %}
+
+  <!-- Métricas del viaje -->
+  <section class="trip-summary">
     <dl class="trip-summary__metrics">
       {% for item in trip_summary %}
       <div class="trip-summary__metric">
@@ -166,45 +162,60 @@
     </dl>
   </section>
 
-  <!-- Secciones -->
-  <div class="trip-sections">
+  <!-- Accesos rápidos: el estado real de cada sección, sin repetir el menú -->
+  <div class="trip-quick">
+    <a class="trip-quick__card" href="{% url 'itinerary' trip.pk %}">
+      <div class="trip-quick__head"><span>Itinerario</span><span class="trip-quick__arrow">→</span></div>
+      <strong class="trip-quick__value">{{ overview.days_count }} días · {{ overview.items_count }} actividades</strong>
+      <p class="trip-quick__sub">
+        {% if overview.next_item %}Próxima: día {{ overview.next_item.day_index }}{% if overview.next_item.start_time %} · {{ overview.next_item.start_time|time:"H:i" }}{% endif %} — {{ overview.next_item.title }}
+        {% elif overview.items_count %}Actividades guardadas en el itinerario
+        {% else %}Sin actividades aún: añade la primera
+        {% endif %}
+      </p>
+    </a>
 
-    <div class="trip-section">
-      <div class="trip-section__head">
-        <h2>Itinerario</h2>
-        <a href="{% url 'itinerary' trip.pk %}" class="btn-primary btn-primary--sm">Ver días</a>
+    <a class="trip-quick__card" href="{% url 'expense_list' trip.pk %}">
+      <div class="trip-quick__head"><span>Gastos</span><span class="trip-quick__arrow">→</span></div>
+      <strong class="trip-quick__value">{{ overview.spent|floatformat:2 }} {{ trip.currency }}</strong>
+      <p class="trip-quick__sub">
+        {% if overview.has_budget %}de {{ overview.budget }} {{ trip.currency }}{% if overview.top_category %} · top: {{ overview.top_category.label }}{% endif %}
+        {% else %}sin presupuesto definido{% if overview.top_category %} · top: {{ overview.top_category.label }}{% endif %}
+        {% endif %}
+      </p>
+      {% if overview.has_budget %}
+      <div class="trip-quick__bar{% if overview.over_budget %} trip-quick__bar--over{% endif %}">
+        <span style="width: {{ overview.spent_pct }}%"></span>
       </div>
-      <p class="empty-hint">Planifica día a día tu viaje</p>
+      {% endif %}
+    </a>
+
+    <a class="trip-quick__card" href="{% url 'reservation_list' trip.pk %}">
+      <div class="trip-quick__head"><span>Reservas</span><span class="trip-quick__arrow">→</span></div>
+      <strong class="trip-quick__value">{{ overview.reservations_count }} reservas</strong>
+      <p class="trip-quick__sub">
+        {% if overview.next_reservation %}{{ overview.next_reservation.get_reservation_type_display }} · {{ overview.next_reservation.provider }}{% if overview.next_reservation.start_date %} · {{ overview.next_reservation.start_date|date:"d M Y" }}{% endif %}
+        {% else %}sin reservas registradas
+        {% endif %}
+      </p>
+    </a>
+
+    <a class="trip-quick__card" href="{% url 'document_list' trip.pk %}">
+      <div class="trip-quick__head"><span>Documentos</span><span class="trip-quick__arrow">→</span></div>
+      <strong class="trip-quick__value">{{ overview.documents_count }} documentos</strong>
+      <p class="trip-quick__sub">
+        {% if overview.last_document %}último: {{ overview.last_document.name }} · {{ overview.last_document.uploaded_at|date:"d M Y" }}
+        {% else %}sube billetes, seguros y confirmaciones
+        {% endif %}
+      </p>
+    </a>
+  </div>
+
+  <!-- Miembros del viaje -->
+  <div class="trip-section trip-section--members">
+    <div class="trip-section__head">
+      <h2>Miembros</h2>
     </div>
-
-    <div class="trip-section">
-      <div class="trip-section__head">
-        <h2>Gastos</h2>
-        <a href="{% url 'expense_list' trip.pk %}" class="btn-primary btn-primary--sm">Ver todos</a>
-      </div>
-      <p class="empty-hint">Gestiona los gastos del viaje</p>
-    </div>
-
-    <div class="trip-section">
-      <div class="trip-section__head">
-        <h2>Documentos</h2>
-        <a href="{% url 'document_list' trip.pk %}" class="btn-primary btn-primary--sm">Ver todos</a>
-      </div>
-      <p class="empty-hint">Gestiona los documentos del viaje</p>
-    </div>
-
-    <div class="trip-section">
-      <div class="trip-section__head">
-        <h2>Reservas</h2>
-        <a href="{% url 'reservation_list' trip.pk %}" class="btn-primary btn-primary--sm">Ver todas</a>
-      </div>
-      <p class="empty-hint">Vuelos, hoteles y más</p>
-    </div>
-
-    <div class="trip-section">
-      <div class="trip-section__head">
-        <h2>Miembros</h2>
-      </div>
       <ul class="members-list">
         {% for m in members %}
         <li class="members-list__item">
@@ -274,8 +285,6 @@
         <p class="empty-hint">Cargando información del destino...</p>
       </div>
     </div>
-
-  </div>
 </div>
 {% endblock %}
 
