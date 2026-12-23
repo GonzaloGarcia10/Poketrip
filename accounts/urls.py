@@ -8,6 +8,10 @@ urlpatterns = [
     path('login/', auth_views.LoginView.as_view(template_name='accounts/login.html'), name='login'),
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
     path('register/', views.register, name='register'),
+    # Guard del login con Google: debe declararse ANTES del include de
+    # allauth.urls (ver poketrip/urls.py) para evitar el 500 cuando no
+    # hay credenciales configuradas.
+    path('google/login/', views.google_login_guard, name='google_login_guard'),
     path('profile/', views.profile, name='profile'),
     # Password reset
     path('password-reset/',

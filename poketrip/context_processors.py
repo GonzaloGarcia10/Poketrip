@@ -13,4 +13,13 @@ def site(request):
         'site_url': f"{settings.SITE_PROTOCOL}://{settings.SITE_DOMAIN}",
         'google_analytics_id': getattr(settings, 'GOOGLE_ANALYTICS_ID', ''),
         'google_site_verification': getattr(settings, 'GOOGLE_SITE_VERIFICATION', ''),
+        'google_oauth_enabled': _google_oauth_enabled(),
     }
+
+
+def _google_oauth_enabled():
+    from accounts.views import google_oauth_enabled
+    try:
+        return google_oauth_enabled()
+    except Exception:
+        return False

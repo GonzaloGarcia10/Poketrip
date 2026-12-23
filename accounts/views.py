@@ -7,6 +7,54 @@ from django.template.loader import render_to_string
 from django.conf import settings
 from .forms import RegisterForm, ProfileForm
 
+import time as _time
+
+_GOOGLE_OK_CACHE = {'value': None, 'ts': 0}
+
+
+def google_oauth_enabled():
+    """True si el login con Google está configurado.
+
+    Se considers configurado si hay credenciales por variables de entorno
+    (SOCIALACCOUNT_PROVIDERS['google']['APP']) o una SocialApp de Google en
+    la base de datos con client_id y secret. El resultado se cachea 60 s
+    para no consultar la BD en cada petición.
+    """
+    now = _time.time()
+    if _GOOGLE_OK_CACHE['value'] is not None and now - _GOOGLE_OK_CACHE['ts'] < 60:
+        return _GOOGLE_OK_CACHE['value']
+    app = (getattr(settings, 'SOCIALACCOUNT_PROVIDERS', {}).get('google', {}) or {}).get('APP') or {}
+    enabled = bool(app.get('client_id') and app.get('secret'))
+    if not enabled:
+        try:
+            from allauth.socialaccount.models import SocialApp
+            enabled = any(sa.client_id and sa.secret
+                          for sa in SocialApp.objects.filter(provider='google'))
+        except Exception:
+            enabled = False
+    _GOOGLE_OK_CACHE.update(value=enabled, ts=now)
+    return enabled
+
+
+def google_login_guard(request):
+    """Arranca el OAuth de Google sin reventar si falta configuración.
+
+    Si no hay credenciales, redirige al login con un aviso en vez de devolver
+    un error 500 (el proveedor de allauth lanza una excepción al no encontrar
+    la SocialApp/credenciales).
+    """
+    if not google_oauth_enabled():
+        messages.info(
+            request,
+            'El inicio de sesión con Google aún no está disponible. '
+            'Usa tu email y contraseña, o regístrate.',
+        )
+        return redirect('login')
+    # allauth >= 62: la vista de inicio OAuth2 se construye con adapter_view
+    from allauth.socialaccount.providers.google.views import GoogleOAuth2Adapter
+    from allauth.socialaccount.providers.oauth2.views import OAuth2LoginView
+    return OAuth2LoginView.adapter_view(GoogleOAuth2Adapter)(request)
+
 
 def _accept_pending_invites(user):
     from trips.models import TripMembership

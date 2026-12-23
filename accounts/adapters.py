@@ -7,6 +7,22 @@ from django.conf import settings
 
 class SocialAccountAdapter(DefaultSocialAccountAdapter):
 
+    def get_app(self, request, provider, client_id=None):
+        """Si hay credenciales del proveedor vía settings (variables de
+        entorno), se usan y se ignoran las SocialApp de la base de datos.
+        Sin esto, allauth encontraría "dos apps" (settings + BD) y lanzaría
+        MultipleObjectsReturned al iniciar el flujo OAuth.
+        """
+        pcfg = (getattr(settings, 'SOCIALACCOUNT_PROVIDERS', {}) or {}).get(provider) or {}
+        app_cfg = pcfg.get('APP') or {}
+        if app_cfg.get('client_id') and app_cfg.get('secret'):
+            from allauth.socialaccount.models import SocialApp
+            app = SocialApp(provider=provider)
+            app.client_id = app_cfg['client_id']
+            app.secret = app_cfg['secret']
+            return app
+        return super().get_app(request, provider, client_id=client_id)
+
     def is_auto_signup_allowed(self, request, sociallogin):
         return True
 
