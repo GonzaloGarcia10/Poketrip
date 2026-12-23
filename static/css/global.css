@@ -2528,3 +2528,32 @@ img { display: block; max-width: 100%; }
     box-shadow: 0 3px 10px rgba(15, 118, 110, 0.28);
 }
 .trip-tabs__item--active:hover { color: var(--white); }
+
+/* ── Móvil: workspace del viaje ── */
+@media (max-width: 600px) {
+    .trip-tabs {
+        gap: 4px;
+        padding: 4px;
+        margin-bottom: 16px;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+    }
+    .trip-tabs__item {
+        flex: 0 0 auto;
+        padding: 8px 13px;
+        font-size: 0.78rem;
+        scroll-snap-align: start;
+    }
+}
+
+/* ── Móvil: banner de cookies por encima del bottom-nav ── */
+@media (max-width: 768px) {
+    .pk-cookie-banner {
+        bottom: calc(var(--bottomnav-height) + 12px);
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        padding: 14px 16px;
+    }
+    .pk-cookie-banner__btn { width: 100%; }
+}
