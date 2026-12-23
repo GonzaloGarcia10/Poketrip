@@ -344,6 +344,14 @@ La suite de tests vive en `tests/` y está organizada por tipo de test:
 
 Además, `trips/tests.py` contiene tests específicos de gastos y fechas.
 
+Destacados de la suite:
+- `tests/unit/test_ia_chat_protocol.py`: protocolo SSE de los chats IA con un
+  cliente simulado (propuesta de crear viaje, añadir al itinerario, y la
+  regresión del "chunk único" que perdía el bloque JSON). Nunca llama a la API.
+- `tests/integration/test_google_auth.py`: guard de Google OAuth sin
+  credenciales (nunca 500), redirección a Google con credenciales, visibilidad
+  del botón y prioridad de las credenciales de entorno sobre la BD.
+
 Ejecutar toda la suite:
 
 ```bash
@@ -352,8 +360,24 @@ python manage.py test
 
 O por tipo: `python manage.py test tests.unit`, `tests.integration`, etc.
 
-Los tests nunca envían correos reales ni llaman a OpenAI (se usa un backend
-de email en memoria y la clave de IA se fuerza a vacía).
+Los tests nunca envían correos reales, nunca llaman a OpenAI ni usan
+credenciales reales de Google (se fuerzan a vacías/simuladas en
+`tests/base.py`, aunque estén definidas en el entorno o el `.env`).
+
+### Smoke test de producción
+
+`scripts/smoke_production.py` replica las verificaciones que se hacen tras
+cada despliegue (solo biblioteca estándar):
+
+```bash
+# Comprobaciones públicas (home, robots/sitemap, guard de Google)
+python scripts/smoke_production.py https://poketrip.es
+
+# Con pruebas autenticadas (login, latencia del chat IA y crear viaje desde el chat)
+python scripts/smoke_production.py https://poketrip.es --user demo_poketrip --password 'TU_PASSWORD'
+```
+
+Devuelve código de salida 0 si todo pasa y 1 si algún check falla.
 
 ### Test de estrés (no funcional)
 

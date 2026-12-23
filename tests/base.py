@@ -11,6 +11,9 @@ from django.test import TestCase, override_settings
     EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
     # Nunca llamar a OpenAI durante los tests.
     OPENAI_API_KEY='',
+    # Nunca usar credenciales reales de Google OAuth (aunque estén en el
+    # entorno/.env): los tests de Google Auth las simulan con override.
+    SOCIALACCOUNT_PROVIDERS={'google': {'SCOPE': ['profile', 'email']}},
 )
 class PoketripTestCase(TestCase):
     """TestCase con utilidades y sin efectos externos (email, OpenAI)."""
