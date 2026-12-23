@@ -2,10 +2,10 @@ import uuid
 
 from django.conf import settings
 from django.contrib import messages
-from django.core.mail import send_mail
-from django.template.loader import render_to_string
 
 from allauth.socialaccount.adapter import DefaultSocialAccountAdapter
+
+from .emails import send_welcome_email
 
 
 class SocialAccountAdapter(DefaultSocialAccountAdapter):
@@ -47,20 +47,7 @@ class SocialAccountAdapter(DefaultSocialAccountAdapter):
                 'Este es tu dashboard: crea tu primer viaje cuando quieras.',
             )
             _accept_pending_invites(user)
-            try:
-                body = render_to_string('accounts/welcome_google_email.txt', {
-                    'domain': settings.SITE_DOMAIN,
-                    'protocol': settings.SITE_PROTOCOL,
-                })
-                send_mail(
-                    subject='Ya formas parte de PokeTrip 🌍',
-                    message=body,
-                    from_email=settings.DEFAULT_FROM_EMAIL,
-                    recipient_list=[user.email],
-                    fail_silently=True,
-                )
-            except Exception:
-                pass
+            send_welcome_email(user, via_google=True)
         return user
 
     def pre_social_login(self, request, sociallogin):

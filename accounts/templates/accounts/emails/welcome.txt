@@ -1,0 +1,22 @@
+Tu cuenta en PokeTrip está lista{% if username %}, {{ username }}{% endif %}. El viaje, cuando quieras.
+
+{% if via_google %}Entraste con tu cuenta de Google.{% else %}Te registraste en PokeTrip.{% endif %} Desde ahora tienes todo tu viaje en un solo sitio:
+
+- Itinerario por días — actividades, transporte y alojamiento en orden.
+- Gastos — presupuesto y gastos por categoría, sin sorpresas.
+- Reservas y documentos — vuelos, hoteles y PDFs vinculados al viaje.
+- Asistente IA — pídele que te proponga el plan y créalo con un clic.
+
+Entra en {{ url }}
+
+Consejo: abre el asistente y escríbele «crea un viaje a Tokio en abril».
+Te dejará el plan propuesto, listo para confirmar con un clic.
+
+¡Buen viaje!
+PokeTrip · {{ domain }}
+
+--
+Recibes este correo porque se ha creado una cuenta PokeTrip con esta
+dirección. Es un correo transaccional de servicio: no enviamos boletines
+ni publicidad. Si no reconoces este registro, avísanos desde la app y
+podrás eliminar la cuenta.

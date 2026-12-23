@@ -35,6 +35,30 @@ class RegistroIntegracionTests(PoketripTestCase):
         self.assertEqual(response.status_code, 200)
         self.assertFalse(User.objects.filter(email='otro@example.com').exists())
 
+    def test_registro_envia_correo_bienvenida_profesional(self):
+        self.client.post(reverse('register'), {
+            'username': 'correo_ok',
+            'email': 'correo_ok@example.com',
+            'password1': 'TestPass2026!x',
+            'password2': 'TestPass2026!x',
+        }, follow=True)
+        self.assertEqual(len(mail.outbox), 1)
+        msg = mail.outbox[0]
+        self.assertEqual(msg.to, ['correo_ok@example.com'])
+        self.assertIn('PokeTrip', msg.subject)
+        # Alternativa HTML presente y con el contenido de marca
+        self.assertTrue(msg.alternatives, 'El correo debe incluir alternativa HTML')
+        html = msg.alternatives[0][0]
+        self.assertEqual(msg.alternatives[0][1], 'text/html')
+        self.assertIn('Entrar en PokeTrip', html)
+        self.assertIn('correo_ok', html)
+        self.assertIn('PokeTrip', html)
+        # La firma genérica «El equipo de PokeTrip» ya no se usa
+        self.assertNotIn('El equipo de PokeTrip', msg.body)
+        self.assertNotIn('El equipo de PokeTrip', html)
+        # El texto plano también lleva el enlace de entrada
+        self.assertIn('http', msg.body)
+
 
 class LoginIntegracionTests(PoketripTestCase):
     def test_login_correcto_redirige_al_dashboard(self):

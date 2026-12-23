@@ -2,10 +2,9 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-from django.core.mail import send_mail
-from django.template.loader import render_to_string
 from django.conf import settings
 from .forms import RegisterForm, ProfileForm
+from .emails import send_welcome_email
 
 import time as _time
 
@@ -65,23 +64,6 @@ def _accept_pending_invites(user):
         membership.save()
 
 
-def _send_welcome_email(email, username, template):
-    domain = settings.SITE_DOMAIN
-    protocol = settings.SITE_PROTOCOL
-    body = render_to_string(template, {
-        'username': username,
-        'domain': domain,
-        'protocol': protocol,
-    })
-    send_mail(
-        subject='Bienvenido a PokeTrip 🌍',
-        message=body,
-        from_email=settings.DEFAULT_FROM_EMAIL,
-        recipient_list=[email],
-        fail_silently=True,
-    )
-
-
 def register(request):
     if request.user.is_authenticated:
         return redirect('dashboard')
@@ -91,7 +73,7 @@ def register(request):
         if form.is_valid():
             user = form.save()
             login(request, user, backend='django.contrib.auth.backends.ModelBackend')
-            _send_welcome_email(user.email, user.username, 'accounts/welcome_email.txt')
+            send_welcome_email(user)
             _accept_pending_invites(user)
             messages.success(request, f'Bienvenido, {user.username}!')
             return redirect(next_url or 'dashboard')

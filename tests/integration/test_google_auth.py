@@ -227,6 +227,32 @@ class GoogleLinkingTests(PoketripTestCase):
         textos = [str(m) for m in get_messages(self.request)]
         self.assertTrue(any('registrado' in t for t in textos), textos)
 
+    def test_registro_nuevo_envia_correo_bienvenida(self):
+        from django.core import mail
+
+        sl = self._social_login('correoGoog@example.com')
+        user = self._adapter().save_user(self.request, sl)
+        self.assertEqual(len(mail.outbox), 1)
+        msg = mail.outbox[0]
+        self.assertEqual(msg.to, ['correoGoog@example.com'])
+        self.assertIn('PokeTrip', msg.subject)
+        self.assertTrue(msg.alternatives, 'El correo debe incluir alternativa HTML')
+        html = msg.alternatives[0][0]
+        # Mensaje adaptado al registro con Google
+        self.assertIn('Entraste con tu cuenta de Google', html)
+        self.assertIn('Entrar en PokeTrip', html)
+        self.assertNotIn('El equipo de PokeTrip', html)
+        self.assertNotIn('El equipo de PokeTrip', msg.body)
+
+    def test_vinculacion_a_cuenta_existente_no_envia_correo(self):
+        """Vincular Google a una cuenta ya creada no dispara bienvenida."""
+        from django.core import mail
+
+        self.make_user('ya_tenia_cuenta', email='vincula@ejemplo.com')
+        sl = self._social_login('vincula@ejemplo.com')
+        self._adapter().pre_social_login(self.request, sl)
+        self.assertEqual(len(mail.outbox), 0)
+
     def test_usuario_retornante_no_duplica_cuenta(self):
         from allauth.socialaccount.models import SocialAccount
 
