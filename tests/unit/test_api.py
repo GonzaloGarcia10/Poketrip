@@ -4,6 +4,7 @@ import json
 from django.urls import reverse
 
 from tests.base import PoketripTestCase
+from trips.models import Trip, TripMembership
 
 
 class ApiUserTripsTests(PoketripTestCase):
@@ -67,3 +68,62 @@ class ApiIaTests(PoketripTestCase):
             content_type='application/json',
         )
         self.assertEqual(response.status_code, 400)
+
+    def test_create_trip_desde_chat_ia_crea_el_viaje(self):
+        self.client.force_login(self.owner)
+        response = self.client.post(
+            reverse('api_ia_create_trip'),
+            data=json.dumps({
+                'action': 'create_trip',
+                'title': 'Escapada a Roma',
+                'destination': 'Roma',
+                'start_date': '2027-03-01',
+                'end_date': '2027-03-05',
+                'travel_style': 'city',
+            }),
+            content_type='application/json',
+        )
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertTrue(data['created'])
+        trip = Trip.objects.get(pk=data['trip_id'])
+        self.assertEqual(trip.owner, self.owner)
+        self.assertEqual(trip.title, 'Escapada a Roma')
+        self.assertEqual(trip.destination, 'Roma')
+        self.assertEqual(trip.travel_style, 'city')
+        self.assertEqual(data['trip_url'], f'/trips/{trip.pk}/')
+        # Debe quedar como propietario y con los días sincronizados
+        self.assertTrue(TripMembership.objects.filter(
+            trip=trip, user=self.owner, role='owner', status='accepted').exists())
+        self.assertEqual(trip.days.count(), 5)
+
+    def test_create_trip_faltan_datos_devuelve_400(self):
+        self.client.force_login(self.owner)
+        response = self.client.post(
+            reverse('api_ia_create_trip'),
+            data=json.dumps({'title': 'Sin fechas', 'destination': ''}),
+            content_type='application/json',
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('error', response.json())
+
+    def test_create_trip_rechaza_metodo_get(self):
+        self.client.force_login(self.owner)
+        response = self.client.get(reverse('api_ia_create_trip'))
+        self.assertEqual(response.status_code, 405)
+
+    def test_create_trip_intercambia_fechas_invertidas(self):
+        self.client.force_login(self.owner)
+        response = self.client.post(
+            reverse('api_ia_create_trip'),
+            data=json.dumps({
+                'title': 'Fechas al revés',
+                'destination': 'Oslo',
+                'start_date': '2027-05-10',
+                'end_date': '2027-05-01',
+            }),
+            content_type='application/json',
+        )
+        self.assertEqual(response.status_code, 200)
+        trip = Trip.objects.get(pk=response.json()['trip_id'])
+        self.assertLess(trip.start_date, trip.end_date)
