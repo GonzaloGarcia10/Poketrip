@@ -290,6 +290,24 @@ const ICONS = {
   fx: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13l-3-3"/><path d="M21 17H8l3 3"/></svg>',
 };
 
+// Datos de países: REST Countries v1–v4 se discontinuó en 2026 (v5 requiere clave API).
+// Usamos el dataset oficial (mledoze/countries) vía CDN de jsDelivr: gratuito, sin clave y con CORS.
+// El índice (~300 KB gzip) se descarga una vez por sesión y se cachea en sessionStorage.
+const COUNTRIES_INDEX_KEY = 'pk_countries_index_v1';
+async function loadCountriesIndex() {
+  try {
+    const cached = sessionStorage.getItem(COUNTRIES_INDEX_KEY);
+    if (cached) return JSON.parse(cached);
+    const r = await fetch('https://cdn.jsdelivr.net/gh/mledoze/countries@master/countries.json');
+    if (!r.ok) throw new Error('countries index');
+    const data = await r.json();
+    try { sessionStorage.setItem(COUNTRIES_INDEX_KEY, JSON.stringify(data)); } catch (_) { /* cuota llena */ }
+    return data;
+  } catch (_) {
+    return null;
+  }
+}
+
 async function loadTripDestinationInsights() {
   const section = document.querySelector('.trip-section--live');
   const panel = document.getElementById('trip-live-panel');
@@ -308,26 +326,24 @@ async function loadTripDestinationInsights() {
     const location = geoData.results && geoData.results[0];
     if (!location) throw new Error('No se encontraron datos para este destino.');
 
+    // Búsqueda por código alpha-2 y, como fallback, por nombre (incluida la traducción al español).
+    const countriesIndex = await loadCountriesIndex();
     let countryData = null;
-    // REST Countries: probamos primero por código alpha-2 (Open-Meteo lo expone como country_code)
-    // y como fallback por nombre. Esto evita "No disponible" cuando el geocoder devuelve el nombre en español.
-    if (location.country_code) {
-      try {
-        const r = await fetch(`https://restcountries.com/v3.1/alpha/${encodeURIComponent(location.country_code)}`);
-        if (r.ok) {
-          const data = await r.json();
-          countryData = Array.isArray(data) ? data[0] : data;
-        }
-      } catch (_) { /* ignore */ }
-    }
-    if (!countryData && location.country) {
-      try {
-        const r = await fetch(`https://restcountries.com/v3.1/name/${encodeURIComponent(location.country)}`);
-        if (r.ok) {
-          const data = await r.json();
-          countryData = Array.isArray(data) ? data[0] : null;
-        }
-      } catch (_) { /* ignore */ }
+    if (countriesIndex) {
+      if (location.country_code) {
+        const code = location.country_code.toUpperCase();
+        countryData = countriesIndex.find((c) => c.cca2 === code) || null;
+      }
+      if (!countryData && location.country) {
+        const wanted = location.country.toLowerCase();
+        countryData = countriesIndex.find((c) => {
+          const names = [
+            c.name && c.name.common,
+            c.translations && c.translations.spa && c.translations.spa.common,
+          ].filter(Boolean);
+          return names.some((n) => n.toLowerCase() === wanted);
+        }) || null;
+      }
     }
 
     let weatherMarkup = '<p class="empty-hint">Clima actual no disponible.</p>';
@@ -356,14 +372,23 @@ async function loadTripDestinationInsights() {
     const languages = countryData && countryData.languages
       ? Object.values(countryData.languages).join(', ')
       : 'No disponible';
-    const capital = countryData && countryData.capital ? countryData.capital[0] : (location.admin1 || 'No disponible');
+    const capital = countryData && countryData.capital && countryData.capital.length
+      ? countryData.capital[0]
+      : (location.admin1 || 'No disponible');
+    const REGIONS_ES = {
+      Africa: 'África', Americas: 'Américas', Antarctic: 'Antártida',
+      Asia: 'Asia', Europe: 'Europa', Oceania: 'Oceanía', Polar: 'Polar',
+    };
     const region = countryData && countryData.region
-      ? `${countryData.region}${countryData.subregion ? ' · ' + countryData.subregion : ''}`
+      ? `${REGIONS_ES[countryData.region] || countryData.region}${countryData.subregion ? ' · ' + countryData.subregion : ''}`
       : '';
     const population = countryData && countryData.population
       ? new Intl.NumberFormat('es-ES').format(countryData.population)
       : null;
-    const flag = countryData && countryData.flags ? countryData.flags.svg : '';
+    // Bandera: flagcdn.com (gratuito, sin clave) a partir del código ISO alpha-2.
+    const flag = location.country_code
+      ? `https://flagcdn.com/w320/${location.country_code.toLowerCase()}.png`
+      : '';
 
     // 3ª API: Frankfurter (https://www.frankfurter.app) — tipo de cambio sin clave
     const tripCurrency = (section.dataset.currency || 'EUR').toUpperCase();
