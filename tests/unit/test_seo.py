@@ -23,6 +23,34 @@ class RobotsSitemapTests(PoketripTestCase):
         self.assertEqual(response.status_code, 200)
         self.assertNotIn('Sitemap:', response.content.decode())
 
+    def test_sitemap_sin_urls_en_dominio_local(self):
+        # Sin dominio público no se declaran URLs absolutas inventadas.
+        response = self.client.get('/sitemap.xml')
+        self.assertEqual(response.status_code, 200)
+        body = response.content.decode()
+        self.assertIn('<urlset', body)
+        self.assertNotIn('localhost', body)
+        self.assertNotIn('127.0.0.1', body)
+
+    def test_landing_declara_seo_tecnico_completo(self):
+        response = self.client.get('/')
+        self.assertEqual(response.status_code, 200)
+        body = response.content.decode()
+        # Título y descripción orientados a la búsqueda
+        self.assertIn('Planificador de viajes', body)
+        self.assertIn('content="index, follow', body)
+        # Imagen social en PNG con dimensiones reales
+        self.assertIn('og:image', body)
+        self.assertIn('poketrip-social', body)
+        self.assertIn('twitter:image', body)
+        self.assertIn('og:image:width', body)
+        # Datos estructurados
+        for kind in ('WebSite', 'SoftwareApplication', 'FAQPage'):
+            self.assertIn(f'"@type": "{kind}"', body)
+        # Enlaces internos descriptivos y salto de contenido
+        self.assertIn('pk-skip-link', body)
+        self.assertIn('href="#como-funciona"', body)
+
     @override_settings(SITE_PROTOCOL='https', SITE_DOMAIN='poketrip.es')
     def test_sitemap_es_xml_valido_con_home(self):
         response = self.client.get('/sitemap.xml')

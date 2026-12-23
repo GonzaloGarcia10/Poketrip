@@ -29,10 +29,8 @@ def robots_txt(request):
 
 def sitemap_xml(request):
     """sitemap.xml de las páginas públicas indexables."""
-    from django.utils.timezone import now
     body = render_to_string('sitemap.xml', {
         'site_url': _public_url(request),
-        'lastmod_home': now().strftime('%Y-%m-%d'),
     })
     return HttpResponse(body, content_type='application/xml')
 
