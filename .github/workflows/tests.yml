@@ -24,6 +24,13 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Generar manifest de estáticos
+        env:
+          # DEBUG=False activa ManifestStaticFilesStorage: sin collectstatic
+          # cualquier {% static %} renderizado en tests falla (ValueError).
+          SECRET_KEY: ci-only-secret-key
+        run: python manage.py collectstatic --noinput
+
       - name: Ejecutar suite de tests
         env:
           # SECRET_KEY no tiene default en settings (decouple); en CI se
