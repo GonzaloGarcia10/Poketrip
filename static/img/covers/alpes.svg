@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-label="Ilustración de los Alpes suizos: picos nevados y lago">
+  <defs>
+    <linearGradient id="s" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f6f4f0"/>
+      <stop offset="1" stop-color="#fce9b4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="300" fill="url(#s)"/>
+  <circle cx="120" cy="70" r="30" fill="#f5c542" opacity=".9"/>
+  <path d="M40 252 L210 82 L340 252 Z" fill="#115e59"/>
+  <path d="M176 116 L210 82 L244 116 L228 106 L212 120 L196 106 Z" fill="#f6f4f0"/>
+  <path d="M250 252 L430 52 L610 252 Z" fill="#134e4a"/>
+  <path d="M392 96 L430 52 L468 96 L450 84 L432 100 L414 84 L402 94 Z" fill="#f6f4f0"/>
+  <path d="M540 252 L680 112 L800 252 Z" fill="#0f766e"/>
+  <rect y="252" width="800" height="48" fill="#115e59" opacity=".3"/>
+  <g fill="#f6f4f0" opacity=".9">
+    <rect x="196" y="212" width="4" height="40"/>
+    <circle cx="198" cy="208" r="5"/>
+  </g>
+  <path d="M300 272 q22 9 48 0 l-9 11 h-30 Z" fill="#1c1917" opacity=".7"/>
+  <g fill="#134e4a">
+    <path d="M640 252 L652 226 L664 252 Z M676 252 L688 222 L700 252 Z M712 252 L724 228 L736 252 Z"/>
+  </g>
+  <rect y="286" width="800" height="14" fill="#0f766e" opacity=".16"/>
+</svg>

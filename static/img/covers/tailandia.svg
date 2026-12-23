@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-label="Ilustración de Tailandia: wat con prangs y palmera">
+  <defs>
+    <linearGradient id="s" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f6f4f0"/>
+      <stop offset="1" stop-color="#fce9b4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="300" fill="url(#s)"/>
+  <circle cx="140" cy="74" r="30" fill="#f5c542" opacity=".9"/>
+  <g fill="#115e59">
+    <path d="M366 252 L400 92 L434 252 Z"/>
+    <path d="M318 252 L340 152 L362 252 Z"/>
+    <path d="M438 252 L460 152 L482 252 Z"/>
+    <rect x="300" y="238" width="200" height="14"/>
+  </g>
+  <g fill="#f5c542">
+    <path d="M396 92 L400 74 L404 92 Z M336 152 L340 138 L344 152 Z M456 152 L460 138 L464 152 Z"/>
+  </g>
+  <g fill="#134e4a" opacity=".8">
+    <rect x="520" y="182" width="34" height="70"/>
+    <rect x="560" y="162" width="26" height="90"/>
+    <rect x="180" y="190" width="40" height="62"/>
+    <rect x="226" y="172" width="28" height="80"/>
+  </g>
+  <g stroke="#134e4a" stroke-width="7" fill="none" stroke-linecap="round">
+    <path d="M660 252 C654 214 658 192 666 172"/>
+    <path d="M666 172 C640 160 618 166 604 180 M666 172 C690 158 714 164 728 178 M666 172 C660 148 646 138 628 134 M666 172 C676 150 694 142 712 140"/>
+  </g>
+  <rect y="252" width="800" height="48" fill="#0f766e" opacity=".18"/>
+  <rect y="252" width="800" height="7" fill="#f5c542" opacity=".45"/>
+</svg>

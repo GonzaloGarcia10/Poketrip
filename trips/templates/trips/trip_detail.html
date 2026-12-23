@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load trips_extras %}
 
 {% block title %}{{ trip.title }} — PokeTrip{% endblock %}
 {% block page_title %}{{ trip.title }}{% endblock %}
@@ -148,6 +149,9 @@
   </div>
 
   {% with active='resumen' %}{% include 'trips/_trip_tabs.html' %}{% endwith %}
+
+  {% trip_cover trip as cover %}
+  <img class="trip-detail__banner" src="{{ cover }}" alt="Ilustración de {{ trip.destination }}">
 
   <!-- Métricas del viaje -->
   <section class="trip-summary">

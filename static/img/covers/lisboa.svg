@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-label="Ilustración de Lisboa: el tranvía 28 subiendo la colina">
+  <defs>
+    <linearGradient id="s" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f6f4f0"/>
+      <stop offset="1" stop-color="#fce9b4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="300" fill="url(#s)"/>
+  <circle cx="128" cy="76" r="30" fill="#f5c542" opacity=".9"/>
+  <path d="M0 300 L0 216 Q200 156 430 196 T800 176 L800 300 Z" fill="#115e59" opacity=".22"/>
+  <g>
+    <rect x="52" y="182" width="72" height="70" fill="#115e59"/>
+    <path d="M52 182 L88 154 L124 182 Z" fill="#134e4a"/>
+    <rect x="66" y="198" width="16" height="20" fill="#f6f4f0" opacity=".85"/>
+    <rect x="94" y="198" width="16" height="20" fill="#f6f4f0" opacity=".85"/>
+    <rect x="136" y="170" width="62" height="82" fill="#134e4a"/>
+    <path d="M136 170 L167 144 L198 170 Z" fill="#0f766e"/>
+    <rect x="150" y="186" width="14" height="18" fill="#f6f4f0" opacity=".85"/>
+    <rect x="172" y="186" width="14" height="18" fill="#f6f4f0" opacity=".85"/>
+    <rect x="210" y="190" width="78" height="62" fill="#115e59"/>
+    <path d="M210 190 L249 162 L288 190 Z" fill="#134e4a"/>
+    <rect x="226" y="204" width="16" height="20" fill="#f6f4f0" opacity=".85"/>
+    <rect x="254" y="204" width="16" height="20" fill="#f6f4f0" opacity=".85"/>
+  </g>
+  <g>
+    <rect x="414" y="132" width="158" height="12" rx="6" fill="#1c1917"/>
+    <rect x="422" y="144" width="142" height="92" rx="12" fill="#f5c542"/>
+    <rect x="436" y="160" width="52" height="36" rx="5" fill="#f6f4f0"/>
+    <rect x="500" y="160" width="52" height="36" rx="5" fill="#f6f4f0"/>
+    <rect x="436" y="206" width="116" height="10" rx="4" fill="#134e4a"/>
+    <circle cx="452" cy="242" r="10" fill="#1c1917"/>
+    <circle cx="536" cy="242" r="10" fill="#1c1917"/>
+    <rect x="398" y="252" width="192" height="6" fill="#1c1917" opacity=".8"/>
+  </g>
+  <g fill="#134e4a">
+    <rect x="646" y="148" width="26" height="86"/>
+    <rect x="682" y="134" width="32" height="100"/>
+    <rect x="724" y="156" width="24" height="78"/>
+    <path d="M646 148 L659 132 L672 148 Z M682 134 L698 116 L714 134 Z M724 156 L736 142 L748 156 Z"/>
+    <rect x="694" y="102" width="4" height="18" fill="#f5c542"/>
+  </g>
+  <rect y="262" width="800" height="38" fill="#0f766e" opacity=".16"/>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-label="Ilustración de Edimburgo: castillo sobre el roque y colinas">
+  <defs>
+    <linearGradient id="s" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f6f4f0"/>
+      <stop offset="1" stop-color="#fce9b4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="300" fill="url(#s)"/>
+  <circle cx="652" cy="72" r="30" fill="#f5c542" opacity=".9"/>
+  <path d="M110 258 L182 172 L306 162 L372 258 Z" fill="#134e4a"/>
+  <g fill="#115e59">
+    <rect x="168" y="118" width="32" height="52"/>
+    <rect x="210" y="104" width="42" height="66"/>
+    <rect x="262" y="124" width="30" height="46"/>
+  </g>
+  <g fill="#1c1917">
+    <path d="M168 118 L184 100 L200 118 Z M210 104 L231 84 L252 104 Z M262 124 L277 108 L292 124 Z"/>
+    <rect x="229" y="70" width="4" height="16"/>
+  </g>
+  <path d="M233 70 L251 76 L233 82 Z" fill="#f5c542"/>
+  <path d="M0 300 L0 244 Q150 204 320 240 T640 230 T800 248 L800 300 Z" fill="#0f766e" opacity=".2"/>
+  <rect y="260" width="800" height="18" fill="#115e59" opacity=".3"/>
+  <g fill="#134e4a">
+    <path d="M486 258 L500 226 L514 258 Z M526 258 L540 222 L554 258 Z M566 258 L580 228 L594 258 Z"/>
+    <rect x="497" y="258" width="6" height="10"/>
+    <rect x="537" y="258" width="6" height="10"/>
+    <rect x="577" y="258" width="6" height="10"/>
+  </g>
+  <g fill="#1c1917" opacity=".8">
+    <rect x="640" y="238" width="10" height="22"/>
+    <rect x="662" y="234" width="10" height="26"/>
+    <rect x="684" y="240" width="10" height="20"/>
+  </g>
+  <rect y="272" width="800" height="28" fill="#0f766e" opacity=".16"/>
+</svg>

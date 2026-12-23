@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-label="Ilustración de Berlín: Fernsehmatturm y Puerta de Brandeburgo">
+  <defs>
+    <linearGradient id="s" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f6f4f0"/>
+      <stop offset="1" stop-color="#fce9b4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="300" fill="url(#s)"/>
+  <circle cx="668" cy="70" r="30" fill="#f5c542" opacity=".9"/>
+  <g fill="#134e4a">
+    <rect x="196" y="98" width="10" height="156"/>
+    <circle cx="201" cy="90" r="21" fill="#115e59"/>
+    <circle cx="201" cy="146" r="13" fill="#115e59"/>
+    <path d="M199 70 L201 40 L203 70 Z"/>
+  </g>
+  <g fill="#115e59">
+    <path d="M432 198 L520 172 L608 198 Z"/>
+    <rect x="420" y="198" width="200" height="14"/>
+    <rect x="436" y="212" width="13" height="42"/>
+    <rect x="470" y="212" width="13" height="42"/>
+    <rect x="504" y="212" width="13" height="42"/>
+    <rect x="538" y="212" width="13" height="42"/>
+    <rect x="572" y="212" width="13" height="42"/>
+    <rect x="414" y="254" width="212" height="10"/>
+  </g>
+  <g fill="#134e4a" opacity=".8">
+    <rect x="648" y="176" width="34" height="80"/>
+    <rect x="688" y="156" width="26" height="100"/>
+    <rect x="720" y="186" width="46" height="70"/>
+    <rect x="60" y="186" width="40" height="70"/>
+    <rect x="106" y="166" width="28" height="90"/>
+  </g>
+  <g>
+    <rect x="252" y="228" width="128" height="28" fill="#1c1917" opacity=".78"/>
+    <rect x="262" y="234" width="24" height="16" fill="#f5c542" opacity=".85"/>
+    <rect x="296" y="234" width="24" height="16" fill="#f6f4f0" opacity=".85"/>
+    <rect x="330" y="234" width="24" height="16" fill="#0f766e" opacity=".9"/>
+  </g>
+  <rect y="262" width="800" height="38" fill="#0f766e" opacity=".16"/>
+</svg>

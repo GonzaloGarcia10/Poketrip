@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-label="Ilustración abstracta de un viaje: colinas y ruta punteada">
+  <defs>
+    <linearGradient id="s" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f6f4f0"/>
+      <stop offset="1" stop-color="#fce9b4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="300" fill="url(#s)"/>
+  <circle cx="660" cy="76" r="32" fill="#f5c542" opacity=".9"/>
+  <path d="M0 300 L0 210 Q180 160 380 200 T800 180 L800 300 Z" fill="#0f766e" opacity=".18"/>
+  <path d="M0 300 L0 246 Q220 208 460 240 T800 228 L800 300 Z" fill="#115e59" opacity=".26"/>
+  <path d="M90 208 C240 148 420 226 560 156 S700 124 736 142" stroke="#134e4a" stroke-width="5" stroke-dasharray="2 15" stroke-linecap="round" fill="none" opacity=".8"/>
+  <circle cx="90" cy="208" r="9" fill="#f5c542"/>
+  <circle cx="90" cy="208" r="16" fill="none" stroke="#f5c542" stroke-width="3" opacity=".6"/>
+  <g fill="#1c1917" opacity=".85">
+    <path d="M736 142 l30 -9 -12 16 5 12 -10 -7 -13 5 Z"/>
+  </g>
+  <rect y="268" width="800" height="32" fill="#0f766e" opacity=".16"/>
+</svg>
