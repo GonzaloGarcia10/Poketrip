@@ -1,13 +1,14 @@
 from decimal import Decimal
 
 from django.contrib.auth.models import User
-from django.test import TestCase
 from django.urls import reverse
+
+from tests.base import PoketripTestCase
 
 from .models import Expense, Reservation, Trip, TripDay
 
 
-class ExpenseBudgetWarningTests(TestCase):
+class ExpenseBudgetWarningTests(PoketripTestCase):
 	def setUp(self):
 		self.user = User.objects.create_user(username='gonzalo', password='testpass123')
 		self.client.force_login(self.user)
@@ -57,7 +58,7 @@ class ExpenseBudgetWarningTests(TestCase):
 		self.assertFalse(any('Has superado el presupuesto de este viaje' in message for message in messages))
 
 
-class TripDateIntegrityTests(TestCase):
+class TripDateIntegrityTests(PoketripTestCase):
 	def setUp(self):
 		self.user = User.objects.create_user(username='maria', password='testpass123')
 		self.client.force_login(self.user)

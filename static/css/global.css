@@ -2494,3 +2494,37 @@ img { display: block; max-width: 100%; }
         scroll-behavior: auto !important;
     }
 }
+
+/* ── Workspace del viaje: barra de secciones ── */
+.trip-tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 22px;
+    padding: 5px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.trip-tabs::-webkit-scrollbar { display: none; }
+.trip-tabs__item {
+    flex: 1;
+    text-align: center;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--gray-600);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+}
+.trip-tabs__item:hover { color: var(--black); background: var(--gray-50); }
+.trip-tabs__item--active {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-deep) 100%);
+    color: var(--white);
+    box-shadow: 0 3px 10px rgba(15, 118, 110, 0.28);
+}
+.trip-tabs__item--active:hover { color: var(--white); }
