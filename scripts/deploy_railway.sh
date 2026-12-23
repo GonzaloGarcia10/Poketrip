@@ -48,7 +48,7 @@ railway variables --set "ALLOWED_HOSTS=.up.railway.app,healthcheck.railway.app" 
 # SECURE_SSL_REDIRECT=True toda respuesta sería un 301 y el healthcheck fallaría.
 railway variables --set "SECURE_SSL_REDIRECT=false" >/dev/null
 
-for key in OPENAI_API_KEY RESEND_API_KEY DEFAULT_FROM_EMAIL; do
+for key in QDIV0_API_KEY RESEND_API_KEY DEFAULT_FROM_EMAIL; do
   value="$(grep -E "^${key}=" .env | cut -d= -f2- || true)"
   [ -n "$value" ] && railway variables --set "${key}=${value}" >/dev/null
 done

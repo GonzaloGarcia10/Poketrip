@@ -50,7 +50,7 @@ class ApiIaTests(PoketripTestCase):
         self.assertEqual(response.status_code, 405)
 
     def test_chat_sin_api_key_devuelve_503(self):
-        # OPENAI_API_KEY se fuerza a '' en tests.base.PoketripTestCase
+        # QDIV0_API_KEY se fuerza a '' en tests.base.PoketripTestCase
         self.client.force_login(self.owner)
         response = self.client.post(
             reverse('api_ia_chat', kwargs={'trip_pk': self.trip.pk}),

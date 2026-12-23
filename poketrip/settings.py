@@ -199,18 +199,20 @@ SITE_PROTOCOL = config('SITE_PROTOCOL', default='http')
 GOOGLE_ANALYTICS_ID      = config('GOOGLE_ANALYTICS_ID', default='')
 GOOGLE_SITE_VERIFICATION = config('GOOGLE_SITE_VERIFICATION', default='')
 
-# OpenAI
-OPENAI_API_KEY = config('OPENAI_API_KEY', default='')
-# Endpoint y modelo del asistente IA. Si OPENAI_API_BASE está vacío se usa
-# la API oficial de OpenAI; con qdiv0 (p. ej.) se apunta a
-# https://api.qdiv0.com/v1 y al identificador del modelo correspondiente.
-OPENAI_API_BASE = config('OPENAI_API_BASE', default='')
-OPENAI_MODEL = config('OPENAI_MODEL', default='gpt-4o-mini')
+# Asistente IA: qdiv0 (API compatible con OpenAI)
+# Los nombres actuales son QDIV0_*; por compatibilidad hacia atrás también
+# se aceptan los antiguos OPENAI_* (qdiv0 gana si ambos existen).
+QDIV0_API_KEY = config('QDIV0_API_KEY', default='') or config('OPENAI_API_KEY', default='')
+# Endpoint y modelo del asistente IA. Si QDIV0_API_BASE está vacío se usa
+# la API oficial de OpenAI; con qdiv0 se apunta a https://api.qdiv0.com/v1
+# y al identificador del modelo correspondiente.
+QDIV0_API_BASE = config('QDIV0_API_BASE', default='') or config('OPENAI_API_BASE', default='')
+QDIV0_MODEL = config('QDIV0_MODEL', default='') or config('OPENAI_MODEL', default='') or 'gpt-4o-mini'
 # Esfuerzo de razonamiento para modelos "thinking" (p. ej. Qwen en qdiv0):
 # 'low' acelera mucho la respuesta sin perder calidad. Solo se envía cuando
-# hay OPENAI_API_BASE (proveedor personalizado); con la API oficial de
+# hay QDIV0_API_BASE (proveedor personalizado); con la API oficial de
 # OpenAI se ignora para no romper peticiones.
-OPENAI_REASONING_EFFORT = config('OPENAI_REASONING_EFFORT', default='low')
+QDIV0_REASONING_EFFORT = config('QDIV0_REASONING_EFFORT', default='') or config('OPENAI_REASONING_EFFORT', default='low')
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field

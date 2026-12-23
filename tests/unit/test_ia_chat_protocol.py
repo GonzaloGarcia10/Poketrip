@@ -71,7 +71,7 @@ def _split_events(events):
     return text, done
 
 
-@override_settings(OPENAI_API_KEY='clave-de-test')
+@override_settings(QDIV0_API_KEY='clave-de-test')
 class ChatProtocolTests(PoketripTestCase):
     """Los tests fuerzan una clave no vacía para pasar el guard 503,
     pero el cliente real se sustituye por FakeClient en cada test."""

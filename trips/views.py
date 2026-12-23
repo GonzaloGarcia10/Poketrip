@@ -714,13 +714,13 @@ def _sse_event(payload):
 def _ia_extra_kwargs():
     """Parámetros extra para la API de IA según la configuración.
 
-    'reasoning_effort' solo se envía con proveedores propios (OPENAI_API_BASE),
+    'reasoning_effort' solo se envía con proveedores propios (QDIV0_API_BASE),
     ya que la API oficial de OpenAI lo rechazaría en modelos no reasoning.
     """
     from django.conf import settings as django_settings
     extra = {}
-    effort = getattr(django_settings, 'OPENAI_REASONING_EFFORT', '')
-    if effort and getattr(django_settings, 'OPENAI_API_BASE', ''):
+    effort = getattr(django_settings, 'QDIV0_REASONING_EFFORT', '')
+    if effort and getattr(django_settings, 'QDIV0_API_BASE', ''):
         extra['extra_body'] = {'reasoning_effort': effort}
     return extra
 
@@ -736,8 +736,8 @@ def _ia_client():
     la clave o el endpoint.
     """
     from django.conf import settings as django_settings
-    key = getattr(django_settings, 'OPENAI_API_KEY', '')
-    base = getattr(django_settings, 'OPENAI_API_BASE', '') or None
+    key = getattr(django_settings, 'QDIV0_API_KEY', '')
+    base = getattr(django_settings, 'QDIV0_API_BASE', '') or None
     cache = _IA_CLIENT_CACHE
     if cache['client'] is None or cache['key'] != key or cache['base'] != base:
         from openai import OpenAI
@@ -847,14 +847,14 @@ def api_ia_chat(request, trip_pk):
     if not message:
         message = 'Describe lo que ves en esta imagen.'
 
-    api_key = getattr(django_settings, 'OPENAI_API_KEY', '')
+    api_key = getattr(django_settings, 'QDIV0_API_KEY', '')
     if not api_key or api_key.startswith('sk-pon'):
-        return JsonResponse({'error': 'API key de OpenAI no configurada. Añade tu clave en .env'}, status=503)
+        return JsonResponse({'error': 'API key de IA no configurada (QDIV0_API_KEY). Añade tu clave en .env'}, status=503)
 
     try:
         client = _ia_client()
 
-        ia_model = getattr(django_settings, 'OPENAI_MODEL', 'gpt-4o-mini')
+        ia_model = getattr(django_settings, 'QDIV0_MODEL', 'gpt-4o-mini')
         total_days = (trip.end_date - trip.start_date).days + 1 if trip.start_date and trip.end_date else 7
 
         # Build rich trip context 
@@ -1006,13 +1006,13 @@ def api_ia_chat_general(request):
     if not message:
         message = 'Describe lo que ves en esta imagen.'
 
-    api_key = getattr(django_settings, 'OPENAI_API_KEY', '')
+    api_key = getattr(django_settings, 'QDIV0_API_KEY', '')
     if not api_key or api_key.startswith('sk-pon'):
-        return JsonResponse({'error': 'API key de OpenAI no configurada.'}, status=503)
+        return JsonResponse({'error': 'API key de IA no configurada (QDIV0_API_KEY).'}, status=503)
 
     try:
         client = _ia_client()
-        ia_model = getattr(django_settings, 'OPENAI_MODEL', 'gpt-4o-mini')
+        ia_model = getattr(django_settings, 'QDIV0_MODEL', 'gpt-4o-mini')
 
         # Viajes del usuario (propios + compartidos) para que el asistente
         # pueda proponer crear viajes o añadir actividades al itinerario.

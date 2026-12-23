@@ -147,9 +147,9 @@ La aplicación enriquece la pantalla de detalle del viaje con información obten
 
 PokeTrip incorpora un asistente de IA que responde preguntas sobre viajes y, desde el chat general, puede **proponer acciones que la web ejecuta con un clic del usuario**: crear un viaje (`create_trip`), añadir actividades al itinerario (`add_items`), añadir **gastos** (`add_expenses`), **reservas** (`add_reservations`) y **documentos** (`add_documents`, creados sin archivo como pendientes de subir). El modelo nunca escribe datos por su cuenta: siempre termina su respuesta con un bloque JSON que la web convierte en una tarjeta con botón de confirmación.
 
-El proveedor se configura por variables de entorno: `OPENAI_API_KEY` (obligatoria), `OPENAI_API_BASE` (endpoint opcional; si se omite se usa la API oficial de OpenAI — p. ej. `https://api.qdiv0.com/v1` para qdiv0) y `OPENAI_MODEL` (identificador del modelo; por defecto `gpt-4o-mini`).
+El proveedor se configura por variables de entorno: `QDIV0_API_KEY` (obligatoria), `QDIV0_API_BASE` (endpoint opcional; si se omite se usa la API oficial de OpenAI — p. ej. `https://api.qdiv0.com/v1` para qdiv0) y `QDIV0_MODEL` (identificador del modelo; por defecto `gpt-4o-mini`). Los antiguos nombres `OPENAI_*` siguen aceptándose como respaldo.
 
-El chat responde **en streaming (SSE)**: el texto aparece en la web mientras se genera. Para modelos "reasoning" como los Qwen de qdiv0, `OPENAI_REASONING_EFFORT=low` (valor por defecto) acorta el tiempo de respuesta; solo se envía cuando hay `OPENAI_API_BASE` configurado.
+El chat responde **en streaming (SSE)**: el texto aparece en la web mientras se genera. Para modelos "reasoning" como los Qwen de qdiv0, `QDIV0_REASONING_EFFORT=low` (valor por defecto) acorta el tiempo de respuesta; solo se envía cuando hay `QDIV0_API_BASE` configurado.
 
 ## Requisitos mínimos
 
@@ -176,8 +176,9 @@ El proyecto utiliza variables de entorno para separar la configuración del cód
 - `ALLOWED_HOSTS`
 - `CSRF_TRUSTED_ORIGINS`
 - `DATABASE_URL`
-- `OPENAI_API_KEY` (y opcionalmente `OPENAI_API_BASE` / `OPENAI_MODEL` para usar
-  una API compatible con OpenAI en vez de la oficial)
+- `QDIV0_API_KEY` (y opcionalmente `QDIV0_API_BASE` / `QDIV0_MODEL` para usar
+  una API compatible con OpenAI en vez de la oficial; los nombres antiguos
+  `OPENAI_*` siguen aceptándose como respaldo)
 
 Ejemplo orientativo:
 
@@ -187,9 +188,9 @@ DEBUG=True
 ALLOWED_HOSTS=127.0.0.1,localhost
 CSRF_TRUSTED_ORIGINS=
 DATABASE_URL=sqlite:///db.sqlite3
-OPENAI_API_KEY=
-OPENAI_API_BASE=
-OPENAI_MODEL=
+QDIV0_API_KEY=
+QDIV0_API_BASE=
+QDIV0_MODEL=
 ```
 
 ## Ejecución del proyecto
@@ -330,7 +331,7 @@ Variables relevantes en producción:
 - `ALLOWED_HOSTS=poketrip-production.up.railway.app,healthcheck.railway.app,.railway.app`
 - `SITE_DOMAIN=poketrip-production.up.railway.app` y `SITE_PROTOCOL=https`
 - `DATABASE_URL` (PostgreSQL gestionado del proyecto)
-- `SECRET_KEY`, `OPENAI_API_KEY`, `RESEND_API_KEY`, `DEFAULT_FROM_EMAIL`
+- `SECRET_KEY`, `QDIV0_API_KEY`, `RESEND_API_KEY`, `DEFAULT_FROM_EMAIL`
 - `SECURE_SSL_REDIRECT=false`
 
 > **Healthcheck:** Railway comprueba `GET /accounts/login/` esperando un `2xx`

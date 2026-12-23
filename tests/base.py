@@ -9,7 +9,8 @@ from django.test import TestCase, override_settings
 @override_settings(
     # Nunca enviar correos reales durante los tests.
     EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
-    # Nunca llamar a OpenAI durante los tests.
+    # Nunca llamar a la IA (qdiv0/OpenAI) durante los tests.
+    QDIV0_API_KEY='',
     OPENAI_API_KEY='',
     # Nunca usar credenciales reales de Google OAuth (aunque estén en el
     # entorno/.env): los tests de Google Auth las simulan con override.
