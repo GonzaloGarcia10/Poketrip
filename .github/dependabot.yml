@@ -1,0 +1,29 @@
+# Dependabot: mantenimiento automático de dependencias.
+# Abre PRs semanales con actualizaciones; cada PR dispara la suite de tests
+# (.github/workflows/tests.yml) y el gate de CI, así nada entra sin revisión.
+version: 2
+updates:
+  # Dependencias Python (requirements.txt, con versiones fijadas con ==)
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "python"
+    commit-message:
+      prefix: "deps"
+
+  # Versiones de las GitHub Actions usadas en los workflows
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    labels:
+      - "dependencies"
+      - "ci"
+    commit-message:
+      prefix: "deps"
