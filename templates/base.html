@@ -276,7 +276,7 @@ function closeIAModal() {
 function resetIAChat() {
   iaChatHistory = [];
   const msgs = document.getElementById('ia-messages');
-  msgs.innerHTML = '<div class="ia-msg ia-msg--bot"><div class="ia-msg__bubble">¡Hola! 👋 Soy tu asistente de PokeTrip. Puedo <b>crear viajes</b> por ti, <b>añadir actividades a tu itinerario</b> con un clic y resolver dudas de viaje. Selecciona un viaje arriba para planificar con sus datos reales. ¿En qué puedo ayudarte?</div></div>';
+  msgs.innerHTML = '<div class="ia-msg ia-msg--bot"><div class="ia-msg__bubble">¡Hola! 👋 Soy tu asistente de PokeTrip. Puedo <b>crear viajes</b>, <b>añadir actividades al itinerario</b>, <b>gastos</b>, <b>reservas</b> y <b>documentos</b> con un clic, y resolver dudas de viaje. Selecciona un viaje arriba para planificar con sus datos reales. ¿En qué puedo ayudarte?</div></div>';
 }
 
 function appendMsg(role, html, items) {
@@ -399,6 +399,63 @@ function sendIA() {
         btn.onclick = function() { createTripFromChat(this); };
         msgDiv.appendChild(card);
       }
+      // Tarjetas de gastos / reservas / documentos (acciones de add-data)
+      if (finalProposal && ['add_expenses', 'add_reservations', 'add_documents'].includes(finalProposal.action)) {
+        const p = finalProposal;
+        const meta = {
+          add_expenses: {kind: 'expenses', title: '💶 Gastos propuestos', btn: 'Añadir gastos'},
+          add_reservations: {kind: 'reservations', title: '🎫 Reservas propuestas', btn: 'Añadir reservas'},
+          add_documents: {kind: 'documents', title: '📄 Documentos propuestos', btn: 'Añadir documentos'},
+        }[p.action];
+        let rows = '';
+        if (p.action === 'add_expenses') {
+          const list = p.expenses || [];
+          const total = list.reduce((s, e) => s + (parseFloat(String(e.amount).replace(',', '.')) || 0), 0);
+          rows = list.map(e => `
+            <div class="ia-item">
+              <span>${expenseEmoji(e.category)}</span>
+              <div>
+                <div class="ia-item__title">${escapeHtml(e.concept || 'Gasto')}</div>
+                <div class="ia-item__meta">${(parseFloat(String(e.amount).replace(',', '.')) || 0).toFixed(2)} ${escapeHtml(e.currency || 'EUR')}${e.date ? ' · ' + escapeHtml(e.date) : ''}</div>
+              </div>
+            </div>`).join('');
+          if (total) {
+            rows += `<div class="ia-item__meta" style="text-align:right;margin-top:6px;">Total: <b>${total.toFixed(2)} ${escapeHtml((list[0] || {}).currency || 'EUR')}</b></div>`;
+          }
+        } else if (p.action === 'add_reservations') {
+          rows = (p.reservations || []).map(r => `
+            <div class="ia-item">
+              <span>${reservationEmoji(r.reservation_type)}</span>
+              <div>
+                <div class="ia-item__title">${escapeHtml(r.provider || 'Reserva')}</div>
+                <div class="ia-item__meta">${escapeHtml(r.reservation_type || '')}${r.start_date ? ' · ' + escapeHtml(r.start_date) : ''}${r.locator ? ' · ' + escapeHtml(r.locator) : ''}</div>
+              </div>
+            </div>`).join('');
+        } else {
+          rows = (p.documents || []).map(d => `
+            <div class="ia-item">
+              <span>📄</span>
+              <div>
+                <div class="ia-item__title">${escapeHtml(d.name || 'Documento')}</div>
+                <div class="ia-item__meta">Se creará sin archivo — sube el PDF después</div>
+              </div>
+            </div>`).join('');
+        }
+        const card = document.createElement('div');
+        card.className = 'ia-items-card';
+        card.innerHTML = `
+          <div class="ia-items-card__title">${meta.title}</div>
+          ${rows}
+          <button class="btn-primary" style="width:100%;margin-top:12px;font-size:0.82rem;">
+            ${meta.btn}
+          </button>`;
+        const btn = card.querySelector('button');
+        btn.dataset.kind = meta.kind;
+        btn.dataset.tripId = p.trip_id || finalTripId;
+        btn.dataset.payload = JSON.stringify(p);
+        btn.onclick = function() { addTripData(this); };
+        msgDiv.appendChild(card);
+      }
       msgs.scrollTop = msgs.scrollHeight;
     };
 
@@ -472,8 +529,43 @@ function createTripFromChat(btn) {
   });
 }
 
+function addTripData(btn) {
+  const kind = btn.dataset.kind;
+  const tripId = btn.dataset.tripId;
+  const payload = JSON.parse(btn.dataset.payload);
+  const labels = {expenses: 'gastos', reservations: 'reservas', documents: 'documentos'};
+  const label = labels[kind] || 'datos';
+  btn.textContent = `Añadiendo ${label}...`;
+  btn.disabled = true;
+  fetch(`/trips/api/ia/${tripId}/add-data/`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken')},
+    body: JSON.stringify(payload),
+  })
+  .then(r => r.json().then(d => { if (!r.ok) throw new Error(d.error || `Error ${r.status}`); return d; }))
+  .then(data => {
+    btn.textContent = `✅ ${data.added} ${label} añadidos`;
+    btn.style.background = '#16a34a';
+    setTimeout(() => {
+      btn.outerHTML = `<a href="${data.url}" class="btn-primary" style="width:100%;display:block;text-align:center;font-size:0.82rem;margin-top:4px;text-decoration:none;border-radius:8px;padding:10px;">Ver ${label} →</a>`;
+    }, 1200);
+  })
+  .catch(err => {
+    btn.textContent = `⚠️ ${err.message || 'No se pudo añadir'}`;
+    btn.disabled = false;
+  });
+}
+
 function typeEmoji(t) {
   return {activity:'🎯',transport:'✈️',meal:'🍽️',accommodation:'🏨',other:'📌'}[t]||'📌';
+}
+
+function expenseEmoji(t) {
+  return {transport:'🚆',accommodation:'🏨',food:'🍽️',activities:'🎯',other:'📌'}[t]||'📌';
+}
+
+function reservationEmoji(t) {
+  return {flight:'✈️',hotel:'🏨',car:'🚗',activity:'🎯',other:'📌'}[t]||'📌';
 }
 
 function escapeHtml(s) {

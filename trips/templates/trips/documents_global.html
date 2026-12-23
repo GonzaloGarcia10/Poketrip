@@ -37,10 +37,12 @@
         <div class="doc-item__info">
           <span class="doc-item__name">{{ doc.name }}</span>
           <span class="doc-item__meta">
-            {{ doc.trip.title }} &nbsp;·&nbsp; {{ doc.uploaded_at|date:"d/m/Y" }}
+            {{ doc.trip.title }} &nbsp;·&nbsp;
+            {% if doc.file %}{{ doc.uploaded_at|date:"d/m/Y" }}{% else %}📎 Pendiente de subir{% endif %}
           </span>
         </div>
         <div class="doc-item__actions">
+          {% if doc.file %}
           <!-- Previsualizar -->
           <button type="button" class="doc-action" title="Previsualizar"
             onclick="previewDoc('{{ doc.file.url }}', '{{ doc.name }}', '{{ doc.mime_type }}')">
@@ -50,6 +52,7 @@
           <a href="{{ doc.file.url }}" download class="doc-action" title="Descargar">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           </a>
+          {% endif %}
           <!-- Eliminar -->
           {% if doc.uploaded_by == request.user or doc.trip.owner == request.user %}
           <form method="post" action="{% url 'document_delete' doc.trip.pk doc.pk %}" style="display:inline;">

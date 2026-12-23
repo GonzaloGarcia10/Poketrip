@@ -37,5 +37,6 @@ urlpatterns = [
     path('api/ia/chat/', views.api_ia_chat_general, name='api_ia_chat_general'),
     path('api/ia/<int:trip_pk>/chat/', views.api_ia_chat, name='api_ia_chat'),
     path('api/ia/<int:trip_pk>/add-items/', views.api_ia_add_items, name='api_ia_add_items'),
+    path('api/ia/<int:trip_pk>/add-data/', views.api_ia_add_trip_data, name='api_ia_add_trip_data'),
     path('api/ia/create-trip/', views.api_ia_create_trip, name='api_ia_create_trip'),
 ]

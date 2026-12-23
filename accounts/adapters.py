@@ -1,8 +1,11 @@
 import uuid
-from allauth.socialaccount.adapter import DefaultSocialAccountAdapter
+
+from django.conf import settings
+from django.contrib import messages
 from django.core.mail import send_mail
 from django.template.loader import render_to_string
-from django.conf import settings
+
+from allauth.socialaccount.adapter import DefaultSocialAccountAdapter
 
 
 class SocialAccountAdapter(DefaultSocialAccountAdapter):
@@ -38,6 +41,11 @@ class SocialAccountAdapter(DefaultSocialAccountAdapter):
         is_new = not sociallogin.is_existing
         user = super().save_user(request, sociallogin, form)
         if is_new and sociallogin.account.provider == 'google' and user.email:
+            messages.success(
+                request,
+                '🎉 ¡Te has registrado en PokeTrip con tu cuenta de Google! '
+                'Este es tu dashboard: crea tu primer viaje cuando quieras.',
+            )
             _accept_pending_invites(user)
             try:
                 body = render_to_string('accounts/welcome_google_email.txt', {
@@ -57,7 +65,51 @@ class SocialAccountAdapter(DefaultSocialAccountAdapter):
 
     def pre_social_login(self, request, sociallogin):
         if sociallogin.is_existing:
+            # Usuario que ya había entrado con Google antes.
             _accept_pending_invites(sociallogin.user)
+            return
+        # Cuenta de Google nueva cuyo email YA existe en PokeTrip (se
+        # registró antes con ese email): vinculamos la cuenta de Google al
+        # usuario existente para que conserve todos sus datos. Se hace aquí
+        # de forma explícita (y no con el "email authentication" de allauth)
+        # porque este borraría la contraseña del usuario al vincular.
+        user = _find_user_by_email(sociallogin)
+        if user:
+            sociallogin.connect(request, user)
+            _accept_pending_invites(user)
+            messages.success(
+                request,
+                '🔗 Ya tenías cuenta en PokeTrip con ese email: la hemos '
+                'vinculado a tu cuenta de Google. Todos tus viajes y datos '
+                'siguen aquí.',
+            )
+
+
+def _find_user_by_email(sociallogin):
+    """Busca un usuario de PokeTrip cuyo email coincida con el de la cuenta
+    social (el email de Google llega verificado)."""
+    from django.contrib.auth import get_user_model
+    from allauth.account.models import EmailAddress
+
+    emails = [ea.email.lower() for ea in sociallogin.email_addresses
+              if ea.verified and ea.email]
+    if not emails and sociallogin.user.email:
+        emails.append(sociallogin.user.email.lower())
+    for email in emails:
+        # 1) EmailAddress verificado.
+        ea = (EmailAddress.objects.filter(email__iexact=email, verified=True)
+              .select_related('user').first())
+        if ea:
+            return ea.user
+        # 2) Cualquier EmailAddress (registro con verificación 'none').
+        ea = EmailAddress.objects.filter(email__iexact=email).select_related('user').first()
+        if ea:
+            return ea.user
+        # 3) Columna email del propio usuario.
+        user = get_user_model().objects.filter(email__iexact=email).first()
+        if user:
+            return user
+    return None
 
 
 def _accept_pending_invites(user):

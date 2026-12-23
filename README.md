@@ -130,7 +130,7 @@ La aplicación enriquece la pantalla de detalle del viaje con información obten
 
 ### 8. Asistente con IA
 
-PokeTrip incorpora un asistente de IA que puede responder preguntas generales sobre viajes y, en determinados contextos, sugerir actividades para el itinerario del usuario.
+PokeTrip incorpora un asistente de IA que responde preguntas sobre viajes y, desde el chat general, puede **proponer acciones que la web ejecuta con un clic del usuario**: crear un viaje (`create_trip`), añadir actividades al itinerario (`add_items`), añadir **gastos** (`add_expenses`), **reservas** (`add_reservations`) y **documentos** (`add_documents`, creados sin archivo como pendientes de subir). El modelo nunca escribe datos por su cuenta: siempre termina su respuesta con un bloque JSON que la web convierte en una tarjeta con botón de confirmación.
 
 El proveedor se configura por variables de entorno: `OPENAI_API_KEY` (obligatoria), `OPENAI_API_BASE` (endpoint opcional; si se omite se usa la API oficial de OpenAI — p. ej. `https://api.qdiv0.com/v1` para qdiv0) y `OPENAI_MODEL` (identificador del modelo; por defecto `gpt-4o-mini`).
 
@@ -346,11 +346,14 @@ Además, `trips/tests.py` contiene tests específicos de gastos y fechas.
 
 Destacados de la suite:
 - `tests/unit/test_ia_chat_protocol.py`: protocolo SSE de los chats IA con un
-  cliente simulado (propuesta de crear viaje, añadir al itinerario, y la
-  regresión del "chunk único" que perdía el bloque JSON). Nunca llama a la API.
+  cliente simulado (crear viaje, añadir al itinerario, gastos, reservas y
+  documentos, y la regresión del "chunk único" que perdía el bloque JSON).
+  Nunca llama a la API.
 - `tests/integration/test_google_auth.py`: guard de Google OAuth sin
   credenciales (nunca 500), redirección a Google con credenciales, visibilidad
-  del botón y prioridad de las credenciales de entorno sobre la BD.
+  del botón, prioridad de las credenciales de entorno sobre la BD y
+  vinculación de la cuenta Google con un usuario PokeTrip existente por email
+  (registro automático + aviso si el email es nuevo).
 
 Ejecutar toda la suite:
 

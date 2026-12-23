@@ -171,8 +171,10 @@ SOCIALACCOUNT_AUTO_SIGNUP = True
 ACCOUNT_SIGNUP_FIELDS = ['email*', 'password1*', 'password2*']
 ACCOUNT_LOGIN_METHODS = {'username', 'email'}
 SOCIALACCOUNT_EMAIL_REQUIRED = False
-SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
-SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
+# El vinculado de cuentas por email se hace de forma EXPLÍCITA en
+# accounts/adapters.py (pre_social_login). Se deja el "email authentication"
+# de allauth desactivado porque, como el registro no verifica emails,
+# borraría la contraseña del usuario al entrar con Google.
 SOCIALACCOUNT_ADAPTER = 'accounts.adapters.SocialAccountAdapter'
 
 # Email — usa Resend HTTP API si hay API key, si no imprime en consola (desarrollo)

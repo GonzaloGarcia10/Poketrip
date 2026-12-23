@@ -111,7 +111,9 @@ class Document(models.Model):
     uploaded_by = models.ForeignKey(User, on_delete=models.CASCADE, related_name='documents')
     name = models.CharField(max_length=200)
     mime_type = models.CharField(max_length=100, blank=True)
-    file = models.FileField(upload_to='documents/')
+    # null=True: la IA puede crear "documentos" como lista de pendientes
+    # (p. ej. "Pasaporte") sin archivo; el usuario sube el PDF después.
+    file = models.FileField(upload_to='documents/', null=True, blank=True)
     uploaded_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

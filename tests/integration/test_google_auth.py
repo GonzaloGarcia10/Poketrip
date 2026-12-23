@@ -6,7 +6,10 @@ Cubren lo verificado manualmente en producción:
   - con credenciales (variables de entorno) el botón aparece y el guard
     redirige a accounts.google.com con client_id y redirect_uri correctos,
   - el adapter prioriza las credenciales de entorno sobre las SocialApp de
-    la base de datos (sin esto, allauth lanza MultipleObjectsReturned).
+    la base de datos (sin esto, allauth lanza MultipleObjectsReturned),
+  - si el email de la cuenta Google ya existe en PokeTrip, la cuenta se
+    VINCULA al usuario existente (conserva todos sus datos) y se le avisa;
+    si es un email nuevo, se registra automáticamente y se le avisa.
 """
 from django.test import RequestFactory, override_settings
 
@@ -112,3 +115,125 @@ class GoogleAuthTests(PoketripTestCase):
         SocialApp.objects.create(
             provider='google', name='Google', client_id='c', secret='s')
         self.assertTrue(google_oauth_enabled())
+
+
+class GoogleLinkingTests(PoketripTestCase):
+    """Vinculación de cuentas Google con cuentas PokeTrip existentes:
+    si el email ya existe, la cuenta de Google se vincula al usuario
+    (conserva todos sus datos) y se le avisa con un mensaje; si el email
+    es nuevo, se registra automáticamente y también se le avisa."""
+
+    UID = 'uid-google-test'
+
+    def setUp(self):
+        from django.contrib.messages.storage.fallback import FallbackStorage
+        from django.contrib.sessions.backends.db import SessionStore
+        self.request = RequestFactory().get('/accounts/google/login/callback/')
+        self.request.session = SessionStore()
+        self.request._messages = FallbackStorage(self.request)
+
+    def _adapter(self):
+        from accounts.adapters import SocialAccountAdapter
+        return SocialAccountAdapter(self.request)
+
+    def _social_login(self, email, uid=None):
+        """Simula el SocialLogin que produce el callback de Google."""
+        from unittest import mock
+        from allauth.account.models import EmailAddress
+        from allauth.socialaccount.models import SocialAccount, SocialLogin
+        from django.contrib.auth.models import User
+
+        account = SocialAccount(provider='google', uid=uid or self.UID)
+        # Evita instanciar el provider real dentro de connect().
+        account._provider = mock.Mock()
+        return SocialLogin(
+            user=User(email=email),
+            account=account,
+            email_addresses=[EmailAddress(email=email, verified=True)],
+        )
+
+    # ── Vinculación con cuentas existentes ──
+
+    def test_vincula_por_emailaddress_verificado(self):
+        from allauth.account.models import EmailAddress
+        from allauth.socialaccount.models import SocialAccount
+
+        user = self.make_user('linka_verif', email='linkaverif@example.com')
+        EmailAddress.objects.create(
+            user=user, email='linkaverif@example.com', verified=True, primary=True)
+        sl = self._social_login('LINKAVERIF@EXAMPLE.COM')  # no distingue mayúsculas
+        self._adapter().pre_social_login(self.request, sl)
+
+        account = SocialAccount.objects.get(provider='google', uid=self.UID)
+        self.assertEqual(account.user, user)
+        self.assertTrue(sl.is_existing)
+
+    def test_vincula_por_columna_email_del_usuario(self):
+        # Usuario creado directamente: no tiene EmailAddress, solo User.email.
+        from allauth.socialaccount.models import SocialAccount
+
+        user = self.make_user('linka_column', email='linkacolumn@example.com')
+        sl = self._social_login('linkacolumn@example.com')
+        self._adapter().pre_social_login(self.request, sl)
+
+        account = SocialAccount.objects.get(provider='google', uid=self.UID)
+        self.assertEqual(account.user, user)
+
+    def test_email_nuevo_no_vincula_nada(self):
+        from allauth.socialaccount.models import SocialAccount
+
+        sl = self._social_login('nadie@example.com')
+        self._adapter().pre_social_login(self.request, sl)
+        self.assertFalse(SocialAccount.objects.filter(
+            provider='google', uid=self.UID).exists())
+        self.assertIsNone(sl.account.user_id)
+
+    def test_mensaje_al_vincular_con_cuenta_existente(self):
+        from django.contrib.messages import get_messages
+
+        self.make_user('linka_msg', email='linkamsg@example.com')
+        sl = self._social_login('linkamsg@example.com')
+        self._adapter().pre_social_login(self.request, sl)
+        textos = [str(m) for m in get_messages(self.request)]
+        self.assertTrue(any('vinculado' in t for t in textos), textos)
+
+    def test_vinculacion_acepta_invitaciones_pendientes(self):
+        from trips.models import TripMembership
+
+        user = self.make_user('linka_invita', email='linkainvita@example.com')
+        trip = self.make_trip(user, title='Viaje con invitación')
+        TripMembership.objects.create(
+            trip=trip, invited_email='linkainvita@example.com',
+            role='invitado', status='pending')
+        sl = self._social_login('linkainvita@example.com')
+        self._adapter().pre_social_login(self.request, sl)
+
+        membership = TripMembership.objects.get(
+            invited_email='linkainvita@example.com')
+        self.assertEqual(membership.status, 'accepted')
+        self.assertEqual(membership.user, user)
+
+    # ── Cuentas nuevas: registro automático + aviso ──
+
+    def test_registro_nuevo_crea_usuario_cuenta_y_avisa(self):
+        from allauth.socialaccount.models import SocialAccount
+        from django.contrib.messages import get_messages
+
+        sl = self._social_login('regnenuevo@example.com')
+        user = self._adapter().save_user(self.request, sl)
+        self.assertTrue(user.pk)
+        self.assertTrue(SocialAccount.objects.filter(
+            provider='google', uid=self.UID, user=user).exists())
+        textos = [str(m) for m in get_messages(self.request)]
+        self.assertTrue(any('registrado' in t for t in textos), textos)
+
+    def test_usuario_retornante_no_duplica_cuenta(self):
+        from allauth.socialaccount.models import SocialAccount
+
+        user = self.make_user('retorna', email='retorna@example.com')
+        SocialAccount.objects.create(user=user, provider='google', uid='uid-retorno')
+        sl = self._social_login('retorna@example.com', uid='uid-retorno')
+        sl.user = user  # cuenta social ya existente → is_existing es True
+        self._adapter().pre_social_login(self.request, sl)
+        self.assertEqual(
+            SocialAccount.objects.filter(user=user, provider='google').count(), 1)

@@ -127,6 +127,59 @@ class ChatProtocolTests(PoketripTestCase):
         self.assertEqual(done['items'][0]['title'], 'Museo')
         self.assertNotIn('```', text)
 
+    def test_general_propone_add_expenses(self):
+        self._use_chunks([
+            _chunk('Te dejo el presupuesto:'),
+            _chunk('```json\n{"action": "add_expenses", "trip_id": %d, "expenses": ['
+                   '{"concept": "Vuelo ida", "category": "transport", "amount": 320.5, '
+                   '"currency": "EUR", "date": "2027-04-05"}]}\n```' % self.trip.pk),
+        ])
+        response = _post_chat(self.client, '/trips/api/ia/chat/',
+                              'Añade el vuelo a los gastos de mi viaje')
+        text, done = _split_events(_collect_sse(response))
+        proposal = done.get('proposal')
+        self.assertIsNotNone(proposal)
+        self.assertEqual(proposal['action'], 'add_expenses')
+        self.assertEqual(proposal['trip_id'], self.trip.pk)
+        self.assertEqual(len(proposal['expenses']), 1)
+        self.assertEqual(proposal['expenses'][0]['concept'], 'Vuelo ida')
+        # No debe tratarse como items de itinerario
+        self.assertEqual(done.get('items', []), [])
+        self.assertNotIn('```', text)
+
+    def test_general_propone_add_reservations(self):
+        self._use_chunks([
+            _chunk('Anotado:'),
+            _chunk('```json\n{"action": "add_reservations", "trip_id": %d, "reservations": ['
+                   '{"reservation_type": "flight", "provider": "Iberia", '
+                   '"start_date": "2027-04-05"}]}\n```' % self.trip.pk),
+        ])
+        response = _post_chat(self.client, '/trips/api/ia/chat/',
+                              'Guarda mi reserva de vuelo')
+        text, done = _split_events(_collect_sse(response))
+        proposal = done.get('proposal')
+        self.assertIsNotNone(proposal)
+        self.assertEqual(proposal['action'], 'add_reservations')
+        self.assertEqual(proposal['reservations'][0]['provider'], 'Iberia')
+        self.assertEqual(done.get('items', []), [])
+        self.assertNotIn('```', text)
+
+    def test_general_propone_add_documents(self):
+        self._use_chunks([
+            _chunk('Lista de documentos:'),
+            _chunk('```json\n{"action": "add_documents", "trip_id": %d, "documents": ['
+                   '{"name": "Pasaporte"}, {"name": "Seguro de viaje"}]}\n```' % self.trip.pk),
+        ])
+        response = _post_chat(self.client, '/trips/api/ia/chat/',
+                              'Añade los documentos que debo llevar')
+        text, done = _split_events(_collect_sse(response))
+        proposal = done.get('proposal')
+        self.assertIsNotNone(proposal)
+        self.assertEqual(proposal['action'], 'add_documents')
+        self.assertEqual(len(proposal['documents']), 2)
+        self.assertEqual(done.get('items', []), [])
+        self.assertNotIn('```', text)
+
     def test_general_json_completo_en_un_solo_chunk(self):
         """Regresión: si el proveedor manda marcador + JSON + cierre en un
         único delta, el bloque ya no se pierde (bug del chunk único)."""

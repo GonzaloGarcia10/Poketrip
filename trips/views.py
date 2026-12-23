@@ -1,5 +1,5 @@
 from datetime import timedelta
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
@@ -1021,7 +1021,7 @@ def api_ia_chat_general(request):
         ).distinct().order_by('-start_date')[:10]
         if user_trips:
             trips_block = '\n'.join(
-                f"- id={t.pk} | {t.title} | {t.destination} | {t.start_date} → {t.end_date}"
+                f"- id={t.pk} | {t.title} | {t.destination} | {t.start_date} → {t.end_date} | moneda={t.currency}"
                 for t in user_trips
             )
         else:
@@ -1054,9 +1054,28 @@ def api_ia_chat_general(request):
             "```\n"
             "Tipos: activity, transport, meal, accommodation, other. 'day' entre 1 y el número de días del viaje.\n"
             "\n"
-            "3) Si hay varios viajes y no queda claro a cuál se refiere, o es cualquier otra pregunta: responde SOLO con "
-            "texto, sin ningún bloque JSON.\n"
-            "4) Si no tiene viajes y pide añadir al itinerario, dile que cree uno primero (y usa la regla 1)."
+            "3) Añadir GASTOS a un viaje (presupuesto, vuelos, hotel, comidas…) → termina con:\n"
+            "```json\n"
+            '{"action": "add_expenses", "trip_id": 12, "expenses": [{"concept": "Vuelo ida", "category": "transport", "amount": 320.5, "currency": "EUR", "date": "2027-04-05", "notes": ""}]}\n'
+            "```\n"
+            "Categorías: transport, accommodation, food, activities, other. amount > 0 (usa la moneda del viaje), date YYYY-MM-DD.\n"
+            "\n"
+            "4) Añadir RESERVAS (vuelos, hotel, coche…) → termina con:\n"
+            "```json\n"
+            '{"action": "add_reservations", "trip_id": 12, "reservations": [{"reservation_type": "flight", "provider": "Iberia", "locator": "AB1234", "start_date": "2027-04-05", "end_date": "2027-04-12", "notes": ""}]}\n'
+            "```\n"
+            "Tipos: flight, hotel, car, activity, other. Si no sabes locator/fechas, omite esos campos.\n"
+            "\n"
+            "5) Añadir DOCUMENTOS (lista de cosas que debe llevar/aportar: pasaporte, seguro, visado…) → termina con:\n"
+            "```json\n"
+            '{"action": "add_documents", "trip_id": 12, "documents": [{"name": "Pasaporte"}, {"name": "Seguro de viaje"}]}\n'
+            "```\n"
+            "Los documentos se crean sin archivo; el usuario subirá el PDF después desde la página del viaje.\n"
+            "\n"
+            "En 2-5: si hay varios viajes y no queda claro a cuál se refiere, pregunta (sin JSON). "
+            "Nunca digas 'ya lo he creado': la web lo crea cuando el usuario pulsa el botón de la tarjeta.\n"
+            "6) Si no tiene viajes y pide cualquier acción, dile que cree uno primero (regla 1).\n"
+            "7) Cualquier otra pregunta: responde SOLO con texto, sin ningún bloque JSON."
         )
 
         messages_list = [{"role": "system", "content": system_prompt}]
@@ -1093,6 +1112,15 @@ def api_ia_chat_general(request):
                 if not isinstance(items, list):
                     items = []
                 return {'done': True, 'items': items, 'trip_id': payload.get('trip_id')}
+            if action in ('add_expenses', 'add_reservations', 'add_documents'):
+                # La propuesta completa viaja en 'proposal'; el frontend
+                # pinta la tarjeta correspondiente y la confirma con un clic.
+                return {
+                    'done': True,
+                    'items': [],
+                    'trip_id': payload.get('trip_id'),
+                    'proposal': payload,
+                }
             return {'done': True, 'items': []}
 
         response = StreamingHttpResponse(
@@ -1185,3 +1213,100 @@ def api_ia_create_trip(request):
         status='accepted',
     )
     return JsonResponse({'created': True, 'trip_id': trip.pk, 'trip_url': f'/trips/{trip.pk}/'})
+
+
+def _ia_decimal(value):
+    """Convierte un importe (número o string con coma/punto) a Decimal; None si no es válido."""
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        return Decimal(str(value).replace(',', '.'))
+    except (InvalidOperation, ValueError):
+        return None
+
+
+@login_required
+def api_ia_add_trip_data(request, trip_pk):
+    """Añade al viaje gastos, reservas o documentos propuestos por la IA
+    desde el chat general (acción confirmada con un clic en la tarjeta)."""
+    trip = get_object_or_404(Trip, pk=trip_pk)
+    if not _check_trip_access(request, trip):
+        return JsonResponse({'error': 'Sin acceso'}, status=403)
+    if request.method != 'POST':
+        return JsonResponse({'error': 'Método no permitido'}, status=405)
+
+    try:
+        data = json.loads(request.body)
+    except Exception:
+        return JsonResponse({'error': 'JSON inválido'}, status=400)
+
+    from django.utils.dateparse import parse_date
+
+    # El frontend envía la propuesta tal cual ('action': 'add_expenses'…);
+    # también se acepta 'kind' explícito.
+    kind = data.get('kind') or str(data.get('action') or '').removeprefix('add_')
+    added = 0
+
+    if kind == 'expenses':
+        for item in (data.get('expenses') or [])[:50]:
+            if not isinstance(item, dict):
+                continue
+            concept = (item.get('concept') or '').strip()[:200]
+            date = parse_date(str(item.get('date') or '').strip())
+            amount = _ia_decimal(item.get('amount'))
+            if not concept or not date or amount is None or amount <= 0:
+                continue
+            category = (item.get('category') or '').strip()
+            if category not in [c for c, _ in Expense.CATEGORY_CHOICES]:
+                category = 'other'
+            currency = str(item.get('currency') or trip.currency or 'EUR').strip()[:3].upper()
+            Expense.objects.create(
+                trip=trip,
+                paid_by=request.user,
+                category=category,
+                concept=concept,
+                amount=amount,
+                currency=currency,
+                date=date,
+                notes=(item.get('notes') or '')[:2000],
+            )
+            added += 1
+        target_url = f'/trips/{trip_pk}/expenses/'
+    elif kind == 'reservations':
+        for item in (data.get('reservations') or [])[:20]:
+            if not isinstance(item, dict):
+                continue
+            provider = (item.get('provider') or '').strip()[:200]
+            if not provider:
+                continue
+            rtype = (item.get('reservation_type') or '').strip()
+            if rtype not in [c for c, _ in Reservation.TYPE_CHOICES]:
+                rtype = 'other'
+            Reservation.objects.create(
+                trip=trip,
+                reservation_type=rtype,
+                provider=provider,
+                locator=(item.get('locator') or '').strip()[:100],
+                start_date=parse_date(str(item.get('start_date') or '').strip()),
+                end_date=parse_date(str(item.get('end_date') or '').strip()),
+                notes=(item.get('notes') or '')[:2000],
+            )
+            added += 1
+        target_url = f'/trips/{trip_pk}/reservations/'
+    elif kind == 'documents':
+        for item in (data.get('documents') or [])[:20]:
+            if not isinstance(item, dict):
+                continue
+            name = (item.get('name') or '').strip()[:200]
+            if not name:
+                continue
+            # Sin archivo: queda como pendiente; el usuario sube el PDF después.
+            Document.objects.create(trip=trip, uploaded_by=request.user, name=name)
+            added += 1
+        target_url = f'/trips/{trip_pk}/documents/'
+    else:
+        return JsonResponse({'error': 'Tipo de datos desconocido'}, status=400)
+
+    if added == 0:
+        return JsonResponse({'error': 'Ningún dato válido que añadir'}, status=400)
+    return JsonResponse({'added': added, 'url': target_url})
