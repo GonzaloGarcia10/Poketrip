@@ -383,6 +383,24 @@ Los tests nunca envían correos reales, nunca llaman a OpenAI ni usan
 credenciales reales de Google (se fuerzan a vacías/simuladas en
 `tests/base.py`, aunque estén definidas en el entorno o el `.env`).
 
+### Gate antes de subir: pre-push hook + CI
+
+Para que nada roto entre al repo hay dos capas:
+
+1. **Hook `pre-push` (local, antes del push)**: la suite corre antes de
+   subir; si falla, el push se bloquea. Una vez por clon se activa:
+
+   ```bash
+   git config core.hooksPath .githooks
+   ```
+
+   Bypass de emergencia (cambios solo de docs, por ejemplo):
+   `SKIP_TESTS=1 git push`.
+2. **GitHub Action `.github/workflows/tests.yml`**: corre la suite en cada
+   push a `main` y en cada pull request (Python 3.11, `pip install -r
+   requirements.txt`, `python manage.py test`). Sirve de red de seguridad y
+   deja el estado visible en GitHub.
+
 ### Smoke test de producción
 
 `scripts/smoke_production.py` replica las verificaciones que se hacen tras

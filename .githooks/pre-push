@@ -1,0 +1,27 @@
+#!/bin/sh
+# Hook pre-push: ejecuta la suite de tests ANTES de permitir el push.
+# Si los tests fallan, el push se bloquea (nada entra al repo roto).
+#
+# Instalación (una vez por clon):
+#   git config core.hooksPath .githooks
+#
+# Bypass de emergencia (p. ej. cambios solo de documentación):
+#   SKIP_TESTS=1 git push
+set -e
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+if [ "$SKIP_TESTS" = "1" ]; then
+    echo "⚠ SKIP_TESTS=1: tests omitidos por el usuario."
+    exit 0
+fi
+
+if [ -f .venv/bin/activate ]; then
+    # shellcheck disable=SC1091
+    . .venv/bin/activate
+fi
+
+echo "▶ Suite de tests (pre-push)..."
+python manage.py test --noinput
+echo "✔ Tests OK: push permitido."
