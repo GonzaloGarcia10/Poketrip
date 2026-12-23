@@ -1,17 +1,34 @@
 {% extends 'base.html' %}
 {% load trips_extras %}
 
-{% block title %}Dashboard — PokeTrip{% endblock %}
-{% block page_title %}Dashboard{% endblock %}
+{% block title %}Inicio — PokeTrip{% endblock %}
+{% block page_title %}Tu espacio de viaje{% endblock %}
 {% block nav_dashboard %}active{% endblock %}
 {% block bnav_dashboard %}active{% endblock %}
 
 {% block content %}
 <div class="dashboard">
 
+  <section class="workspace-welcome">
+    <div>
+      <span class="workspace-kicker">EL MUNDO SIGUE AHÍ FUERA</span>
+      <h1>¿Adónde vamos, {{ user.first_name|default:user.username }}?</h1>
+      <p>Tus ideas, tus planes y tu próxima gran historia. Todo empieza aquí.</p>
+      <a href="{% url 'trip_create' %}" class="btn-primary">+ Planear un viaje</a>
+    </div>
+    <div class="workspace-welcome__stamp" aria-hidden="true"><span>POKETRIP</span><strong>Bon<br>voyage.</strong><span>EXPLORA A TU RITMO ↗</span></div>
+  </section>
+
+  <div class="workspace-shortcuts" aria-label="Accesos rápidos">
+    <a href="{% url 'trip_list' %}"><span>01 / EXPLORA</span><strong>Mis viajes <span>↗</span></strong><p>Todos tus destinos, en un lugar.</p></a>
+    <a href="{% url 'documents_global' %}"><span>02 / PREPARA</span><strong>Documentos <span>↗</span></strong><p>Lo importante, siempre a mano.</p></a>
+    <a href="{% url 'expenses_global' %}"><span>03 / ORGANIZA</span><strong>Control de gastos <span>↗</span></strong><p>Cada aventura, con las cuentas claras.</p></a>
+  </div>
+
   <div class="dashboard-section">
     <div class="dashboard-section__head">
-      <h2>Tus viajes</h2>
+      <h2>Tu colección de viajes</h2>
+      <a href="{% url 'trip_list' %}" class="workspace-text-link">Ver todos ↗</a>
     </div>
 
     {% if trips %}

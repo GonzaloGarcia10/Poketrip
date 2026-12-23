@@ -29,6 +29,7 @@
     <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
     <link rel="stylesheet" href="{% static 'css/global.css' %}">
     {% block extra_css %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'css/workspace.css' %}">
 </head>
 <body>
 
@@ -49,7 +50,7 @@
         <nav class="sidebar-nav">
             <a href="{% url 'dashboard' %}" class="nav-item {% block nav_dashboard %}{% endblock %}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-                <span>Dashboard</span>
+                <span>Inicio</span>
             </a>
             <a href="{% url 'trip_list' %}" class="nav-item {% block nav_trips %}{% endblock %}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
@@ -70,6 +71,7 @@
         </nav>
 
         <div class="sidebar-footer">
+            <div class="sidebar-note"><span>TU PRÓXIMA HISTORIA</span><p>Un destino. Mil posibilidades.</p><a href="{% url 'trip_create' %}">Crear un viaje ↗</a></div>
             <form method="post" action="{% url 'logout' %}">
                 {% csrf_token %}
                 <button type="submit" class="nav-item nav-item--logout">
@@ -105,7 +107,7 @@
 <nav class="bottom-nav">
     <a href="{% url 'dashboard' %}" class="bottom-nav-item {% block bnav_dashboard %}{% endblock %}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-        <span>Dashboard</span>
+        <span>Inicio</span>
     </a>
     <a href="{% url 'trip_list' %}" class="bottom-nav-item {% block bnav_trips %}{% endblock %}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>

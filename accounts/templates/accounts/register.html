@@ -6,37 +6,17 @@
 <div class="auth-page">
 
   <!-- Hero izquierda -->
-  <div class="auth-hero">
-    <h1 class="auth-hero__title">Empieza a<br>planificar hoy.</h1>
-    <p class="auth-hero__desc">Crea tu cuenta gratuita y organiza tus viajes en un solo lugar. Itinerarios, gastos, reservas y mucho mas.</p>
-    <div class="trip-cards-grid">
-      <div class="trip-card-mock">
-        <span class="trip-card-mock__title">Tokio</span>
-        <span class="trip-card-mock__dates">Mar - Abr 2025</span>
-      </div>
-      <div class="trip-card-mock">
-        <span class="trip-card-mock__title">Roma</span>
-        <span class="trip-card-mock__dates">Jun - Jul 2025</span>
-      </div>
-      <div class="trip-card-mock">
-        <span class="trip-card-mock__title">Bangkok</span>
-        <span class="trip-card-mock__dates">Ago - Sep 2025</span>
-      </div>
-      <div class="trip-card-mock">
-        <span class="trip-card-mock__title">Nueva York</span>
-        <span class="trip-card-mock__dates">Nov - Dic 2025</span>
-      </div>
-    </div>
-  </div>
+  {% include 'accounts/_auth_hero.html' %}
 
   <!-- Panel del formulario -->
   <div class="auth-panel">
     <div class="auth-form-inner">
-      <h2>Crear una cuenta</h2>
-      <p class="auth-subtitle">Empieza a planificar tus proximos viajes</p>
+      <span class="auth-form-kicker">TU PRÓXIMA AVENTURA</span>
+      <h2>Hagamos sitio a tus planes.</h2>
+      <p class="auth-subtitle">Crea tu cuenta gratis y empieza a explorar.</p>
 
       <div class="auth-tabs">
-        <a href="{% url 'login' %}" class="auth-tab">Iniciar sesion</a>
+        <a href="{% url 'login' %}" class="auth-tab">Iniciar sesión</a>
         <a href="{% url 'register' %}" class="auth-tab auth-tab--active">Crear Cuenta</a>
       </div>
 

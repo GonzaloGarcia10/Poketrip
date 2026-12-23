@@ -54,6 +54,28 @@ class SeedDemoTests(PoketripTestCase):
         # No lanza: reporta y termina.
         self.assertEqual(Trip.objects.count(), 0)
 
+    def test_sin_force_no_pisa_contenido_personalizado(self):
+        call_command('seed_demo', '--user', self.owner.username)
+        trip = Trip.objects.filter(owner=self.owner,
+                                   title='Viaje a Lisboa').first()
+        day = trip.days.first()
+        ItineraryItem.objects.create(day=day, item_type='activity',
+                                     title='Mi actividad propia')
+        call_command('seed_demo', '--user', self.owner.username)
+        self.assertTrue(ItineraryItem.objects.filter(
+            title='Mi actividad propia').exists())
+
+    def test_force_reconstruye(self):
+        call_command('seed_demo', '--user', self.owner.username)
+        trip = Trip.objects.filter(owner=self.owner,
+                                   title='Viaje a Lisboa').first()
+        day = trip.days.first()
+        ItineraryItem.objects.create(day=day, item_type='activity',
+                                     title='Mi actividad propia')
+        call_command('seed_demo', '--user', self.owner.username, '--force')
+        self.assertFalse(ItineraryItem.objects.filter(
+            title='Mi actividad propia').exists())
+
 
 class CoverMappingTests(PoketripTestCase):
     def test_portada_por_destino(self):

@@ -1,0 +1,14 @@
+{% load static %}
+<div class="auth-hero">
+  <a class="auth-brand" href="{% url 'home' %}"><span>P</span> PokeTrip</a>
+  <div class="auth-hero__copy">
+    <span class="auth-eyebrow">MENOS ORGANIZAR. MÁS DESCUBRIR.</span>
+    <h1 class="auth-hero__title">Tu próxima historia<br>empieza con un viaje.</h1>
+    <p class="auth-hero__desc">Un lugar para tus ideas, tus planes y todo lo que está por venir.</p>
+  </div>
+  <div class="auth-postcard">
+    <img src="{% static 'img/covers/lisboa.svg' %}" alt="Ilustración de Lisboa con su tranvía amarillo" width="800" height="300">
+    <div><span>EN EL RADAR</span><strong>Lisboa, sin prisas.</strong><p>Calles con historia. Planes por escribir.</p></div>
+  </div>
+  <p class="auth-hero__foot">Itinerarios · Reservas · Gastos · Un poco de ayuda de IA</p>
+</div>

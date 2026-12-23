@@ -5,7 +5,10 @@ itinerarios, gastos, reservas y documentos coherentes para que la cuenta de
 prueba se vea viva y profesional. Es idempotente: relanzarlo reconstruye los
 viajes demo desde cero (solo toca los viajes de ESE usuario).
 
-Uso:  python manage.py seed_demo [--user demo_poketrip]
+Uso:  python manage.py seed_demo [--user demo_poketrip] [--force]
+
+Sin ``--force`` solo rellena viajes vacíos (no pisa contenido existente),
+por lo que puede ejecutarse en cada deploy sin dañar datos.
 """
 from datetime import date, time, timedelta
 from decimal import Decimal
@@ -615,6 +618,9 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument('--user', default='demo_poketrip',
                             help='Usuario dueño de los viajes demo.')
+        parser.add_argument('--force', action='store_true',
+                            help='Reconstruye aunque los viajes ya tengan '
+                                 'contenido (por defecto solo rellena huecos).')
 
     def handle(self, *args, **options):
         user = User.objects.filter(username=options['user']).first()
@@ -634,6 +640,13 @@ class Command(BaseCommand):
                     currency='EUR', budget=spec['budget'],
                     travel_style=spec['style'],
                 )
+            elif not options['force']:
+                # Sin --force: solo rellena viajes vacíos y garantiza presupuesto.
+                if trip.days.exists():
+                    continue
+                if not trip.budget:
+                    trip.budget = spec['budget']
+                    trip.save(update_fields=['budget'])
             elif not trip.budget:
                 trip.budget = spec['budget']
                 trip.save(update_fields=['budget'])

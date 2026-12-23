@@ -591,5 +591,92 @@ h1, h2, h3, h4 {
     bottom: 14px;
     padding: 14px 16px;
   }
-  .pk-cookie-banner .pk-btn { width: 100%; }
+   .pk-cookie-banner .pk-btn { width: 100%; }
+}
+
+/* Travel journal: generous type, destination artwork and quiet surfaces. */
+body.pk { background: #f7f6f2; }
+.pk-header { background: rgba(247, 246, 242, .94); }
+.pk-header__inner { padding: 20px 0; }
+.pk-logo__mark { box-shadow: none; background: #173f36; }
+.pk-logo__text { font-size: 1.4rem; }
+.pk-btn { border-radius: 10px; padding: 14px 22px; }
+.pk-btn--sm { padding: 10px 17px; }
+.pk-btn--primary { background: #174f43; box-shadow: none; }
+.pk-eyebrow { background: transparent; padding: 0; border-radius: 0; font-size: .68rem; letter-spacing: .15em; font-weight: 800; }
+.pk-section__head .pk-eyebrow { justify-self: start; }
+.pk-manifesto { padding: 76px 0 86px; }
+.pk-hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 60px; }
+.pk-manifesto__title { font-size: clamp(2.8rem, 4.7vw, 4rem); font-weight: 600; letter-spacing: -.055em; line-height: 1.09; margin: 24px 0; }
+.pk-manifesto__title mark { background: none; color: #247360; }
+.pk-manifesto__lead { font-size: 1rem; line-height: 1.85; max-width: 46ch; }
+.pk-hero-note { margin-top: 20px; color: #66716b; font-size: .75rem; }
+.pk-travel-preview { background: #fff; border: 1px solid #dce3db; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px -25px #234c363d; transform: rotate(1.5deg); }
+.pk-travel-preview__top { display: flex; justify-content: space-between; padding: 18px 24px; background: #173f36; color: #f0ebdb; font-size: .62rem; letter-spacing: .17em; }
+.pk-travel-preview > img { width: 100%; height: 195px; object-fit: cover; }
+.pk-travel-preview__body { padding: 24px; }
+.pk-travel-preview h2 { font-size: 2rem; font-weight: 500; margin: 6px 0; }
+.pk-travel-preview__body > p { color: #6a7069; font-size: .78rem; }
+.pk-mini-plan { margin: 22px 0; }
+.pk-mini-plan li { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; padding: 13px 0; border-top: 1px solid #edf0e9; align-items: center; font-size: .7rem; }
+.pk-mini-plan li > span { color: #6b756b; }
+.pk-mini-plan li > span:last-child { background: #f1f4ed; border-radius: 4px; padding: 4px 7px; font-size: .6rem; }
+.pk-preview-foot { border-top: 1px dashed #dce2d7; padding-top: 14px; display: flex; justify-content: space-between; gap: 10px; font-size: .6rem; color: #507365; }
+.pk-section { padding: 54px 0; scroll-margin-top: 90px; }
+.pk-section__title { font-weight: 500; font-size: clamp(1.9rem, 3vw, 2.7rem); }
+.pk-story { background: #efefe8; border-block: 1px solid #e2e5dc; }
+.pk-beat { grid-template-columns: 70px 1fr; }
+.pk-beat__num { font-size: 1.8rem; font-weight: 400; }
+.pk-beat__body h3 { font-weight: 500; }
+.pk-beat__body p { max-width: 85ch; font-size: .9rem; }
+.pk-quote { background: transparent; box-shadow: none; font-weight: 500; padding: 12px 24px; }
+.pk-noes { background: #173f36; box-shadow: none; }
+.pk-noes ul { grid-template-columns: 1fr 1fr; gap: 24px 36px; }
+.pk-noes li { font-size: .9rem; }
+.pk-noes li::before { content: '↗'; }
+.pk-destinations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: start; }
+.pk-destination { background: white; border: 1px solid #dfe3d9; border-radius: 14px; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+.pk-destination:hover { transform: translateY(-4px); box-shadow: 0 14px 30px #173f3610; }
+.pk-destination > img { width: 100%; height: 180px; object-fit: cover; background: #eef0e7; }
+.pk-destination__body { padding: 24px; }
+.pk-destination .pk-card__kicker { font-size: .58rem; letter-spacing: .1em; }
+.pk-destination h3 { font-size: 1.5rem; font-weight: 500; margin: 10px 0; }
+.pk-destination p { font-size: .83rem; color: #60685f; line-height: 1.8; }
+.pk-destination details { margin-top: 24px; border-block: 1px solid #edf0e9; font-size: .75rem; }
+.pk-destination summary { padding: 14px 0; cursor: pointer; font-weight: 600; }
+.pk-destination summary span { float: right; }
+.pk-destination ol { display: grid; gap: 12px; padding: 4px 0 18px; color: #60685f; }
+.pk-destination ol b { display: block; color: #234f41; }
+.pk-destination a { display: inline-block; padding-top: 18px; color: #174f43; font-size: .78rem; font-weight: 700; }
+.pk-example-note { margin-top: 18px; font-size: .72rem; color: #6a7269; }
+.pk-grid--features { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pk-card { box-shadow: none; padding: 28px; gap: 12px; }
+.pk-card__kicker { letter-spacing: .04em; }
+.pk-card__title { font-weight: 500; font-size: 1.2rem; }
+.pk-card__text { font-size: .86rem; line-height: 1.8; }
+.pk-faq { margin-left: 0; max-width: none; }
+.pk-faq__item { background: transparent; border: 0; border-bottom: 1px solid #dde2d8; border-radius: 0; padding: 22px 0; }
+.pk-faq__q { font-size: .95rem; }
+.pk-faq__a { max-width: 85ch; font-size: .9rem; }
+.pk-cta { background: #173f36; padding: 70px 30px; }
+.pk-cta__title { font-size: clamp(1.9rem, 3vw, 2.7rem); font-weight: 500; }
+@media (max-width: 1000px) {
+  .pk-hero-grid { gap: 28px; }
+  .pk-manifesto__actions .pk-btn { font-size: .8rem; padding: 12px 15px; }
+  .pk-destination__body { padding: 18px; }
+}
+@media (max-width: 760px) {
+  .pk-hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .pk-manifesto { padding: 42px 0 48px; }
+  .pk-manifesto__title { max-width: 17ch; }
+  .pk-travel-preview { transform: none; max-width: 520px; width: 100%; }
+  .pk-destinations, .pk-grid--features { grid-template-columns: 1fr; }
+  .pk-destination > img { height: auto; aspect-ratio: 8 / 3; }
+  .pk-noes ul { grid-template-columns: 1fr; }
+  .pk-nav { gap: 12px; }
+  .pk-nav__link { font-size: .76rem; }
+  .pk-nav .pk-btn { font-size: .75rem; padding: 10px 12px; }
+  .pk-logo__text { font-size: 1.1rem; }
+  .pk-logo { gap: 6px; }
+  .pk-section { padding: 40px 0; }
 }

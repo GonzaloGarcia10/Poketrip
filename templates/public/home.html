@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
-  <title>PokeTrip · El viaje que se torció, resuelto · Planificador de viajes con IA</title>
-  <meta name="description" content="PokeTrip nació de un viaje que se torció. Itinerario por días, gastos, reservas y documentos en un solo lugar, con asistente IA. Gratis, sin publicidad y sin comisiones.">
+  <title>PokeTrip · Menos organizar. Más vivir el viaje.</title>
+  <meta name="description" content="Tu próximo viaje empieza aquí. Organiza itinerarios, gastos, reservas y documentos en un solo lugar, con ayuda de IA. Gratis y a tu ritmo.">
   <meta name="keywords" content="planificador de viajes, organizar viaje, app para planificar viaje, itinerario de viaje, control de gastos viaje, organizador de viajes online">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="{{ site_url }}/">
@@ -24,8 +24,8 @@
   </script>
   {% endif %}
 
-  <meta property="og:title" content="PokeTrip · El viaje que se torció, resuelto">
-  <meta property="og:description" content="Nació de un viaje que se torció. Itinerario, gastos, reservas y documentos en un solo lugar, con IA y gratis.">
+  <meta property="og:title" content="PokeTrip · Menos organizar. Más vivir el viaje.">
+  <meta property="og:description" content="Itinerario, gastos, reservas y documentos en un solo lugar. Tu próximo viaje, a tu ritmo y con ayuda de IA.">
   <meta property="og:url" content="{{ site_url }}/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PokeTrip">
@@ -35,7 +35,7 @@
   <meta property="og:image:height" content="630">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PokeTrip · El viaje que se torció, resuelto">
+  <meta name="twitter:title" content="PokeTrip · Menos organizar. Más vivir el viaje.">
   <meta name="twitter:description" content="Itinerario, gastos, reservas y documentos en un solo lugar, con IA y gratis.">
   <meta name="twitter:image" content="{{ site_url }}{% static 'favicon.svg' %}">
 
@@ -46,7 +46,7 @@
     "name": "PokeTrip",
     "applicationCategory": "TravelApplication",
     "operatingSystem": "Web",
-    "description": "Planificador de viajes gratuito con itinerario por días, control de gastos, reservas, documentos y asistente IA. Nació de un viaje que se torció.",
+    "description": "Planificador de viajes gratuito con itinerario por días, control de gastos, reservas, documentos y asistente IA.",
     "url": "{{ site_url }}/",
     "offers": {
       "@type": "Offer",
@@ -118,7 +118,8 @@
       <span class="pk-logo__text">PokeTrip</span>
     </a>
     <nav class="pk-nav">
-      <a href="#historia" class="pk-nav__link">La historia</a>
+      <a href="#archivo" class="pk-nav__link">Inspírate</a>
+      <a href="#como-funciona" class="pk-nav__link">Cómo funciona</a>
       <a href="{% url 'login' %}" class="pk-nav__link">Iniciar sesión</a>
       <a href="{% url 'register' %}" class="pk-btn pk-btn--primary pk-btn--sm">Crear cuenta</a>
     </nav>
@@ -128,21 +129,38 @@
 <main>
   <!-- ── Manifiesto ── -->
   <section class="pk-manifesto">
-    <div class="pk-container">
-      <span class="pk-eyebrow">Manifiesto</span>
+    <div class="pk-container pk-hero-grid">
+      <div class="pk-hero-copy">
+      <span class="pk-eyebrow">TU PRÓXIMA HISTORIA EMPIEZA AQUÍ</span>
       <h1 class="pk-manifesto__title">
-        Un viaje se torció.<br>
-        Así que construimos el sitio donde <mark>ya no se tuerce</mark>.
+        Menos organizar.<br>
+        Más <mark>vivir el viaje.</mark>
       </h1>
       <p class="pk-manifesto__lead">
-        Billetes en un PDF que nadie imprimió. Gastos en una nota que nadie leyó.
-        El itinerario, en la cabeza de uno. Ese día entendimos que el problema nunca
-        fue viajar: <strong>fue organizar</strong>. Poketrip existe para que la próxima
-        vez no dependa de la memoria ni de la suerte.
+        De ese «¿y si nos vamos?» al primer día de aventura.
+        Reúne tus planes, reservas y gastos en un solo lugar,
+        con una IA que te ayuda a dar el siguiente paso.
       </p>
       <div class="pk-manifesto__actions">
-        <a href="{% url 'register' %}" class="pk-btn pk-btn--primary">Crear mi viaje</a>
-        <a href="#historia" class="pk-btn pk-btn--ghost">Cómo lo evitamos ↓</a>
+        <a href="{% url 'register' %}" class="pk-btn pk-btn--primary">Planear mi próximo viaje ↗</a>
+        <a href="#archivo" class="pk-btn pk-btn--ghost">Explorar ideas ↓</a>
+      </div>
+      <p class="pk-hero-note">Gratis · Sin instalaciones · A tu ritmo</p>
+      </div>
+      <div class="pk-travel-preview" aria-label="Ejemplo de planificación de un viaje a Lisboa">
+        <div class="pk-travel-preview__top"><span>EL ARTE DE ESCAPARSE</span><span>01 / 03</span></div>
+        <img src="{% static 'img/covers/lisboa.svg' %}" alt="Ilustración de un tranvía amarillo entre las colinas de Lisboa" width="800" height="300" fetchpriority="high">
+        <div class="pk-travel-preview__body">
+          <span class="pk-card__kicker">PORTUGAL · ESCAPADA DE 3 DÍAS</span>
+          <h2>Lisboa, sin prisas.</h2>
+          <p>Miradores, calles con historia y un pastel de nata más.</p>
+          <ol class="pk-mini-plan">
+            <li><span>09:00</span><strong>Perderse por Alfama</strong><span>Paseo</span></li>
+            <li><span>13:00</span><strong>Saborear la ciudad</strong><span>Gastronomía</span></li>
+            <li><span>18:30</span><strong>Atardecer junto al Tajo</strong><span>Tu momento</span></li>
+          </ol>
+          <div class="pk-preview-foot"><span>✦ Un poco de inspiración. Todo por vivir.</span><span>Ejemplo</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -151,42 +169,42 @@
   <section id="historia" class="pk-section pk-story">
     <div class="pk-container">
       <header class="pk-section__head">
-        <span class="pk-eyebrow">El origen</span>
-        <h2 class="pk-section__title">Tres torceduras, una herramienta.</h2>
+        <span class="pk-eyebrow">Todo encuentra su sitio</span>
+        <h2 class="pk-section__title">La tranquilidad también va en la maleta.</h2>
       </header>
 
       <div class="pk-beat">
         <span class="pk-beat__num">01</span>
         <div class="pk-beat__body">
-          <h3>El PDF que nadie imprimió</h3>
-          <p>La reserva del hotel vivía en un correo enterrado entre promociones.
-          A la llegada, el mostrador miró hacia otro lado. Aquí los documentos viven
-          junto al viaje: billetes, seguros y confirmaciones, siempre a un clic.</p>
+          <h3>Tus reservas, siempre a mano</h3>
+          <p>Billetes, seguros y confirmaciones junto a su viaje.
+          Encuentra lo que necesitas sin buscar entre correos y capturas,
+          desde la primera reserva hasta la vuelta a casa.</p>
         </div>
       </div>
 
       <div class="pk-beat">
         <span class="pk-beat__num">02</span>
         <div class="pk-beat__body">
-          <h3>La nota que nadie leyó</h3>
-          <p>Los gastos se anotaban en tres sitios distintos y el presupuesto se
-          descubría el último día, ya sin margen. Aquí cada gasto nace en su
-          categoría y el presupuesto vive en la cara del viaje, desde el día uno.</p>
+          <h3>Un presupuesto sin sorpresas</h3>
+          <p>Registra cada gasto en su categoría y consulta cómo va tu presupuesto.
+          Una visión clara desde el primer día para decidir en qué te apetece
+          gastar un poco más.</p>
         </div>
       </div>
 
       <div class="pk-beat">
         <span class="pk-beat__num">03</span>
         <div class="pk-beat__body">
-          <h3>El itinerario en una cabeza</h3>
-          <p>Planificar de memoria es improvisar con pánico. Aquí cada viaje genera
+          <h3>Un plan que se comparte</h3>
+          <p>Las mejores ideas merecen un lugar común. Aquí cada viaje genera
           sus días automáticamente; tú solo decides qué merece la pena y el resto
           queda escrito, ordenado y compartible.</p>
         </div>
       </div>
 
       <blockquote class="pk-quote">
-        No vendemos planes. Vendemos la diferencia entre improvisar y llegar sabiendo.
+        Deja espacio para improvisar. Lo importante ya está organizado.
       </blockquote>
     </div>
   </section>
@@ -195,15 +213,15 @@
   <section id="no-es" class="pk-section">
     <div class="pk-container">
       <div class="pk-noes">
-        <span class="pk-eyebrow pk-eyebrow--light">Posición</span>
-        <h2 class="pk-section__title pk-section__title--light">Lo que PokeTrip no es.</h2>
+        <span class="pk-eyebrow pk-eyebrow--light">Tu viaje, tus reglas</span>
+        <h2 class="pk-section__title pk-section__title--light">Pensado para viajar. Así de simple.</h2>
         <ul>
-          <li><strong>No es una agencia:</strong> aquí nadie te vende un paquete ni te debe comisión.</li>
-          <li><strong>No es una red social:</strong> ni likes, ni influencers, ni "experiencias" patrocinadas.</li>
-          <li><strong>No es un buscador de ofertas:</strong> cero "planes imperdibles" generados por volumen.</li>
-          <li><strong>No es tuya a medias:</strong> sin publicidad, sin rastreadores, tus datos son tuyos.</li>
+          <li><strong>A tu manera:</strong> elige tu destino, tu ritmo y lo que de verdad te apetece hacer.</li>
+          <li><strong>Mejor en compañía:</strong> comparte los planes y ten a todo el grupo al día.</li>
+          <li><strong>Con ayuda de IA:</strong> encuentra ideas y convierte tus preferencias en un itinerario.</li>
+          <li><strong>Todo conectado:</strong> días, documentos, reservas y gastos en el mismo lugar.</li>
         </ul>
-        <p class="pk-noes__turn">Es la herramienta que a nosotros nos habría salvado el viaje.</p>
+        <p class="pk-noes__turn">Tú eliges el destino. PokeTrip te ayuda con el camino.</p>
       </div>
     </div>
   </section>
@@ -212,32 +230,47 @@
   <section id="archivo" class="pk-section">
     <div class="pk-container">
       <header class="pk-section__head">
-        <span class="pk-eyebrow">Prueba</span>
-        <h2 class="pk-section__title">Los casos de éxito se fabrican con volumen.</h2>
+        <span class="pk-eyebrow">Un poco de inspiración</span>
+        <h2 class="pk-section__title">Tres destinos. Mil formas de vivirlos.</h2>
         <p class="pk-section__lead">
-          No esperamos a que ocurran: los producimos. Cada viaje que creas deja rastro
-          real — días, gastos, reservas y documentos. Suma viajes y la prueba deja de
-          ser promesa.
+          Así podría empezar tu próximo viaje. Explora estos itinerarios de ejemplo
+          y pide al asistente IA que adapte las ideas a tus fechas y a tu estilo.
         </p>
       </header>
 
-      <div class="pk-grid pk-grid--features">
-        <article class="pk-card">
-          <span class="pk-card__kicker">Rastro 1</span>
-          <h3 class="pk-card__title">Días reales</h3>
-          <p class="pk-card__text">Cada viaje genera su día a día automáticamente. Lo que añades después es tuyo: actividades, transporte y alojamiento en orden.</p>
+      <div class="pk-destinations">
+        <article class="pk-destination">
+          <img src="{% static 'img/covers/lisboa.svg' %}" alt="Tranvía amarillo de Lisboa" width="800" height="300" loading="lazy">
+          <div class="pk-destination__body">
+          <span class="pk-card__kicker">03 DÍAS · CULTURA Y GASTRONOMÍA</span>
+          <h3>Una escapada a Lisboa</h3>
+          <p>De las callejuelas de Alfama a los sabores de Belém. Una ciudad para descubrir a pie.</p>
+          <details><summary>Ver el itinerario de ejemplo <span>↗</span></summary><ol><li><b>Día 1</b> Alfama y mirador de Santa Luzia.</li><li><b>Día 2</b> Belém, pasteles de nata y paseo junto al Tajo.</li><li><b>Día 3</b> Chiado y una última parada en el mercado.</li></ol></details>
+          <a href="{% url 'register' %}">Planear mi escapada →</a>
+          </div>
         </article>
-        <article class="pk-card">
-          <span class="pk-card__kicker">Rastro 2</span>
-          <h3 class="pk-card__title">Gastos reales</h3>
-          <p class="pk-card__text">Presupuesto contra real, categoría a categoría. El número que decide si el viaje salió bien se escribe solo, mientras vives.</p>
+        <article class="pk-destination">
+          <img src="{% static 'img/covers/tokio.svg' %}" alt="Ilustración de Tokio y su arquitectura" width="800" height="300" loading="lazy">
+          <div class="pk-destination__body">
+          <span class="pk-card__kicker">05 DÍAS · DESCUBRIMIENTO URBANO</span>
+          <h3>Tokio, otro mundo</h3>
+          <p>Templos en calma, noches de neón y pequeños restaurantes que se convierten en recuerdos.</p>
+          <details><summary>Ver el itinerario de ejemplo <span>↗</span></summary><ol><li><b>Días 1–2</b> Asakusa, Ueno y Akihabara.</li><li><b>Días 3–4</b> Meiji, Harajuku y las luces de Shibuya.</li><li><b>Día 5</b> Tsukiji y un paseo por los jardines.</li></ol></details>
+          <a href="{% url 'register' %}">Empezar mi aventura →</a>
+          </div>
         </article>
-        <article class="pk-card">
-          <span class="pk-card__kicker">Rastro 3</span>
-          <h3 class="pk-card__title">Historias compartidas</h3>
-          <p class="pk-card__text">Invita a quien viaja contigo y ese viaje deja de vivir en una cabeza: itinerario, gastos y documentos compartidos en tiempo real.</p>
+        <article class="pk-destination">
+          <img src="{% static 'img/covers/alpes.svg' %}" alt="Ilustración de las cumbres de los Alpes" width="800" height="300" loading="lazy">
+          <div class="pk-destination__body">
+          <span class="pk-card__kicker">04 DÍAS · AIRE LIBRE</span>
+          <h3>Respirar los Alpes</h3>
+          <p>Cambia las notificaciones por senderos, lagos y vistas que invitan a quedarse un rato más.</p>
+          <details><summary>Ver el itinerario de ejemplo <span>↗</span></summary><ol><li><b>Día 1</b> Llegada y paseo por Chamonix.</li><li><b>Días 2–3</b> Miradores y rutas adaptadas al tiempo y a tu nivel.</li><li><b>Día 4</b> Desayuno con vistas y vuelta sin prisas.</li></ol></details>
+          <a href="{% url 'register' %}">Preparar mi próxima ruta →</a>
+          </div>
         </article>
       </div>
+      <p class="pk-example-note">Itinerarios de ejemplo para inspirarte. Tú eliges las fechas, el ritmo y los detalles.</p>
     </div>
   </section>
 
@@ -246,7 +279,7 @@
     <div class="pk-container">
       <header class="pk-section__head">
         <span class="pk-eyebrow">Cómo funciona</span>
-        <h2 class="pk-section__title">De la torcedura al viaje, en 3 pasos.</h2>
+        <h2 class="pk-section__title">De la idea al itinerario, en tres pasos.</h2>
         <p class="pk-section__lead">
           Sin instalaciones, sin coste y desde cualquier dispositivo con navegador.
         </p>
@@ -304,7 +337,7 @@
       </div>
 
       <div class="pk-cta">
-        <h2 class="pk-cta__title">El próximo viaje no tiene por qué torcerse.</h2>
+        <h2 class="pk-cta__title">Ese viaje que tienes en mente empieza aquí.</h2>
         <p class="pk-cta__text">Crea una cuenta gratis y organiza tu viaje en minutos.</p>
         <a href="{% url 'register' %}" class="pk-btn pk-btn--primary">Crear cuenta gratis</a>
       </div>
