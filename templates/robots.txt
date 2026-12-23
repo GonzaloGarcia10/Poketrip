@@ -1,8 +1,12 @@
 User-agent: *
 Allow: /
+
+# Zonas privadas: todo lo que exige sesión y datos de usuario
 Disallow: /trips/
+Disallow: /api/
 Disallow: /accounts/profile/
 Disallow: /accounts/password-reset/
 Disallow: /admin/
 
-Sitemap: {{ site_url }}/sitemap.xml
+# Sitemap solo cuando el dominio público está configurado
+{{ site_url_line }}

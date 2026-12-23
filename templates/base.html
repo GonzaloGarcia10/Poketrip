@@ -5,9 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light">
-    <title>{% block title %}PokeTrip · Planifica tu viaje{% endblock %} — PokeTrip</title>
+    <title>{% block title %}PokeTrip · Planifica tu viaje, gastos y reservas{% endblock %}</title>
     <meta name="description" content="{% block meta_description %}PokeTrip: planifica tu viaje completo con itinerario por días, gastos, reservas, documentos y asistente IA. Gratis y online.{% endblock %}">
-    <meta name="robots" content="noindex, nofollow">
+    <!-- La app tras login es privada: no la indexamos pero sí seguimos
+         sus enlaces (política de cookies, etc.) para no perder crawl. -->
+    <meta name="robots" content="noindex, follow">
     {% block canonical %}{% endblock %}
     {% block og_tags %}{% endblock %}
     {% if google_site_verification %}
