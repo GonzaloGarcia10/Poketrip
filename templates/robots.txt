@@ -5,4 +5,4 @@ Disallow: /accounts/profile/
 Disallow: /accounts/password-reset/
 Disallow: /admin/
 
-Sitemap: https://poketrip.es/sitemap.xml
+Sitemap: {{ site_url }}/sitemap.xml

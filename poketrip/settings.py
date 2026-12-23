@@ -76,6 +76,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'poketrip.context_processors.site',
             ],
         },
     },
@@ -187,6 +188,14 @@ else:
 DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='noreply@poketrip.app')
 SITE_DOMAIN   = config('SITE_DOMAIN', default='localhost:8000')
 SITE_PROTOCOL = config('SITE_PROTOCOL', default='http')
+
+# Integraciones con Google (opcionales; si no están definidas, no se emite
+# nada en las plantillas):
+# - GOOGLE_ANALYTICS_ID: id de medición de GA4, p. ej. "G-ABC123XYZ"
+# - GOOGLE_SITE_VERIFICATION: código que da Search Console para verificar
+#   la propiedad (meta tag de verificación por HTML)
+GOOGLE_ANALYTICS_ID      = config('GOOGLE_ANALYTICS_ID', default='')
+GOOGLE_SITE_VERIFICATION = config('GOOGLE_SITE_VERIFICATION', default='')
 
 # OpenAI
 OPENAI_API_KEY = config('OPENAI_API_KEY', default='')
