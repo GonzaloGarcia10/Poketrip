@@ -12,6 +12,8 @@ from django.test import TestCase, override_settings
     # Nunca llamar a la IA (qdiv0/OpenAI) durante los tests.
     QDIV0_API_KEY='',
     OPENAI_API_KEY='',
+    # Nunca llamar a Foursquare (reseñas de comida) durante los tests.
+    FSQ_API_KEY='',
     # En CI (DEBUG=False) el site fuerza redirección SSL y todos los tests
     # HTTP recibirían 301; los tests hablan por http y nunca deben redirigir.
     SECURE_SSL_REDIRECT=False,

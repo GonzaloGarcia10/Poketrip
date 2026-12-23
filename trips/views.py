@@ -888,6 +888,21 @@ def api_ia_chat(request, trip_pk):
         ]
         reservations_block = '\n'.join(res_lines) if res_lines else '  (ninguna reserva guardada)'
 
+        # Recomendaciones reales de dónde comer (Foursquare): solo cuando el
+        # usuario pregunta por comida; sin clave o con error de API, bloque vacío
+        # y el asistente responde con lo de siempre.
+        from .places import is_eat_intent, recommendations_block
+        food_block = recommendations_block(trip) if is_eat_intent(message) else ''
+        food_section = ''
+        if food_block:
+            food_section = (
+                '\n' + food_block + '\n\n'
+                'Cuando el usuario pregunte dónde comer, recomienda 3-5 de estas opciones '
+                'citando su nota y su número de reseñas; si menciona una zona, calle o barrio, '
+                'prioriza las que encajen por dirección. Puedes terminar con el bloque JSON de '
+                'siempre (item_type "meal") para que el usuario las añada al itinerario.'
+            )
+
         system_prompt = f"""Eres el asistente IA integrado en PokeTrip, la web de planificación de viajes.
 Conoces la web de memoria: el usuario tiene su Dashboard con tarjetas de viajes, el Itinerario se organiza por días y horas, los Gastos llevan presupuesto y categorías, hay Documentos (billetes, pasaportes), Reservas (hotel, vuelo, transporte) e Invitaciones para compartir el viaje con amigos.
 El usuario está dentro del viaje "{trip.title}" a {trip.destination}, del {trip.start_date} al {trip.end_date} ({total_days} días). Estilo: {trip.travel_style or 'no especificado'}.
@@ -905,7 +920,7 @@ DOCUMENTOS SUBIDOS:
 
 RESERVAS:
 {reservations_block}
-
+{food_section}
 CÓMO RESPONDER (importante):
 - Siempre en español, con tono cercano y directo.
 - Sé BREVE: responde en pocas frases o en una lista corta; nada de rollos largos salvo que pidan detalle.

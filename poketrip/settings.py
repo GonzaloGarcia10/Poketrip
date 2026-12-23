@@ -208,6 +208,9 @@ QDIV0_API_KEY = config('QDIV0_API_KEY', default='') or config('OPENAI_API_KEY', 
 # y al identificador del modelo correspondiente.
 QDIV0_API_BASE = config('QDIV0_API_BASE', default='') or config('OPENAI_API_BASE', default='')
 QDIV0_MODEL = config('QDIV0_MODEL', default='') or config('OPENAI_MODEL', default='') or 'gpt-4o-mini'
+# Foursquare Places API: reseñas reales para las recomendaciones de comida del asistente.
+# Sin clave, el asistente funciona igual pero sin recomendaciones de restaurantes.
+FSQ_API_KEY = config('FSQ_API_KEY', default='')
 # Esfuerzo de razonamiento para modelos "thinking" (p. ej. Qwen en qdiv0):
 # 'low' acelera mucho la respuesta sin perder calidad. Solo se envía cuando
 # hay QDIV0_API_BASE (proveedor personalizado); con la API oficial de
