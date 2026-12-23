@@ -64,7 +64,7 @@ body {
 }
 
 .trip-card-mock {
-  background: rgba(12, 30, 28, 0.92);
+  background: rgba(255, 255, 255, 0.14);
   color: #fff;
   border-radius: 14px;
   padding: 18px 16px 16px;
@@ -73,8 +73,9 @@ body {
   flex-direction: column;
   justify-content: flex-end;
   position: relative;
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
   transition: transform 0.2s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
@@ -98,7 +99,7 @@ body {
 
 .trip-card-mock__dates {
   font-size: 0.72rem;
-  color: #888;
+  color: rgba(255, 255, 255, 0.75);
   margin-top: 3px;
 }
 
@@ -110,7 +111,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 0 52px;
-  border-left: 1px solid #e8e8e8;
+  border-left: 1px solid #e7e5e4;
 }
 
 .auth-form-inner {
@@ -124,12 +125,12 @@ body {
   font-weight: 700;
   letter-spacing: -0.02em;
   margin: 0 0 6px;
-  color: #0a0a0a;
+  color: #1c1917;
 }
 
 .auth-form-inner .auth-subtitle {
   font-size: 0.84rem;
-  color: #6b6b6b;
+  color: #57534e;
   margin: 0 0 26px;
 }
 
@@ -146,22 +147,22 @@ body {
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
-  border: 1px solid #e5e5e5;
+  border: 1px solid #e7e5e4;
   text-decoration: none;
-  color: #525252;
+  color: #57534e;
   background: #fff;
   transition: all 0.15s;
 }
 
 .auth-tab--active {
-  background: #0a0a0a;
+  background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
   color: #fff;
-  border-color: #0a0a0a;
+  border-color: transparent;
 }
 
 .auth-tab:hover:not(.auth-tab--active) {
-  border-color: #b0b0b0;
-  color: #0a0a0a;
+  border-color: #a8a29e;
+  color: #1c1917;
 }
 
 /* ── Fields ── */
@@ -172,7 +173,7 @@ body {
 .auth-field-group label {
   display: block;
   font-size: 0.8rem;
-  color: #6b6b6b;
+  color: #57534e;
   margin-bottom: 7px;
   font-weight: 500;
 }
@@ -180,13 +181,13 @@ body {
 .auth-input {
   width: 100%;
   padding: 11px 14px;
-  border: 1px solid #e5e5e5;
+  border: 1px solid #e7e5e4;
   border-radius: 8px;
   font-size: 0.88rem;
   outline: none;
   box-sizing: border-box;
   transition: border-color 0.15s;
-  color: #0a0a0a;
+  color: #1c1917;
   background: #fff;
 }
 
@@ -214,11 +215,11 @@ body {
 
 .auth-link-muted {
   font-size: 0.78rem;
-  color: #6b6b6b;
+  color: #57534e;
   text-decoration: none;
 }
 
-.auth-link-muted:hover { color: #0a0a0a; }
+.auth-link-muted:hover { color: #1c1917; }
 
 /* ── Submit button ── */
 .btn-auth-submit {
@@ -251,7 +252,7 @@ body {
   align-items: center;
   gap: 10px;
   margin: 18px 0 14px;
-  color: #aaa;
+  color: #a8a29e;
   font-size: 0.78rem;
 }
 .auth-divider::before,
@@ -259,7 +260,7 @@ body {
   content: '';
   flex: 1;
   height: 1px;
-  background: #e5e5e5;
+  background: #e7e5e4;
 }
 .btn-google-login {
   display: flex;
@@ -269,8 +270,8 @@ body {
   width: 100%;
   padding: 11px;
   background: #fff;
-  color: #3c3c3c;
-  border: 1.5px solid #ddd;
+  color: #44403c;
+  border: 1.5px solid #d6d3d1;
   border-radius: 8px;
   font-size: 0.88rem;
   font-weight: 600;
@@ -279,8 +280,8 @@ body {
   transition: background 0.15s, border-color 0.15s;
 }
 .btn-google-login:hover {
-  background: #f5f5f5;
-  border-color: #bbb;
+  background: #fafaf9;
+  border-color: #a8a29e;
 }
 
 /* ── Footer note ── */
@@ -288,7 +289,7 @@ body {
   text-align: center;
   margin-top: 20px;
   font-size: 0.8rem;
-  color: #6b6b6b;
+  color: #57534e;
 }
 
 .auth-footer-note a {
@@ -340,19 +341,19 @@ body {
   padding: 9px 14px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(15, 15, 16, 0.08);
-  color: #0f0f10;
+  border: 1px solid rgba(28, 25, 23, 0.08);
+  color: #1c1917;
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
-  box-shadow: 0 12px 28px rgba(15, 15, 16, 0.1);
+  box-shadow: 0 12px 28px rgba(28, 25, 23, 0.1);
   backdrop-filter: blur(10px);
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 .auth-back:hover {
   background: #ffffff;
   transform: translateX(-2px);
-  box-shadow: 0 16px 32px rgba(15, 15, 16, 0.14);
+  box-shadow: 0 16px 32px rgba(28, 25, 23, 0.14);
 }
 .auth-back svg {
   flex-shrink: 0;

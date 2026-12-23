@@ -897,8 +897,9 @@ img { display: block; max-width: 100%; }
 }
 
 .trip-card {
-    background: linear-gradient(140deg, #292524 0%, #1c1917 100%);
-    color: var(--white);
+    background: var(--white);
+    color: var(--black);
+    border: 1px solid var(--line);
     border-radius: var(--radius-lg);
     padding: 22px 20px 20px;
     min-height: 180px;
@@ -907,35 +908,39 @@ img { display: block; max-width: 100%; }
     justify-content: flex-end;
     position: relative;
     overflow: hidden;
-    transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
-    box-shadow: var(--shadow-md);
+    transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+    box-shadow: var(--shadow-sm);
 }
 
-/* Círculo decorativo (sol/luna) que da profundidad a cada tarjeta */
+/* Filete de marca arriba: idéntico en todas las tarjetas */
+.trip-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal) 0%, var(--teal-deep) 100%);
+}
+
+/* Círculo decorativo suave, idéntico en todas las tarjetas */
 .trip-card::after {
     content: '';
     position: absolute;
-    top: -46px;
-    right: -46px;
-    width: 150px;
-    height: 150px;
+    top: -56px;
+    right: -56px;
+    width: 160px;
+    height: 160px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.09);
+    background: radial-gradient(circle, rgba(15, 118, 110, 0.09) 0%, transparent 70%);
     pointer-events: none;
 }
 
 .trip-card:hover {
     transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
+    border-color: rgba(15, 118, 110, 0.35);
+    box-shadow: 0 2px 6px rgba(28, 25, 23, 0.05), 0 18px 38px rgba(15, 118, 110, 0.16);
 }
-
-/* Cartel de viaje: cada tarjeta recibe su propia gradación */
-.trips-grid .trip-card:nth-child(6n+1) { background: linear-gradient(140deg, #134e4a 0%, #0f766e 58%, #14b8a6 135%); }
-.trips-grid .trip-card:nth-child(6n+2) { background: linear-gradient(140deg, #78350f 0%, #b45309 58%, #f59e0b 135%); }
-.trips-grid .trip-card:nth-child(6n+3) { background: linear-gradient(140deg, #1e1b4b 0%, #4338ca 58%, #6366f1 135%); }
-.trips-grid .trip-card:nth-child(6n+4) { background: linear-gradient(140deg, #7f1d1d 0%, #dc2626 58%, #f97316 135%); }
-.trips-grid .trip-card:nth-child(6n+5) { background: linear-gradient(140deg, #0c4a6e 0%, #0284c7 58%, #38bdf8 135%); }
-.trips-grid .trip-card:nth-child(6n+6) { background: linear-gradient(140deg, #14532d 0%, #16a34a 58%, #4ade80 135%); }
 
 .trip-card__dot {
     position: absolute;
@@ -961,12 +966,12 @@ img { display: block; max-width: 100%; }
 
 .trip-card__destination {
     font-size: 0.88rem;
-    color: rgba(255,255,255,0.85);
+    color: var(--gray-600);
 }
 
 .trip-card__dates {
     font-size: 0.78rem;
-    color: rgba(255,255,255,0.7);
+    color: var(--gray-400);
     margin-top: 4px;
 }
 
@@ -981,8 +986,8 @@ img { display: block; max-width: 100%; }
     letter-spacing: 0.03em;
 }
 
-.trip-card__badge--owner  { background: rgba(255,255,255,0.15); color: #fff; }
-.trip-card__badge--member { background: rgba(245,197,66,0.2); color: #f5c542; }
+.trip-card__badge--owner  { background: rgba(15, 118, 110, 0.10); color: var(--teal-deep); }
+.trip-card__badge--member { background: rgba(245, 197, 66, 0.18); color: var(--amber-deep); }
 
 /* Live weather chip (Open-Meteo) on dashboard cards */
 .trip-card__live {
@@ -994,8 +999,8 @@ img { display: block; max-width: 100%; }
     gap: 6px;
     padding: 4px 10px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12);
-    color: rgba(255, 255, 255, 0.78);
+    background: rgba(28, 25, 23, 0.05);
+    color: var(--gray-600);
     font-size: 0.72rem;
     font-weight: 600;
     line-height: 1;
@@ -1007,15 +1012,15 @@ img { display: block; max-width: 100%; }
     text-overflow: ellipsis;
 }
 .trip-card__live--ok {
-    background: rgba(15, 118, 110, 0.85);
-    color: #fff;
+    background: rgba(15, 118, 110, 0.12);
+    color: var(--teal-deep);
 }
 .trip-card__live-icon { font-size: 0.9rem; }
 .trip-card__live-dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.5);
+    background: rgba(28, 25, 23, 0.35);
     animation: pkPulse 1.4s ease-in-out infinite;
 }
 .trip-card__live--ok .trip-card__live-dot { display: none; }
@@ -1287,9 +1292,9 @@ img { display: block; max-width: 100%; }
     background:
         radial-gradient(circle at top right, rgba(245, 197, 66, 0.22) 0%, transparent 34%),
         radial-gradient(circle at bottom left, rgba(15, 118, 110, 0.18) 0%, transparent 36%),
-        linear-gradient(180deg, #0f0f10 0%, #17181a 100%);
+        linear-gradient(180deg, #1c1917 0%, #201c19 55%, #15211f 100%);
     color: var(--white);
-    box-shadow: 0 14px 32px rgba(15, 15, 16, 0.12);
+    box-shadow: 0 14px 32px rgba(28, 25, 23, 0.12);
 }
 
 .trip-stats__eyebrow {
@@ -1335,7 +1340,7 @@ img { display: block; max-width: 100%; }
     background: linear-gradient(180deg, #ffffff 0%, #fbfbfa 100%);
     border: 1px solid var(--gray-100);
     border-radius: 14px;
-    box-shadow: 0 10px 22px rgba(15, 15, 16, 0.04);
+    box-shadow: 0 10px 22px rgba(28, 25, 23, 0.04);
 }
 
 .trip-stats__item::before {
