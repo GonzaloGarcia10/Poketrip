@@ -326,53 +326,72 @@ function sendIA() {
   })
   .then(r => {
     if (!r.ok) return r.json().then(d => { throw new Error(d.error || `Error ${r.status}`); });
-    return r.json();
-  })
-  .then(data => {
-    if (data.error) {
-      bubble.innerHTML = `⚠️ ${escapeHtml(data.error)}`;
-      return;
-    }
-    const text = data.reply || '';
-    iaChatHistory.push({role: 'assistant', content: text});
 
-    // Efecto typewriter: revelar carácter a carácter
-    let i = 0;
-    const interval = setInterval(() => {
-      if (i >= text.length) {
-        clearInterval(interval);
-        bubble.innerHTML = escapeHtml(text).replace(/\n/g, '<br>');
-        // Mostrar tarjeta de actividades si las hay
-        if (data.items && data.items.length) {
-          const card = document.createElement('div');
-          card.className = 'ia-items-card';
-          card.innerHTML = `
-            <div class="ia-items-card__title">📅 ${data.items.length} actividades generadas</div>
-            <div class="ia-items-list">
-              ${data.items.map(i => `
-                <div class="ia-item">
-                  <span>${typeEmoji(i.item_type)}</span>
-                  <div>
-                    <div class="ia-item__title">Día ${i.day||1} — ${escapeHtml(i.title)}</div>
-                    ${i.start_time ? `<div class="ia-item__meta">${i.start_time}${i.location_text?' · '+escapeHtml(i.location_text):''}</div>` : ''}
-                  </div>
-                </div>`).join('')}
-            </div>
-            <button class="btn-primary" style="width:100%;margin-top:12px;font-size:0.82rem;">
-              Añadir al itinerario
-            </button>`;
-          const btn = card.querySelector('button');
-          btn.dataset.items = JSON.stringify(data.items);
-          btn.dataset.tripId = tripId;
-          btn.onclick = function() { addToItinerary(this); };
-          msgDiv.appendChild(card);
-        }
-        msgs.scrollTop = msgs.scrollHeight;
+    // Streaming SSE: el texto aparece mientras se genera (mucho más rápido)
+    const reader = r.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = '';
+    let fullText = '';
+    let finalItems = [];
+    let streamError = null;
+
+    const renderStream = () => {
+      bubble.innerHTML = escapeHtml(fullText).replace(/\n/g, '<br>') + '<span class="ia-cursor">|</span>';
+      msgs.scrollTop = msgs.scrollHeight;
+    };
+
+    const finishStream = () => {
+      bubble.innerHTML = escapeHtml(fullText).replace(/\n/g, '<br>');
+      if (streamError) {
+        bubble.innerHTML = `⚠️ ${escapeHtml(streamError)}`;
         return;
       }
-      bubble.innerHTML = escapeHtml(text.slice(0, ++i)).replace(/\n/g, '<br>') + '<span class="ia-cursor">|</span>';
+      iaChatHistory.push({role: 'assistant', content: fullText});
+      // Mostrar tarjeta de actividades si las hay
+      if (finalItems.length) {
+        const card = document.createElement('div');
+        card.className = 'ia-items-card';
+        card.innerHTML = `
+          <div class="ia-items-card__title">📅 ${finalItems.length} actividades generadas</div>
+          <div class="ia-items-list">
+            ${finalItems.map(i => `
+              <div class="ia-item">
+                <span>${typeEmoji(i.item_type)}</span>
+                <div>
+                  <div class="ia-item__title">Día ${i.day||1} — ${escapeHtml(i.title)}</div>
+                  ${i.start_time ? `<div class="ia-item__meta">${i.start_time}${i.location_text?' · '+escapeHtml(i.location_text):''}</div>` : ''}
+                </div>
+              </div>`).join('')}
+          </div>
+          <button class="btn-primary" style="width:100%;margin-top:12px;font-size:0.82rem;">
+            Añadir al itinerario
+          </button>`;
+        const btn = card.querySelector('button');
+        btn.dataset.items = JSON.stringify(finalItems);
+        btn.dataset.tripId = tripId;
+        btn.onclick = function() { addToItinerary(this); };
+        msgDiv.appendChild(card);
+      }
       msgs.scrollTop = msgs.scrollHeight;
-    }, 12);
+    };
+
+    const pump = () => reader.read().then(({done, value}) => {
+      if (done) { finishStream(); return; }
+      buf += decoder.decode(value, {stream: true});
+      let sep;
+      while ((sep = buf.indexOf('\n\n')) !== -1) {
+        const raw = buf.slice(0, sep);
+        buf = buf.slice(sep + 2);
+        if (!raw.startsWith('data: ')) continue;
+        let evt;
+        try { evt = JSON.parse(raw.slice(6)); } catch (e) { continue; }
+        if (evt.error) { streamError = evt.error; continue; }
+        if (evt.text) { fullText += evt.text; renderStream(); }
+        if (evt.done) { finalItems = evt.items || []; }
+      }
+      return pump();
+    });
+    return pump();
   })
   .catch(err => { bubble.innerHTML = `⚠️ ${escapeHtml(err.message || 'Error de conexión. Inténtalo de nuevo.')}`; });
 }

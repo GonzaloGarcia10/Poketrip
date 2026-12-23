@@ -204,6 +204,11 @@ OPENAI_API_KEY = config('OPENAI_API_KEY', default='')
 # https://api.qdiv0.com/v1 y al identificador del modelo correspondiente.
 OPENAI_API_BASE = config('OPENAI_API_BASE', default='')
 OPENAI_MODEL = config('OPENAI_MODEL', default='gpt-4o-mini')
+# Esfuerzo de razonamiento para modelos "thinking" (p. ej. Qwen en qdiv0):
+# 'low' acelera mucho la respuesta sin perder calidad. Solo se envía cuando
+# hay OPENAI_API_BASE (proveedor personalizado); con la API oficial de
+# OpenAI se ignora para no romper peticiones.
+OPENAI_REASONING_EFFORT = config('OPENAI_REASONING_EFFORT', default='low')
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field

@@ -4,7 +4,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db.models import Q, Sum
-from django.http import JsonResponse
+from django.http import JsonResponse, StreamingHttpResponse
 import os
 import json
 
@@ -706,9 +706,28 @@ def api_ia_generate(request, trip_pk):
     return JsonResponse({'suggestions': suggestions, 'trip': {'id': trip.pk, 'title': trip.title}})
 
 
+def _sse_event(payload):
+    """Formatea un evento SSE para el streaming del chat IA."""
+    return f'data: {json.dumps(payload, ensure_ascii=False)}\n\n'
+
+
+def _ia_extra_kwargs():
+    """Parámetros extra para la API de IA según la configuración.
+
+    'reasoning_effort' solo se envía con proveedores propios (OPENAI_API_BASE),
+    ya que la API oficial de OpenAI lo rechazaría en modelos no reasoning.
+    """
+    from django.conf import settings as django_settings
+    extra = {}
+    effort = getattr(django_settings, 'OPENAI_REASONING_EFFORT', '')
+    if effort and getattr(django_settings, 'OPENAI_API_BASE', ''):
+        extra['extra_body'] = {'reasoning_effort': effort}
+    return extra
+
+
 @login_required
 def api_ia_chat(request, trip_pk):
-    """Chatbot IA: recibe un mensaje y devuelve respuesta de OpenAI."""
+    """Chatbot IA: recibe un mensaje y devuelve la respuesta en streaming (SSE)."""
     from django.conf import settings as django_settings
     import re as _re
 
@@ -792,11 +811,11 @@ def api_ia_chat(request, trip_pk):
         ]
         reservations_block = '\n'.join(res_lines) if res_lines else '  (ninguna reserva guardada)'
 
-        system_prompt = f"""Eres un asistente de viajes para PokeTrip, una app de planificación de viajes.
-El usuario planifica un viaje a {trip.destination} del {trip.start_date} al {trip.end_date} ({total_days} días).
-Estilo: {trip.travel_style or 'no especificado'}.
+        system_prompt = f"""Eres el asistente IA integrado en PokeTrip, la web de planificación de viajes.
+Conoces la web de memoria: el usuario tiene su Dashboard con tarjetas de viajes, el Itinerario se organiza por días y horas, los Gastos llevan presupuesto y categorías, hay Documentos (billetes, pasaportes), Reservas (hotel, vuelo, transporte) e Invitaciones para compartir el viaje con amigos.
+El usuario está dentro del viaje "{trip.title}" a {trip.destination}, del {trip.start_date} al {trip.end_date} ({total_days} días). Estilo: {trip.travel_style or 'no especificado'}.
 
-A continuación tienes toda la información real del viaje. Úsala para responder con precisión:
+A continuación tienes toda la información real de este viaje. Úsala para responder con precisión:
 
 ITINERARIO ACTUAL:
 {itinerary_block}
@@ -810,14 +829,16 @@ DOCUMENTOS SUBIDOS:
 RESERVAS:
 {reservations_block}
 
-Responde siempre en español, de forma amigable y breve. Cuando el usuario te pregunte sobre gastos, itinerario, documentos o reservas, usa los datos anteriores para dar respuestas precisas.
-
-Cuando el usuario pida un itinerario o actividades concretas, incluye AL FINAL de tu respuesta (sin texto después) este bloque JSON:
+CÓMO RESPONDER (importante):
+- Siempre en español, con tono cercano y directo.
+- Sé BREVE: responde en pocas frases o en una lista corta; nada de rollos largos salvo que pidan detalle.
+- Si el usuario pregunta cómo hacer algo en la web, dile en qué sección (Dashboard, Itinerario, Gastos, Documentos, Reservas, Invitar).
+- Cuando el usuario pida un itinerario o actividades concretas, incluye AL FINAL de tu respuesta (sin texto después) este bloque JSON:
 ```json
 [{{"day": 1, "title": "Nombre", "item_type": "activity", "start_time": "10:00", "location_text": "Lugar"}}]
 ```
-Tipos válidos: activity, transport, meal, accommodation, other.
-Para preguntas generales responde solo en texto sin JSON."""
+  Tipos válidos: activity, transport, meal, accommodation, other. La web lo convertirá en tarjetas que el usuario puede añadir al itinerario con un clic.
+- Para preguntas generales responde solo en texto sin JSON."""
 
         messages_list = [{"role": "system", "content": system_prompt}]
         for h in history[-8:]:
@@ -832,38 +853,82 @@ Para preguntas generales responde solo en texto sin JSON."""
             user_content = message
         messages_list.append({"role": "user", "content": user_content})
 
-        response = client.chat.completions.create(
-            model=ia_model,
-            messages=messages_list,
-            max_tokens=2000,
-            temperature=0.7,
-        )
-        reply = response.choices[0].message.content
-
-        items = []
-        json_match = _re.search(r'```json\s*(\[.*?\])\s*```', reply, _re.DOTALL)
-        if json_match:
+        def event_stream():
+            full_reply = ''
+            pending = ''
+            in_json = False
+            json_buf = ''
             try:
-                items = json.loads(json_match.group(1))
-                reply = reply[:json_match.start()].strip()
-            except Exception:
-                pass
+                stream = client.chat.completions.create(
+                    model=ia_model,
+                    messages=messages_list,
+                    max_tokens=2000,
+                    temperature=0.7,
+                    stream=True,
+                    **_ia_extra_kwargs(),
+                )
+                for chunk in stream:
+                    if not chunk.choices:
+                        continue
+                    delta = chunk.choices[0].delta.content or ''
+                    if not delta:
+                        continue
+                    if in_json:
+                        # El bloque JSON no se muestra: se recoge para las tarjetas
+                        json_buf += delta
+                        if json_buf.rstrip().endswith('```'):
+                            in_json = False
+                        continue
+                    pending += delta
+                    marker_idx = pending.find('```json')
+                    if marker_idx != -1:
+                        cut = pending[:marker_idx]
+                        if cut:
+                            full_reply += cut
+                            yield _sse_event({'text': cut})
+                        pending = ''
+                        in_json = True
+                        continue
+                    # Retener los últimos 8 chars por si el marcador se parte
+                    if len(pending) > 8:
+                        safe = pending[:-8]
+                        pending = pending[-8:]
+                        full_reply += safe
+                        yield _sse_event({'text': safe})
+                if not in_json and pending:
+                    full_reply += pending
+                    yield _sse_event({'text': pending})
 
-        AIGeneration.objects.create(
-            trip=trip,
-            parameters={
-                'model': ia_model,
-                'has_image': bool(image_base64),
-                'history_length': len(history),
-            },
-            prompt=message,
-            response={'reply': reply, 'items': items},
-        )
+                items = []
+                if json_buf:
+                    json_match = _re.search(r'\[.*\]', json_buf, _re.DOTALL)
+                    if json_match:
+                        try:
+                            items = json.loads(json_match.group(0))
+                        except Exception:
+                            items = []
 
-        return JsonResponse({'reply': reply, 'items': items})
+                AIGeneration.objects.create(
+                    trip=trip,
+                    parameters={
+                        'model': ia_model,
+                        'has_image': bool(image_base64),
+                        'history_length': len(history),
+                    },
+                    prompt=message,
+                    response={'reply': full_reply.strip(), 'items': items},
+                )
+                yield _sse_event({'done': True, 'items': items})
+            except Exception as e:
+                yield _sse_event({'error': f'Error IA: {str(e)}'})
+
+        response = StreamingHttpResponse(event_stream(), content_type='text/event-stream')
+        response['Cache-Control'] = 'no-cache'
+        response['X-Accel-Buffering'] = 'no'
+        return response
 
     except Exception as e:
-        return JsonResponse({'error': f'Error OpenAI: {str(e)}'}, status=500)
+        return JsonResponse({'error': f'Error IA: {str(e)}'}, status=500)
 
 @login_required
 def api_ia_chat_general(request):
@@ -900,9 +965,11 @@ def api_ia_chat_general(request):
         )
         ia_model = getattr(django_settings, 'OPENAI_MODEL', 'gpt-4o-mini')
 
-        system_prompt = """Eres un asistente de viajes para PokeTrip, una app de planificación de viajes.
-Responde siempre en español, de forma amigable y útil.
-Puedes ayudar con destinos, consejos de viaje, actividades, gastronomía, presupuestos y cualquier pregunta relacionada con viajes."""
+        system_prompt = """Eres el asistente IA integrado en PokeTrip, la web de planificación de viajes.
+Conoces la web: el usuario puede crear viajes en su Dashboard, organizar el itinerario por días, controlar gastos con presupuesto, guardar documentos y reservas, e invitar a amigos a colaborar.
+Responde siempre en español, con tono cercano, directo y MUY breve (pocas frases o una lista corta; nada de rollos largos salvo que pidan detalle).
+Puedes ayudar con destinos, consejos de viaje, actividades, gastronomía y presupuestos.
+Si el usuario quiere planificar un viaje concreto, dile que lo cree en su Dashboard y use el chat dentro del viaje: ahí conoces sus datos reales (itinerario, gastos, reservas) y puedes generar actividades que se añaden al itinerario con un clic."""
 
         messages_list = [{"role": "system", "content": system_prompt}]
         for h in history[-8:]:
@@ -917,17 +984,33 @@ Puedes ayudar con destinos, consejos de viaje, actividades, gastronomía, presup
             user_content = message
         messages_list.append({"role": "user", "content": user_content})
 
-        response = client.chat.completions.create(
-            model=ia_model,
-            messages=messages_list,
-            max_tokens=2000,
-            temperature=0.7,
-        )
-        reply = response.choices[0].message.content
-        return JsonResponse({'reply': reply, 'items': []})
+        def event_stream():
+            try:
+                stream = client.chat.completions.create(
+                    model=ia_model,
+                    messages=messages_list,
+                    max_tokens=2000,
+                    temperature=0.7,
+                    stream=True,
+                    **_ia_extra_kwargs(),
+                )
+                for chunk in stream:
+                    if not chunk.choices:
+                        continue
+                    delta = chunk.choices[0].delta.content or ''
+                    if delta:
+                        yield _sse_event({'text': delta})
+                yield _sse_event({'done': True, 'items': []})
+            except Exception as e:
+                yield _sse_event({'error': f'Error IA: {str(e)}'})
+
+        response = StreamingHttpResponse(event_stream(), content_type='text/event-stream')
+        response['Cache-Control'] = 'no-cache'
+        response['X-Accel-Buffering'] = 'no'
+        return response
 
     except Exception as e:
-        return JsonResponse({'error': f'Error OpenAI: {str(e)}'}, status=500)
+        return JsonResponse({'error': f'Error IA: {str(e)}'}, status=500)
 
 
 @login_required

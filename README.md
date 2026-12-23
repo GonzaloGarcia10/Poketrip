@@ -134,6 +134,8 @@ PokeTrip incorpora un asistente de IA que puede responder preguntas generales so
 
 El proveedor se configura por variables de entorno: `OPENAI_API_KEY` (obligatoria), `OPENAI_API_BASE` (endpoint opcional; si se omite se usa la API oficial de OpenAI — p. ej. `https://api.qdiv0.com/v1` para qdiv0) y `OPENAI_MODEL` (identificador del modelo; por defecto `gpt-4o-mini`).
 
+El chat responde **en streaming (SSE)**: el texto aparece en la web mientras se genera. Para modelos "reasoning" como los Qwen de qdiv0, `OPENAI_REASONING_EFFORT=low` (valor por defecto) acorta el tiempo de respuesta; solo se envía cuando hay `OPENAI_API_BASE` configurado.
+
 ## Requisitos mínimos
 
 - Python 3.11 recomendado
