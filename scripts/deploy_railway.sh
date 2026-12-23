@@ -43,7 +43,10 @@ echo "Configurando variables de entorno…"
 railway variables --set "SECRET_KEY=$(grep -E '^SECRET_KEY=' .env | cut -d= -f2-)" >/dev/null
 railway variables --set "DEBUG=False" >/dev/null
 railway variables --set "SITE_PROTOCOL=https" >/dev/null
-railway variables --set "ALLOWED_HOSTS=.up.railway.app" >/dev/null
+railway variables --set "ALLOWED_HOSTS=.up.railway.app,healthcheck.railway.app" >/dev/null
+# El healthcheck HTTP de Railway exige un 2xx y llega por HTTP interno: con
+# SECURE_SSL_REDIRECT=True toda respuesta sería un 301 y el healthcheck fallaría.
+railway variables --set "SECURE_SSL_REDIRECT=false" >/dev/null
 
 for key in OPENAI_API_KEY RESEND_API_KEY DEFAULT_FROM_EMAIL; do
   value="$(grep -E "^${key}=" .env | cut -d= -f2- || true)"

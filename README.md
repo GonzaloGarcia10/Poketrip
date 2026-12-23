@@ -288,6 +288,41 @@ Configuración única ya aplicada: GitHub → Settings → Pages → Source:
 > (con `GonzaloGarcia10` en CamelCase); la versión todo en minúsculas devuelve
 > 404.
 
+### App completa (backend) en Railway
+
+La versión de GitHub Pages es solo la parte pública. Para tener la aplicación
+funcionando al completo (registro, login, viajes, gastos, IA…) hay que desplegar
+el backend Django en Railway:
+
+```bash
+railway login               # autentica en el navegador
+sh scripts/deploy_railway.sh
+```
+
+El script crea el proyecto, añade PostgreSQL, configura las variables de
+entorno desde `.env` y despliega. Requiere un plan de Railway activo.
+
+Variables relevantes en producción:
+
+- `DEBUG=False`
+- `ALLOWED_HOSTS=poketrip-production.up.railway.app,healthcheck.railway.app,.railway.app`
+- `SITE_DOMAIN=poketrip-production.up.railway.app` y `SITE_PROTOCOL=https`
+- `DATABASE_URL` (PostgreSQL gestionado del proyecto)
+- `SECRET_KEY`, `OPENAI_API_KEY`, `RESEND_API_KEY`, `DEFAULT_FROM_EMAIL`
+- `SECURE_SSL_REDIRECT=false`
+
+> **Healthcheck:** Railway comprueba `GET /accounts/login/` esperando un `2xx`
+> y envía la petición con `Host: healthcheck.railway.app`. Por eso ese host debe
+> estar en `ALLOWED_HOSTS` y `SECURE_SSL_REDIRECT` debe ir en `false`: con
+> `True` toda petición HTTP responde `301` y el healthcheck nunca pasa (el
+> despliegue se marca como fallido). El tráfico real llega siempre por HTTPS
+> desde el proxy de Railway, que envía `X-Forwarded-Proto: https`, así que la
+> app no pierde cifrado por esto.
+>
+> **Email:** Resend solo envía desde dominios verificados en su cuenta. Si el
+> dominio de `DEFAULT_FROM_EMAIL` no está verificado, los emails (p. ej. el de
+> recuperación de contraseña) no se enviarán hasta configurarlo.
+
 ## Estructura del proyecto
 
 ```text
