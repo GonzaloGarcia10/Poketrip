@@ -323,6 +323,47 @@ Variables relevantes en producción:
 > dominio de `DEFAULT_FROM_EMAIL` no está verificado, los emails (p. ej. el de
 > recuperación de contraseña) no se enviarán hasta configurarlo.
 
+## Tests
+
+La suite de tests vive en `tests/` y está organizada por tipo de test:
+
+| Directorio | Tipo | Qué cubre |
+|---|---|---|
+| `tests/unit/` | 1. Unitarios / de API | Modelos, formularios y endpoints JSON |
+| `tests/integration/` | 2. De integración | Autenticación y flujo de viaje contra la BD |
+| `tests/components/` | 3. De componente (UI) | Renderizado de plantillas y estructura HTML |
+| `tests/functional/` | 4. Funcionales / E2E | Recorridos completos de usuario (registro → viaje → invitación) |
+| `tests/nonfunctional/` | 5. No funcionales | Recuento de consultas (N+1) y ráfagas de peticiones |
+
+Además, `trips/tests.py` contiene tests específicos de gastos y fechas.
+
+Ejecutar toda la suite:
+
+```bash
+python manage.py test
+```
+
+O por tipo: `python manage.py test tests.unit`, `tests.integration`, etc.
+
+Los tests nunca envían correos reales ni llaman a OpenAI (se usa un backend
+de email en memoria y la clave de IA se fuerza a vacía).
+
+### Test de estrés (no funcional)
+
+`scripts/load_test.py` envía peticiones concurrentes a un servidor en marcha
+y reporta req/s, latencias p50/p95/p99 y tasa de errores. Solo usa la
+biblioteca estándar:
+
+```bash
+# contra el servidor local
+python manage.py runserver
+python scripts/load_test.py --url http://127.0.0.1:8000 --users 10 --duration 30
+
+# contra producción (con carga conservada)
+python scripts/load_test.py --url https://poketrip-production.up.railway.app \
+    --users 5 --duration 20 --path /accounts/login/
+```
+
 ## Estructura del proyecto
 
 ```text

@@ -1,0 +1,34 @@
+"""Clase base común para los tests de PokeTrip."""
+from datetime import date
+from decimal import Decimal
+
+from django.contrib.auth.models import User
+from django.test import TestCase, override_settings
+
+
+@override_settings(
+    # Nunca enviar correos reales durante los tests.
+    EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
+    # Nunca llamar a OpenAI durante los tests.
+    OPENAI_API_KEY='',
+)
+class PoketripTestCase(TestCase):
+    """TestCase con utilidades y sin efectos externos (email, OpenAI)."""
+
+    PASSWORD = 'TestPass2026!x'
+
+    def make_user(self, username, email=None, password=None):
+        email = email or f'{username}@example.com'
+        return User.objects.create_user(
+            username=username, email=email, password=password or self.PASSWORD
+        )
+
+    def make_trip(self, owner, title='Viaje de prueba', destination='Lisboa',
+                  start=date(2026, 5, 10), end=date(2026, 5, 14), **kwargs):
+        from trips.models import Trip
+        kwargs.setdefault('budget', Decimal('500.00'))
+        kwargs.setdefault('currency', 'EUR')
+        return Trip.objects.create(
+            owner=owner, title=title, destination=destination,
+            start_date=start, end_date=end, **kwargs
+        )
