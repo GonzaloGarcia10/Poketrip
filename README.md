@@ -64,6 +64,21 @@ SITE_PROTOCOL=http
 - CSS para el diseño de interfaz y adaptación responsive
 - JavaScript para interacciones en cliente y consumo de APIs externas
 
+#### Sistema de diseño «Estudio de viaje cálido»
+
+- **Tipografía**: `Outfit` (titulares) y `Plus Jakarta Sans` (cuerpo), autoalojadas
+  en `static/fonts/` con `@font-face` en `static/css/fonts.css` (sin llamadas a
+  Google Fonts, compatible con RGPD).
+- **Paleta**: neutros cálidos (`#1c1917` tinta, `#f6f4f0` papel), teal de marca
+  `#0f766e`/`#115e59` y ámbar `#f5c542` como acentos; tokens CSS en `:root` de
+  `static/css/global.css` y `static/css/public.css`.
+- **Tarjetas de viaje**: gradaciones tipo cartel de viaje por `nth-child`
+  (teal, ámbar, índigo, coral, cielo, verde) con círculo decorativo y elevación
+  al pasar el cursor.
+- **Micro-interacciones**: sombras suaves, `hover` con elevación, anillo de foco
+  accesible (`:focus-visible`), animación de entrada de páginas y soporte de
+  `prefers-reduced-motion`.
+
 ### Librerías e integraciones adicionales
 
 - Pillow para subida de imágenes, como el avatar de usuario
