@@ -146,6 +146,12 @@ AUTHENTICATION_BACKENDS = [
     'django.contrib.auth.backends.ModelBackend',
     'allauth.account.auth_backends.AuthenticationBackend',
 ]
+# Credenciales de Google OAuth: se leen de variables de entorno para poder
+# crearlas/borarlas sin tocar la base de datos (SocialApp). Si no están
+# definidas, el comportamiento es el anterior (login con Google no disponible).
+_GOOGLE_CLIENT_ID = config('GOOGLE_CLIENT_ID', default='')
+_GOOGLE_CLIENT_SECRET = config('GOOGLE_CLIENT_SECRET', default='')
+
 SOCIALACCOUNT_PROVIDERS = {
     'google': {
         'SCOPE': ['profile', 'email'],
@@ -153,6 +159,11 @@ SOCIALACCOUNT_PROVIDERS = {
         'OAUTH_PKCE_ENABLED': True,
     }
 }
+if _GOOGLE_CLIENT_ID and _GOOGLE_CLIENT_SECRET:
+    SOCIALACCOUNT_PROVIDERS['google']['APP'] = {
+        'client_id': _GOOGLE_CLIENT_ID,
+        'secret': _GOOGLE_CLIENT_SECRET,
+    }
 SOCIALACCOUNT_LOGIN_ON_GET = True
 ACCOUNT_EMAIL_VERIFICATION = 'none'
 SOCIALACCOUNT_AUTO_SIGNUP = True
