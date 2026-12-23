@@ -22,7 +22,7 @@ jiter==0.14.0
 openai==2.32.0
 packaging==26.1
 pillow==11.3.0
-psycopg2-binary==2.9.12
+psycopg2-binary==2.9.13
 pycparser==2.23
 pydantic==2.13.2
 pydantic_core==2.46.2
