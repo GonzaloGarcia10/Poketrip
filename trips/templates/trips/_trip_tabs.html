@@ -1,0 +1,12 @@
+{% comment %}
+  Barra de secciones del workspace de un viaje.
+  Uso: {% with active='itinerario' %}{% include 'trips/_trip_tabs.html' %}{% endwith %}
+  (active: resumen | itinerario | gastos | reservas | documentos)
+{% endcomment %}
+<nav class="trip-tabs" aria-label="Secciones del viaje">
+    <a class="trip-tabs__item {% if active == 'resumen' %}trip-tabs__item--active{% endif %}" href="{% url 'trip_detail' trip.pk %}">Resumen</a>
+    <a class="trip-tabs__item {% if active == 'itinerario' %}trip-tabs__item--active{% endif %}" href="{% url 'itinerary' trip.pk %}">Itinerario</a>
+    <a class="trip-tabs__item {% if active == 'gastos' %}trip-tabs__item--active{% endif %}" href="{% url 'expense_list' trip.pk %}">Gastos</a>
+    <a class="trip-tabs__item {% if active == 'reservas' %}trip-tabs__item--active{% endif %}" href="{% url 'reservation_list' trip.pk %}">Reservas</a>
+    <a class="trip-tabs__item {% if active == 'documentos' %}trip-tabs__item--active{% endif %}" href="{% url 'document_list' trip.pk %}">Documentos</a>
+</nav>

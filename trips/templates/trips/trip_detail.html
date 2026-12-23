@@ -125,6 +125,7 @@
 {% endblock %}
 
 {% block content %}
+{% with active='resumen' %}{% include 'trips/_trip_tabs.html' %}{% endwith %}
 <div class="trip-detail">
 
   <!-- Cabecera -->

@@ -389,22 +389,6 @@ def expense_delete(request, trip_pk, expense_pk):
 # ── Itinerario ──────────────────────────────────────────────────
 
 @login_required
-def itinerary_global(request):
-    """Página global de itinerario: lista todos los viajes con sus días e ítems."""
-    owned = Trip.objects.filter(owner=request.user)
-    shared = Trip.objects.filter(
-        memberships__user=request.user, memberships__status='accepted'
-    ).exclude(owner=request.user)
-    user_trips = (owned | shared).distinct().prefetch_related(
-        'days__items'
-    ).order_by('-start_date')
-
-    return render(request, 'trips/itinerary_global.html', {
-        'user_trips': user_trips,
-    })
-
-
-@login_required
 def itinerary(request, trip_pk):
     trip = get_object_or_404(Trip, pk=trip_pk)
     if not _check_trip_access(request, trip):
