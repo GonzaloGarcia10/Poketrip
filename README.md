@@ -67,7 +67,7 @@ SITE_PROTOCOL=http
 ### Librerías e integraciones adicionales
 
 - Pillow para subida de imágenes, como el avatar de usuario
-- OpenAI para funcionalidades de asistencia y generación de contenido
+- OpenAI (o API compatible como qdiv0) para funcionalidades de asistencia y generación de contenido
 - Open-Meteo para geolocalización y clima actual
 - REST Countries para información del país
 - Frankfurter para tipos de cambio de moneda
@@ -130,7 +130,9 @@ La aplicación enriquece la pantalla de detalle del viaje con información obten
 
 ### 8. Asistente con IA
 
-PokeTrip incorpora un asistente basado en OpenAI que puede responder preguntas generales sobre viajes y, en determinados contextos, sugerir actividades para el itinerario del usuario.
+PokeTrip incorpora un asistente de IA que puede responder preguntas generales sobre viajes y, en determinados contextos, sugerir actividades para el itinerario del usuario.
+
+El proveedor se configura por variables de entorno: `OPENAI_API_KEY` (obligatoria), `OPENAI_API_BASE` (endpoint opcional; si se omite se usa la API oficial de OpenAI — p. ej. `https://api.qdiv0.com/v1` para qdiv0) y `OPENAI_MODEL` (identificador del modelo; por defecto `gpt-4o-mini`).
 
 ## Requisitos mínimos
 
@@ -157,7 +159,8 @@ El proyecto utiliza variables de entorno para separar la configuración del cód
 - `ALLOWED_HOSTS`
 - `CSRF_TRUSTED_ORIGINS`
 - `DATABASE_URL`
-- `OPENAI_API_KEY`
+- `OPENAI_API_KEY` (y opcionalmente `OPENAI_API_BASE` / `OPENAI_MODEL` para usar
+  una API compatible con OpenAI en vez de la oficial)
 
 Ejemplo orientativo:
 
@@ -168,6 +171,8 @@ ALLOWED_HOSTS=127.0.0.1,localhost
 CSRF_TRUSTED_ORIGINS=
 DATABASE_URL=sqlite:///db.sqlite3
 OPENAI_API_KEY=
+OPENAI_API_BASE=
+OPENAI_MODEL=
 ```
 
 ## Ejecución del proyecto

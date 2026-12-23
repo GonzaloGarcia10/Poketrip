@@ -199,6 +199,11 @@ GOOGLE_SITE_VERIFICATION = config('GOOGLE_SITE_VERIFICATION', default='')
 
 # OpenAI
 OPENAI_API_KEY = config('OPENAI_API_KEY', default='')
+# Endpoint y modelo del asistente IA. Si OPENAI_API_BASE está vacío se usa
+# la API oficial de OpenAI; con qdiv0 (p. ej.) se apunta a
+# https://api.qdiv0.com/v1 y al identificador del modelo correspondiente.
+OPENAI_API_BASE = config('OPENAI_API_BASE', default='')
+OPENAI_MODEL = config('OPENAI_MODEL', default='gpt-4o-mini')
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field

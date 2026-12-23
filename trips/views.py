@@ -738,8 +738,12 @@ def api_ia_chat(request, trip_pk):
 
     try:
         from openai import OpenAI
-        client = OpenAI(api_key=api_key)
+        client = OpenAI(
+            api_key=api_key,
+            base_url=getattr(django_settings, 'OPENAI_API_BASE', '') or None,
+        )
 
+        ia_model = getattr(django_settings, 'OPENAI_MODEL', 'gpt-4o-mini')
         total_days = (trip.end_date - trip.start_date).days + 1 if trip.start_date and trip.end_date else 7
 
         # Build rich trip context 
@@ -829,9 +833,9 @@ Para preguntas generales responde solo en texto sin JSON."""
         messages_list.append({"role": "user", "content": user_content})
 
         response = client.chat.completions.create(
-            model='gpt-4o-mini',
+            model=ia_model,
             messages=messages_list,
-            max_tokens=1200,
+            max_tokens=2000,
             temperature=0.7,
         )
         reply = response.choices[0].message.content
@@ -848,7 +852,7 @@ Para preguntas generales responde solo en texto sin JSON."""
         AIGeneration.objects.create(
             trip=trip,
             parameters={
-                'model': 'gpt-4o-mini',
+                'model': ia_model,
                 'has_image': bool(image_base64),
                 'history_length': len(history),
             },
@@ -890,7 +894,11 @@ def api_ia_chat_general(request):
 
     try:
         from openai import OpenAI
-        client = OpenAI(api_key=api_key)
+        client = OpenAI(
+            api_key=api_key,
+            base_url=getattr(django_settings, 'OPENAI_API_BASE', '') or None,
+        )
+        ia_model = getattr(django_settings, 'OPENAI_MODEL', 'gpt-4o-mini')
 
         system_prompt = """Eres un asistente de viajes para PokeTrip, una app de planificación de viajes.
 Responde siempre en español, de forma amigable y útil.
@@ -910,9 +918,9 @@ Puedes ayudar con destinos, consejos de viaje, actividades, gastronomía, presup
         messages_list.append({"role": "user", "content": user_content})
 
         response = client.chat.completions.create(
-            model='gpt-4o-mini',
+            model=ia_model,
             messages=messages_list,
-            max_tokens=1000,
+            max_tokens=2000,
             temperature=0.7,
         )
         reply = response.choices[0].message.content
