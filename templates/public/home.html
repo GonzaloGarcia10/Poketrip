@@ -79,6 +79,24 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "{{ site_url }}/#organization",
+    "name": "PokeTrip",
+    "url": "{{ site_url }}/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "{{ site_url }}{% static 'img/poketrip-social.png' %}",
+      "width": 1200,
+      "height": 630
+    },
+    "description": "Planificador de viajes gratuito con itinerario por días, gastos, reservas, documentos y asistente IA.",
+    "sameAs": ["https://x.com/gonzaalogarcia_"]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
       {
