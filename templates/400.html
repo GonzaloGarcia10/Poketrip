@@ -1,0 +1,10 @@
+{% extends 'errors/base.html' %}
+
+{% block title %}400 · Solicitud no válida{% endblock %}
+{% block er_code %}400{% endblock %}
+{% block er_title %}Esa petición llegó con la maleta mal cerrada{% endblock %}
+{% block er_text %}
+El servidor no puede entender la petición que le enviaste: la dirección o
+los datos tienen un formato raro. Revisa la URL o inténtalo de nuevo en
+unos minutos.
+{% endblock %}

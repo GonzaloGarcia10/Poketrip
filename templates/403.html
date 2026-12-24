@@ -1,0 +1,12 @@
+{% extends 'errors/base.html' %}
+
+{% block title %}403 · Zona de solo miembros{% endblock %}
+{% block er_code %}403{% endblock %}
+{% block er_title %}Esta zona es de solo miembros{% endblock %}
+{% block er_text %}
+No tienes permiso para entrar aquí. Inicia sesión con la cuenta correcta
+o crea una cuenta gratis: planificar tu viaje no cuesta nada.
+{% endblock %}
+{% block er_actions %}
+<a class="er-btn er-btn--ghost" href="{% url 'register' %}">Crear cuenta gratis</a>
+{% endblock %}

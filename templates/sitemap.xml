@@ -18,5 +18,12 @@
     <priority>0.7</priority>
   </url>
   {% endfor %}
+  {% for slug in guide_slugs %}
+  <url>
+    <loc>{{ site_url }}/guias/{{ slug }}/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  {% endfor %}
   {% endif %}
 </urlset>

@@ -1,0 +1,157 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ guide.meta_title }}</title>
+  <meta name="description" content="{{ guide.meta_description }}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PokeTrip">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="{{ guide.meta_title }}">
+  <meta property="og:description" content="{{ guide.meta_description }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static guide.cover %}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ guide.meta_title }}">
+  <meta name="twitter:description" content="{{ guide.meta_description }}">
+  <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static guide.cover %}">
+  <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'css/global.css' %}">
+  <link rel="stylesheet" href="{% static 'css/public_trip.css' %}">
+  <link rel="stylesheet" href="{% static 'css/guides.css' %}">
+  {{ ld_json }}
+</head>
+<body class="pt-body">
+
+  <header class="pt-header">
+    <a class="pt-brand" href="{% url 'home' %}">
+      <span class="pt-brand__mark">P</span>
+      <span>PokeTrip</span>
+    </a>
+    <nav class="pt-header__nav" aria-label="Accesos">
+      <a class="pt-header__link" href="{% url 'guides_index' %}">Guías</a>
+      <a class="pt-header__link" href="{% url 'login' %}">Iniciar sesión</a>
+      <a class="pt-cta pt-cta--sm" href="{% url 'register' %}">Crear viaje gratis</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="gd-article">
+      <div class="pt-container gd-article__inner">
+        <p class="gd-article__kicker">{{ guide.kicker }}</p>
+        <h1 class="gd-article__title">{{ guide.h1 }}</h1>
+        <p class="gd-article__meta">{{ guide.destination }} · Guía de PokeTrip</p>
+
+        <img class="gd-article__cover" src="{% static guide.cover %}"
+             alt="Ilustración de {{ guide.destination }}" width="880" height="330"
+             fetchpriority="high">
+
+        <div class="gd-article__intro">
+          {% for para in guide.intro %}
+          <p>{{ para }}</p>
+          {% endfor %}
+        </div>
+
+        {% for section in guide.sections %}
+        <section class="gd-section">
+          <h2 class="gd-section__title">{{ section.heading }}</h2>
+          {% for para in section.paras %}
+          <p class="gd-section__para">{{ para }}</p>
+          {% endfor %}
+          {% if section.bullets %}
+          <ul class="gd-section__list">
+            {% for item in section.bullets %}
+            <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+          {% if section.budget_rows %}
+          <table class="gd-budget">
+            <caption class="gd-budget__caption">Rangos orientativos por día y persona</caption>
+            <tbody>
+              {% for concept, range in section.budget_rows %}
+              <tr>
+                <th scope="row">{{ concept }}</th>
+                <td>{{ range }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% if section.budget_note %}
+          <p class="gd-budget__note">{{ section.budget_note }}</p>
+          {% endif %}
+          {% endif %}
+        </section>
+        {% endfor %}
+
+        <section class="gd-faq" aria-labelledby="gd-faq-title">
+          <h2 class="gd-section__title" id="gd-faq-title">Preguntas frecuentes</h2>
+          {% for q, a in guide.faq %}
+          <details class="gd-faq__item">
+            <summary class="gd-faq__q">{{ q }}</summary>
+            <p class="gd-faq__a">{{ a }}</p>
+          </details>
+          {% endfor %}
+        </section>
+
+        {% if example %}
+        <aside class="gd-example">
+          <div>
+            <p class="gd-example__kicker">Itinerario de ejemplo</p>
+            <p class="gd-example__title">{{ example.title }}</p>
+            <p class="gd-example__text">Viaje real publicado en PokeTrip con días, actividades, gastos y reservas. Ábrelo y clónalo para editarlo a tu gusto.</p>
+          </div>
+          <a class="pt-cta" href="{{ example.url }}">Ver itinerario →</a>
+        </aside>
+        {% endif %}
+      </div>
+    </article>
+
+    {% if related %}
+    <section class="gd-related">
+      <div class="pt-container">
+        <h2 class="gd-section__title">Sigue explorando</h2>
+        <div class="gd-grid gd-grid--related">
+          {% for g in related %}
+          <article class="gd-card">
+            <a class="gd-card__link" href="{% url 'guide_detail' g.slug %}">
+              <img class="gd-card__cover" src="{% static g.cover %}"
+                   alt="Ilustración de {{ g.destination }}" width="400" height="200" loading="lazy">
+              <div class="gd-card__body">
+                <p class="gd-card__kicker">{{ g.kicker }}</p>
+                <h3 class="gd-card__title">{{ g.h1 }}</h3>
+                <span class="gd-card__cta">Leer la guía →</span>
+              </div>
+            </a>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="pt-cta-band">
+      <div class="pt-container pt-cta-band__inner">
+        <h2>¿Listo para planificar tu viaje?</h2>
+        <p>Crea tu viaje gratis en PokeTrip y convierte esta guía en un itinerario real: días, gastos, reservas y documentos.</p>
+        <a class="pt-cta pt-cta--lg" href="{% url 'register' %}">Crear mi viaje gratis</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pt-footer">
+    <div class="pt-container pt-footer__inner">
+      <p>© {% now "Y" %} PokeTrip · <a href="{% url 'home' %}">poketrip.es</a></p>
+      <nav aria-label="Enlaces legales">
+        <a href="{% url 'guides_index' %}">Guías</a>
+        <a href="{% url 'cookie_policy' %}">Cookies</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

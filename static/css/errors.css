@@ -1,0 +1,162 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   Páginas de error (400/403/404/500): tarjeta centrada con la paleta
+   «Warm Travel Studio». Autonomía total: no depende de la base de datos
+   ni de contexto de usuario (las 500 deben renderizar siempre).
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.er-body {
+    background: var(--bg);
+    color: var(--black);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.er-header {
+    padding: 18px 24px;
+}
+
+.er-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--black);
+    text-decoration: none;
+}
+
+.er-brand__mark {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--teal);
+    color: var(--white);
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.er-main {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: 30px 20px 50px;
+}
+
+.er-card {
+    max-width: 620px;
+    width: 100%;
+    text-align: center;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 52px 34px 40px;
+}
+
+.er-code {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 13vw, 6.5rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--teal);
+}
+
+.er-code__dot {
+    color: var(--amber);
+}
+
+.er-title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 16px 0 10px;
+}
+
+.er-text {
+    color: var(--gray-600);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    max-width: 46ch;
+    margin: 0 auto 26px;
+}
+
+.er-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.er-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: background 0.15s var(--ease-out), border-color 0.15s var(--ease-out), color 0.15s var(--ease-out);
+}
+
+.er-btn--primary {
+    background: var(--teal);
+    color: var(--white);
+}
+
+.er-btn--primary:hover { background: var(--teal-deep); }
+
+.er-btn--ghost {
+    background: var(--white);
+    border-color: var(--line);
+    color: var(--black);
+}
+
+.er-btn--ghost:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+}
+
+.er-links {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    font-size: 0.82rem;
+    color: var(--gray-400);
+}
+
+.er-links a {
+    color: var(--teal);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.er-links a:hover { text-decoration: underline; }
+
+.er-footer {
+    border-top: 1px solid var(--line);
+    padding: 18px 20px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--gray-400);
+}
+
+@media (max-width: 520px) {
+    .er-card { padding: 40px 22px 32px; }
+    .er-actions { flex-direction: column; }
+    .er-btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .er-btn { transition: none; }
+}

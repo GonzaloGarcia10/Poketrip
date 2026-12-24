@@ -1,0 +1,90 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page_title|default:"Guías de viaje: destinos, presupuesto y consejos" }} | PokeTrip</title>
+  <meta name="description" content="{{ meta_description }}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PokeTrip">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Guías de viaje de PokeTrip">
+  <meta property="og:description" content="{{ meta_description }}">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/poketrip-social.png' %}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'css/global.css' %}">
+  <link rel="stylesheet" href="{% static 'css/public_trip.css' %}">
+  <link rel="stylesheet" href="{% static 'css/guides.css' %}">
+</head>
+<body class="pt-body">
+
+  <header class="pt-header">
+    <a class="pt-brand" href="{% url 'home' %}">
+      <span class="pt-brand__mark">P</span>
+      <span>PokeTrip</span>
+    </a>
+    <nav class="pt-header__nav" aria-label="Accesos">
+      <a class="pt-header__link" href="{% url 'guides_index' %}">Guías</a>
+      <a class="pt-header__link" href="{% url 'login' %}">Iniciar sesión</a>
+      <a class="pt-cta pt-cta--sm" href="{% url 'register' %}">Crear viaje gratis</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="gd-intro">
+      <div class="pt-container">
+        <p class="gd-intro__kicker">PokeTrip · Guías de viaje</p>
+        <h1 class="gd-intro__title">Planifica mejor tu próximo viaje</h1>
+        <p class="gd-intro__lead">
+          Qué ver, cuándo ir, cuánto dinero llevar y cómo moverte: guías
+          prácticas y gratuitas escritas para viajar de verdad, sin humo.
+          Y al final de cada una, un itinerario editable en PokeTrip.
+        </p>
+      </div>
+    </section>
+
+    <section class="gd-list">
+      <div class="pt-container gd-grid">
+        {% for guide in guides %}
+        <article class="gd-card">
+          <a class="gd-card__link" href="{% url 'guide_detail' guide.slug %}">
+            <img class="gd-card__cover" src="{% static guide.cover %}"
+                 alt="Ilustración de {{ guide.destination }}" width="400" height="200"
+                 {% if not forloop.first %}loading="lazy"{% endif %}>
+            <div class="gd-card__body">
+              <p class="gd-card__kicker">{{ guide.kicker }}</p>
+              <h2 class="gd-card__title">{{ guide.h1 }}</h2>
+              <p class="gd-card__excerpt">{{ guide.meta_description }}</p>
+              <span class="gd-card__cta">Leer la guía →</span>
+            </div>
+          </a>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="pt-cta-band">
+      <div class="pt-container pt-cta-band__inner">
+        <h2>De la guía a tu itinerario en 5 minutos</h2>
+        <p>Crea tu viaje gratis en PokeTrip: días, actividades, gastos, reservas y documentos en un solo sitio, con asistente IA incluido.</p>
+        <a class="pt-cta pt-cta--lg" href="{% url 'register' %}">Crear mi viaje gratis</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pt-footer">
+    <div class="pt-container pt-footer__inner">
+      <p>© {% now "Y" %} PokeTrip · <a href="{% url 'home' %}">poketrip.es</a></p>
+      <nav aria-label="Enlaces legales">
+        <a href="{% url 'cookie_policy' %}">Cookies</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

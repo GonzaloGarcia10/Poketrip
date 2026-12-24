@@ -15,6 +15,9 @@ urlpatterns = [
     path('', views.home, name='home'),
     # Página pública de viaje compartible (indexable, SEO + compartir)
     path('viaje/<slug:slug>/', trip_views.public_trip, name='public_trip'),
+    # Guías de destino indexables (SEO)
+    path('guias/', trip_views.guides_index, name='guides_index'),
+    path('guias/<slug:slug>/', trip_views.guide_detail, name='guide_detail'),
     path('robots.txt', views.robots_txt, name='robots_txt'),
     path('sitemap.xml', views.sitemap_xml, name='sitemap_xml'),
     path('politica-de-cookies/', TemplateView.as_view(template_name='public/politica_cookies.html'), name='cookie_policy'),

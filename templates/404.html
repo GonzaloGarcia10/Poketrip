@@ -1,0 +1,13 @@
+{% extends 'errors/base.html' %}
+
+{% block title %}404 · Página no encontrada{% endblock %}
+{% block er_title %}Esta página se perdió en el viaje{% endblock %}
+{% block er_text %}
+La dirección a la que intentas entrar no existe o cambió de ruta. Puede que
+el enlace esté mal escrito, o que el viaje o la guía que buscas dejen de
+estar publicados.
+{% endblock %}
+{% block er_actions %}
+<a class="er-btn er-btn--ghost" href="{% url 'guides_index' %}">Explorar guías</a>
+<a class="er-btn er-btn--ghost" href="{% url 'login' %}">Iniciar sesión</a>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>{% block title %}Página no encontrada{% endblock %} | PokeTrip</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'css/global.css' %}">
+  <link rel="stylesheet" href="{% static 'css/errors.css' %}">
+</head>
+<body class="er-body">
+
+  <header class="er-header">
+    <a class="er-brand" href="{% url 'home' %}">
+      <span class="er-brand__mark">P</span>
+      <span>PokeTrip</span>
+    </a>
+  </header>
+
+  <main class="er-main">
+    <div class="er-card">
+      <p class="er-code">{% block er_code %}404{% endblock %}<span class="er-code__dot">.</span></p>
+      <h1 class="er-title">{% block er_title %}{% endblock %}</h1>
+      <p class="er-text">{% block er_text %}{% endblock %}</p>
+      <div class="er-actions">
+        <a class="er-btn er-btn--primary" href="{% url 'home' %}">Volver al inicio</a>
+        {% block er_actions %}
+        <a class="er-btn er-btn--ghost" href="{% url 'login' %}">Iniciar sesión</a>
+        {% endblock %}
+      </div>
+      <nav class="er-links" aria-label="Enlaces útiles">
+        <a href="{% url 'guides_index' %}">Guías de viaje</a>
+        <a href="{% url 'trip_list' %}">Mis viajes</a>
+        <a href="{% url 'cookie_policy' %}">Cookies</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="er-footer">
+    <p>© {% now "Y" %} PokeTrip · Planifica, explora y vive el viaje.</p>
+  </footer>
+
+</body>
+</html>

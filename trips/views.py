@@ -4,7 +4,7 @@ from django.shortcuts import render, redirect, get_object_or_404, reverse
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db.models import Q, Sum, Count
-from django.http import JsonResponse, StreamingHttpResponse
+from django.http import JsonResponse, StreamingHttpResponse, Http404
 from django.utils.html import json_script
 from django.views.decorators.http import require_POST
 import os
@@ -1506,6 +1506,95 @@ def public_trip(request, slug):
         'spent_pct': spent_pct,
         'reservations': reservations,
         'meta_description': meta_description,
+        'canonical_url': canonical_url,
+        'ld_json': json_script(ld_payload),
+    })
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Guías de destino (/guias/ y /guias/<slug>/) — contenido público indexable
+# ─────────────────────────────────────────────────────────────────────────────
+
+from .guides import GUIDES, get_guide  # noqa: E402
+
+
+def guides_index(request):
+    """Hub de guías: listado de todas las guías de destino."""
+    return render(request, 'trips/guide_index.html', {
+        'guides': GUIDES,
+        'meta_description': (
+            'Guías de viaje prácticas y gratuitas: qué ver, presupuesto, '
+            'transporte y consejos por destino. Planifica mejor tu próximo '
+            'viaje con PokeTrip.'
+        ),
+    })
+
+
+def guide_detail(request, slug):
+    guide = get_guide(slug)
+    if guide is None:
+        raise Http404('Guía no encontrada')
+
+    # Viaje público de ejemplo enlazado (solo si sigue publicado).
+    example = None
+    if guide.get('example_trip_slug'):
+        trip = Trip.objects.filter(
+            is_public=True, public_slug=guide['example_trip_slug']).first()
+        if trip:
+            example = {
+                'title': trip.title,
+                'url': request.build_absolute_uri(
+                    reverse('public_trip', args=[trip.public_slug])),
+            }
+
+    canonical_url = request.build_absolute_uri(
+        reverse('guide_detail', args=[slug]))
+    from django.templatetags.static import static as static_url
+
+    ld_payload = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'Article',
+                'headline': guide['h1'],
+                'description': guide['meta_description'],
+                'url': canonical_url,
+                'image': request.build_absolute_uri(
+                    static_url(guide['cover'])),
+                'author': {'@type': 'Organization', 'name': 'PokeTrip'},
+            },
+            {
+                '@type': 'FAQPage',
+                'mainEntity': [
+                    {
+                        '@type': 'Question',
+                        'name': q,
+                        'acceptedAnswer': {'@type': 'Answer', 'text': a},
+                    }
+                    for q, a in guide['faq']
+                ],
+            },
+            {
+                '@type': 'BreadcrumbList',
+                'itemListElement': [
+                    {'@type': 'ListItem', 'position': 1, 'name': 'PokeTrip',
+                     'item': request.build_absolute_uri(reverse('home'))},
+                    {'@type': 'ListItem', 'position': 2, 'name': 'Guías de viaje',
+                     'item': request.build_absolute_uri(reverse('guides_index'))},
+                    {'@type': 'ListItem', 'position': 3, 'name': guide['h1']},
+                ],
+            },
+        ],
+    }
+
+    related = [get_guide(s) for s in guide['related']]
+    related = [g for g in related if g]
+
+    return render(request, 'trips/guide_detail.html', {
+        'guide': guide,
+        'example': example,
+        'related': related,
+        'meta_description': guide['meta_description'],
         'canonical_url': canonical_url,
         'ld_json': json_script(ld_payload),
     })

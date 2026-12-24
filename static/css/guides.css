@@ -1,0 +1,338 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   Guías de destino (/guias/): hub y artículo.
+   Hereda tokens y primitivas (pt-*) de global.css + public_trip.css.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* ── Hub: intro ── */
+.gd-intro {
+    padding: 40px 0 8px;
+}
+
+.gd-intro__kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 10px;
+}
+
+.gd-intro__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+}
+
+.gd-intro__lead {
+    max-width: 62ch;
+    color: var(--gray-600);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* ── Tarjetas de guía ── */
+.gd-list { padding: 26px 0 40px; }
+
+.gd-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.gd-grid--related { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.gd-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
+}
+
+.gd-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.gd-card__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+.gd-card__cover {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+.gd-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 18px 18px;
+    flex: 1;
+}
+
+.gd-card__kicker {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber-deep);
+}
+
+.gd-card__title {
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+}
+
+.gd-card__excerpt {
+    font-size: 0.82rem;
+    color: var(--gray-600);
+    line-height: 1.5;
+    flex: 1;
+}
+
+.gd-card__cta {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--teal);
+}
+
+/* ── Artículo ── */
+.gd-article { padding: 30px 0 10px; }
+
+.gd-article__inner { max-width: 760px; }
+
+.gd-article__kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 10px;
+}
+
+.gd-article__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+}
+
+.gd-article__meta {
+    font-size: 0.85rem;
+    color: var(--gray-400);
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.gd-article__cover {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 26px;
+}
+
+.gd-article__intro {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 30px;
+}
+
+.gd-article__intro p {
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: var(--black);
+}
+
+/* ── Secciones ── */
+.gd-section { margin-bottom: 34px; }
+
+.gd-section__title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--amber);
+    display: inline-block;
+}
+
+.gd-section__para {
+    font-size: 0.97rem;
+    line-height: 1.7;
+    color: var(--gray-600);
+    margin-bottom: 12px;
+}
+
+.gd-section__list {
+    margin: 6px 0 4px 20px;
+    display: grid;
+    gap: 8px;
+}
+
+.gd-section__list li {
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--black);
+}
+
+.gd-section__list li::marker { color: var(--teal); }
+
+/* ── Tabla de presupuesto ── */
+.gd-budget {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 12px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.gd-budget__caption {
+    text-align: left;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    padding: 10px 14px 6px;
+}
+
+.gd-budget th, .gd-budget td {
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    text-align: left;
+    border-top: 1px solid var(--line);
+}
+
+.gd-budget th { font-weight: 600; color: var(--black); }
+
+.gd-budget td {
+    text-align: right;
+    font-weight: 700;
+    color: var(--teal-deep);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.gd-budget__note {
+    font-size: 0.88rem;
+    color: var(--gray-600);
+    line-height: 1.6;
+}
+
+/* ── FAQ ── */
+.gd-faq { margin-bottom: 34px; }
+
+.gd-faq__item {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.gd-faq__q {
+    cursor: pointer;
+    list-style: none;
+    padding: 14px 18px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.gd-faq__q::-webkit-details-marker { display: none; }
+
+.gd-faq__q::after {
+    content: "+";
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--teal);
+    transition: transform 0.15s var(--ease-out);
+}
+
+.gd-faq__item[open] .gd-faq__q::after { transform: rotate(45deg); }
+
+.gd-faq__a {
+    padding: 0 18px 16px;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--gray-600);
+}
+
+/* ── Viaje de ejemplo ── */
+.gd-example {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    background: var(--teal-soft);
+    border: 1px solid rgba(15, 118, 110, 0.25);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin: 8px 0 30px;
+}
+
+.gd-example__kicker {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal-deep);
+    margin-bottom: 4px;
+}
+
+.gd-example__title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.gd-example__text {
+    font-size: 0.86rem;
+    color: var(--gray-600);
+    line-height: 1.55;
+    max-width: 52ch;
+}
+
+/* ── Relacionadas ── */
+.gd-related { padding: 10px 0 40px; }
+.gd-related .gd-section__title { margin-bottom: 18px; }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .gd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+    .gd-grid, .gd-grid--related { grid-template-columns: 1fr; }
+    .gd-article__cover { height: 210px; }
+    .gd-example { flex-direction: column; align-items: flex-start; }
+    .gd-budget th, .gd-budget td { padding: 9px 12px; font-size: 0.84rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gd-card { transition: none; }
+}

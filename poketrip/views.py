@@ -35,17 +35,21 @@ def sitemap_xml(request):
     """
     url = _public_url(request)
     public_trips = []
+    guide_slugs = []
     if url:
         from trips.models import Trip
+        from trips.guides import GUIDES
         public_trips = list(
             Trip.objects.filter(is_public=True)
             .exclude(public_slug__isnull=True)
             .order_by('-start_date')
             .values_list('public_slug', flat=True)[:1000]
         )
+        guide_slugs = [g['slug'] for g in GUIDES]
     body = render_to_string('sitemap.xml', {
         'site_url': url,
         'public_trips': public_trips,
+        'guide_slugs': guide_slugs,
     })
     return HttpResponse(body, content_type='application/xml')
 

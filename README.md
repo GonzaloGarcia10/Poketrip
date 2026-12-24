@@ -21,6 +21,11 @@ confirmación del usuario con un clic.
 - **Reservas**: vuelos, hoteles, coches y actividades con localizador y fechas.
 - **Documentos**: subida de billetes, confirmaciones y PDFs por viaje.
 - **Colaboración**: invitaciones por enlace con token para compartir viajes.
+- **Guías de destino**: hub `/guias/` con guías indexables (qué ver,
+  presupuesto, transporte y FAQ por destino) con enlaces internos hacia
+  viajes públicos y el registro.
+- **Páginas de error personalizadas** (400/403/404/500) con la estética
+  de PokeTrip y enlaces útiles.
 - **Viaje público compartible**: cada viaje puede publicarse con un link
   (`/viaje/<slug>/`) con itinerario, presupuesto y gastos por categoría —
   sin documentos, localizadores ni datos personales. Las páginas públicas
