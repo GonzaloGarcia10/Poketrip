@@ -7,7 +7,75 @@
 {% block back_btn %}<button class="back-btn" onclick="history.back()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20"><polyline points="15 18 9 12 15 6"/></svg></button>{% endblock %}
 
 {% block extra_css %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
+  /* ── Mapa del viaje (Leaflet + OpenStreetMap) ── */
+  .trip-map-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 22px;
+    overflow: hidden;
+  }
+  .trip-map-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px 10px;
+    flex-wrap: wrap;
+  }
+  .trip-map-card__title {
+    font-size: 1rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .trip-map-card__chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .trip-map-card__chips::-webkit-scrollbar { display: none; }
+  .map-chip {
+    border: 1px solid var(--line);
+    background: var(--gray-50);
+    color: var(--gray-600);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .map-chip--active {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-deep) 100%);
+    border-color: transparent;
+    color: var(--white);
+  }
+  .trip-map-card__map {
+    height: 340px;
+    width: 100%;
+    border-top: 1px solid var(--line);
+    z-index: 1; /* bajo los modales de la app */
+  }
+  .trip-map-card__hint {
+    padding: 10px 16px 14px;
+    font-size: 0.8rem;
+    color: var(--gray-600);
+    border-top: 1px dashed var(--line);
+  }
+  .leaflet-popup-content { font-family: var(--font-sans); }
+  .leaflet-popup-content strong { color: var(--black); }
+  @media (max-width: 600px) {
+    .trip-map-card__map { height: 280px; }
+  }
+
   .iday__weather {
     margin-left: auto;
     display: inline-flex;
@@ -43,6 +111,25 @@
   </div>
 
   {% with active='itinerario' %}{% include 'trips/_trip_tabs.html' %}{% endwith %}
+
+  <!-- Mapa del viaje: actividades situadas con OpenStreetMap -->
+  <section class="trip-map-card" aria-label="Mapa del viaje">
+    <div class="trip-map-card__header">
+      <span class="trip-map-card__title">🗺️ Mapa del viaje</span>
+      <div class="trip-map-card__chips" id="map-day-chips" role="tablist" aria-label="Filtrar por día">
+        <button type="button" class="map-chip map-chip--active" data-day="all">Todos</button>
+        {% for day in days %}
+        <button type="button" class="map-chip" data-day="{{ day.pk }}">Día {{ day.day_index }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    <div id="trip-map" class="trip-map-card__map"></div>
+    <p class="trip-map-card__hint" id="map-hint" hidden>
+      Aún no hay actividades situadas: añade un lugar a tus actividades y
+      aparecerán en el mapa.
+    </p>
+  </section>
+  {{ map_points|json_script:'trip-map-data' }}
 
   {% if days %}
   <div class="itinerary-days">
@@ -200,6 +287,109 @@
 {% endblock %}
 
 {% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* ── Mapa del viaje (Leaflet + OpenStreetMap, gratis sin API key) ──
+   Dibuja las actividades situadas con puntos por tipo y una línea de ruta
+   por día; los chips filtran por día. */
+(function () {
+  var dataEl = document.getElementById('trip-map-data');
+  if (!dataEl || typeof L === 'undefined') return;
+  var points = JSON.parse(dataEl.textContent || '[]');
+
+  var TYPE_COLORS = {
+    activity: '#0f766e',
+    meal: '#f5c542',
+    transport: '#3b82f6',
+    accommodation: '#8b5cf6',
+    other: '#78716c',
+  };
+  var TYPE_LABELS = {
+    activity: 'Actividad', meal: 'Comida', transport: 'Transporte',
+    accommodation: 'Alojamiento', other: 'Otro',
+  };
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  var map = L.map('trip-map', { scrollWheelZoom: false }).setView([20, 0], 2);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+  }).addTo(map);
+
+  var markers = [];
+  var lines = [];
+
+  function draw(dayKey) {
+    markers.forEach(function (m) { map.removeLayer(m); });
+    lines.forEach(function (l) { map.removeLayer(l); });
+    markers = [];
+    lines = [];
+
+    var pts = dayKey === 'all'
+      ? points
+      : points.filter(function (p) { return String(p.day) === String(dayKey); });
+
+    var byDay = {};
+    pts.forEach(function (p) {
+      (byDay[p.day] = byDay[p.day] || []).push(p);
+    });
+
+    Object.keys(byDay).forEach(function (day) {
+      var list = byDay[day].slice().sort(function (a, b) {
+        return (a.time || '99:99').localeCompare(b.time || '99:99');
+      });
+      list.forEach(function (p) {
+        var m = L.circleMarker([p.lat, p.lng], {
+          radius: 9,
+          color: '#ffffff',
+          weight: 2,
+          fillColor: TYPE_COLORS[p.type] || TYPE_COLORS.other,
+          fillOpacity: 1,
+        }).addTo(map);
+        m.bindPopup(
+          '<strong>' + esc(p.title) + '</strong>' +
+          (p.time ? '<br>' + p.time : '') +
+          (p.location ? '<br>📍 ' + esc(p.location) : '') +
+          '<br><em style="color:#57534e;">' + (TYPE_LABELS[p.type] || '') + '</em>'
+        );
+        markers.push(m);
+      });
+      if (list.length > 1) {
+        lines.push(L.polyline(
+          list.map(function (p) { return [p.lat, p.lng]; }),
+          { color: '#0f766e', weight: 3, opacity: 0.7, dashArray: '6 7' }
+        ).addTo(map));
+      }
+    });
+
+    var hint = document.getElementById('map-hint');
+    if (pts.length) {
+      if (hint) hint.hidden = true;
+      map.fitBounds(L.latLngBounds(pts.map(function (p) { return [p.lat, p.lng]; })).pad(0.3));
+    } else {
+      if (hint) hint.hidden = false;
+      map.setView([20, 0], 2);
+    }
+  }
+
+  document.querySelectorAll('#map-day-chips .map-chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      document.querySelectorAll('#map-day-chips .map-chip').forEach(function (c) {
+        c.classList.remove('map-chip--active');
+      });
+      chip.classList.add('map-chip--active');
+      draw(chip.dataset.day);
+    });
+  });
+
+  draw('all');
+})();
+</script>
 <script>
 /* ── Itinerary weather forecast (Open-Meteo) ── */
 (async function () {

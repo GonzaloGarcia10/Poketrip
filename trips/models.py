@@ -96,6 +96,12 @@ class ItineraryItem(models.Model):
     location_text = models.CharField(max_length=200, blank=True)
     estimated_cost = models.DecimalField(max_digits=10, decimal_places=2, blank=True, null=True)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
+    # Coordenadas para el mapa del viaje (Nominatim/OpenStreetMap). Se
+    # rellenan al guardar la actividad; geocoded_query recuerda qué texto se
+    # geocodificó para no repetir la llamada si no cambió.
+    lat = models.DecimalField(max_digits=9, decimal_places=6, blank=True, null=True)
+    lng = models.DecimalField(max_digits=9, decimal_places=6, blank=True, null=True)
+    geocoded_query = models.CharField(max_length=300, blank=True)
 
     class Meta:
         ordering = ['start_time']

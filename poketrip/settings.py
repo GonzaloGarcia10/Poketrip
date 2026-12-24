@@ -211,6 +211,13 @@ QDIV0_MODEL = config('QDIV0_MODEL', default='') or config('OPENAI_MODEL', defaul
 # Foursquare Places API: reseñas reales para las recomendaciones de comida del asistente.
 # Sin clave, el asistente funciona igual pero sin recomendaciones de restaurantes.
 FSQ_API_KEY = config('FSQ_API_KEY', default='')
+# Geocodificación del itinerario con Nominatim (OpenStreetMap), gratis y sin
+# API key. Se usa para situar las actividades en el mapa del viaje. Los tests
+# la apagan (NOMINATIM_ENABLED=False) para nunca llamar a la red.
+NOMINATIM_ENABLED = config('NOMINATIM_ENABLED', default=True)
+NOMINATIM_USER_AGENT = config(
+    'NOMINATIM_USER_AGENT', default='Poketrip/1.0 (travel planner; hola@poketrip.es)'
+)
 # Esfuerzo de razonamiento para modelos "thinking" (p. ej. Qwen en qdiv0):
 # 'low' acelera mucho la respuesta sin perder calidad. Solo se envía cuando
 # hay QDIV0_API_BASE (proveedor personalizado); con la API oficial de

@@ -12,6 +12,7 @@ import json
 
 from .models import Trip, TripMembership, Document, Expense, ItineraryItem, TripDay, Reservation, AIGeneration
 from .forms import TripForm, DocumentForm, ExpenseForm, ReservationForm, InviteForm
+from .geocoding import refresh_item_geo
 
 
 def _build_trip_summary(trip, *, expenses=None, reservations=None, documents=None, members=None):
@@ -481,6 +482,28 @@ def expense_delete(request, trip_pk, expense_pk):
 
 # ── Itinerario ──────────────────────────────────────────────────
 
+def _itinerary_map_points(days):
+    """Puntos situable para el mapa del viaje (Leaflet): una fila por
+    actividad con coordenadas, agrupable por día en el cliente."""
+    points = []
+    for day in days:
+        for item in day.items.all():
+            if item.lat is None or item.lng is None:
+                continue
+            points.append({
+                'day': day.pk,
+                'dayIndex': day.day_index,
+                'pk': item.pk,
+                'type': item.item_type,
+                'title': item.title,
+                'time': item.start_time.strftime('%H:%M') if item.start_time else '',
+                'location': item.location_text,
+                'lat': float(item.lat),
+                'lng': float(item.lng),
+            })
+    return points
+
+
 @login_required
 def itinerary(request, trip_pk):
     trip = get_object_or_404(Trip, pk=trip_pk)
@@ -490,9 +513,12 @@ def itinerary(request, trip_pk):
 
     days = _sync_trip_days(trip)
 
+    map_points = _itinerary_map_points(days)
+
     return render(request, 'trips/itinerary.html', {
         'trip': trip,
         'days': days,
+        'map_points': map_points,
     })
 
 
@@ -511,7 +537,7 @@ def itinerary_item_create(request, trip_pk, day_pk):
         location = request.POST.get('location_text', '').strip()
         description = request.POST.get('description', '').strip()
         if title:
-            ItineraryItem.objects.create(
+            item = ItineraryItem.objects.create(
                 day=day,
                 item_type=item_type,
                 title=title,
@@ -520,6 +546,7 @@ def itinerary_item_create(request, trip_pk, day_pk):
                 location_text=location,
                 description=description,
             )
+            refresh_item_geo(item, trip.destination)
             messages.success(request, 'Actividad añadida.')
     return redirect('itinerary', trip_pk=trip.pk)
 
@@ -545,6 +572,7 @@ def itinerary_item_edit(request, trip_pk, item_pk):
             item.location_text = location
             item.description = description
             item.save()
+            refresh_item_geo(item, trip.destination)
             messages.success(request, 'Actividad actualizada.')
     return redirect('itinerary', trip_pk=trip.pk)
 

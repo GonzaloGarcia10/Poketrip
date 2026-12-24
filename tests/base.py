@@ -14,6 +14,8 @@ from django.test import TestCase, override_settings
     OPENAI_API_KEY='',
     # Nunca llamar a Foursquare (reseñas de comida) durante los tests.
     FSQ_API_KEY='',
+    # Nunca llamar a Nominatim (geocodificación del mapa) durante los tests.
+    NOMINATIM_ENABLED=False,
     # En CI (DEBUG=False) el site fuerza redirección SSL y todos los tests
     # HTTP recibirían 301; los tests hablan por http y nunca deben redirigir.
     SECURE_SSL_REDIRECT=False,
