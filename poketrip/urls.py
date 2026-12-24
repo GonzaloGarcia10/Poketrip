@@ -5,6 +5,7 @@ from django.conf.urls.static import static
 from django.views.generic import TemplateView
 
 from . import views
+from trips import views as trip_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -12,6 +13,8 @@ urlpatterns = [
     path('accounts/', include('allauth.urls')),
     path('trips/', include('trips.urls')),
     path('', views.home, name='home'),
+    # Página pública de viaje compartible (indexable, SEO + compartir)
+    path('viaje/<slug:slug>/', trip_views.public_trip, name='public_trip'),
     path('robots.txt', views.robots_txt, name='robots_txt'),
     path('sitemap.xml', views.sitemap_xml, name='sitemap_xml'),
     path('politica-de-cookies/', TemplateView.as_view(template_name='public/politica_cookies.html'), name='cookie_policy'),

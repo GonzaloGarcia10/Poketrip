@@ -1,10 +1,12 @@
 from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import render, redirect, get_object_or_404, reverse
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-from django.db.models import Q, Sum
+from django.db.models import Q, Sum, Count
 from django.http import JsonResponse, StreamingHttpResponse
+from django.utils.html import json_script
+from django.views.decorators.http import require_POST
 import os
 import json
 
@@ -185,6 +187,12 @@ def trip_detail(request, pk):
         last_invite = pending
         del request.session['last_invite']
 
+    # URL de la página pública (solo si el viaje está publicado y tiene slug)
+    public_trip_url = None
+    if trip.is_public and trip.public_slug:
+        public_trip_url = request.build_absolute_uri(
+            reverse('public_trip', args=[trip.public_slug]))
+
     return render(request, 'trips/trip_detail.html', {
         'trip': trip,
         'role': role,
@@ -192,7 +200,32 @@ def trip_detail(request, pk):
         'trip_summary': trip_summary,
         'overview': overview,
         'last_invite': last_invite,
+        'public_trip_url': public_trip_url,
     })
+
+@login_required
+@require_POST
+def trip_share(request, pk):
+    """Publica o despublica el viaje (solo el propietario).
+
+    Al publicar se genera un slug único a partir del título + año; al
+    despublicar el slug se conserva para que republicar mantenga la URL.
+    """
+    trip = get_object_or_404(Trip, pk=pk, owner=request.user)
+    action = request.POST.get('action', '')
+    if action == 'publish':
+        if not trip.public_slug:
+            trip.public_slug = trip.build_public_slug()
+        trip.is_public = True
+        messages.success(request, 'Viaje publicado: quien tenga el enlace podrá ver su itinerario.')
+    elif action == 'unpublish':
+        trip.is_public = False
+        messages.success(request, 'El viaje ha vuelto a ser privado.')
+    else:
+        messages.error(request, 'Acción no reconocida.')
+    trip.save(update_fields=['is_public', 'public_slug'])
+    return redirect('trip_detail', pk=trip.pk)
+
 
 @login_required
 def trip_edit(request, pk):
@@ -1369,3 +1402,110 @@ def api_ia_add_trip_data(request, trip_pk):
     if added == 0:
         return JsonResponse({'error': 'Ningún dato válido que añadir'}, status=400)
     return JsonResponse({'added': added, 'url': target_url})
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Página pública de viaje (/viaje/<slug>/)
+#
+# Indexable (index, follow) y pensada para SEO + compartir. Muestra solo
+# contenido no sensible: itinerario, gastos agregados por categoría y
+# reservas SIN localizador ni notas. Nunca expone documentos, emails,
+# nombres de usuario ni localizadores de reserva.
+# ─────────────────────────────────────────────────────────────────────────────
+
+def public_trip(request, slug):
+    trip = get_object_or_404(Trip.objects.filter(is_public=True), public_slug=slug)
+
+    days = trip.days.prefetch_related('items').order_by('day_index')
+    items_count = 0
+    for day in days:
+        items_count += len(day.items.all())
+    days_count = (trip.end_date - trip.start_date).days + 1
+
+    # Gastos agregados por categoría (nunca el detalle: puede ser personal).
+    category_labels = dict(Expense.CATEGORY_CHOICES)
+    rows = (
+        trip.expenses.values('category')
+        .annotate(total=Sum('amount'), count=Count('id'))
+        .order_by('-total')
+    )
+    expense_rows = [
+        {'label': category_labels.get(r['category'], r['category']),
+         'total': r['total'], 'count': r['count']}
+        for r in rows
+    ]
+    total_spent = sum((r['total'] for r in expense_rows), Decimal('0'))
+
+    has_budget = bool(trip.budget)
+    spent_pct = (
+        min(100, int(float(total_spent) / float(trip.budget) * 100))
+        if has_budget else 0
+    )
+
+    # Reservas sin datos sensibles: solo tipo, proveedor y fechas.
+    reservations = list(trip.reservations.order_by('start_date')[:8])
+
+    meta_description = (
+        f'Itinerario de {days_count} días por {trip.destination}: '
+        f'{items_count} actividades, presupuesto y gastos por categoría. '
+        'Planificado con PokeTrip.'
+    )
+    canonical_url = request.build_absolute_uri(
+        reverse('public_trip', args=[slug]))
+
+    # JSON-LD: TouristTrip + migas de pan (datos estructurados para Google).
+    itinerary_items = []
+    for day in days:
+        for item in day.items.all()[:10]:
+            if len(itinerary_items) >= 40:
+                break
+            itinerary_items.append({
+                '@type': 'ListItem',
+                'position': len(itinerary_items) + 1,
+                'item': {'@type': 'Place', 'name': item.title},
+            })
+    from .covers import cover_for
+    from django.templatetags.static import static as static_url
+    ld_payload = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'TouristTrip',
+                'name': trip.title,
+                'description': meta_description,
+                'url': canonical_url,
+                'image': request.build_absolute_uri(static_url(cover_for(trip))),
+                'itinerary': {
+                    '@type': 'ItemList',
+                    'numberOfItems': len(itinerary_items),
+                    'itemListElement': itinerary_items,
+                } if itinerary_items else None,
+            },
+            {
+                '@type': 'BreadcrumbList',
+                'itemListElement': [
+                    {'@type': 'ListItem', 'position': 1, 'name': 'PokeTrip',
+                     'item': request.build_absolute_uri(reverse('home'))},
+                    {'@type': 'ListItem', 'position': 2, 'name': trip.title},
+                ],
+            },
+        ],
+    }
+    # Limpia None para no emitir claves vacías en el JSON-LD.
+    trip_ld = {k: v for k, v in ld_payload['@graph'][0].items() if v is not None}
+    ld_payload['@graph'][0] = trip_ld
+
+    return render(request, 'trips/public_trip.html', {
+        'trip': trip,
+        'days': days,
+        'days_count': days_count,
+        'items_count': items_count,
+        'expense_rows': expense_rows,
+        'total_spent': total_spent,
+        'has_budget': has_budget,
+        'spent_pct': spent_pct,
+        'reservations': reservations,
+        'meta_description': meta_description,
+        'canonical_url': canonical_url,
+        'ld_json': json_script(ld_payload),
+    })

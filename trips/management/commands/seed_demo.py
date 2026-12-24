@@ -78,6 +78,8 @@ TRIPS = [
         'title': 'Tokio 2027', 'destination': 'Tokio, Japón',
         'start': date(2027, 4, 5), 'end': date(2027, 4, 12),
         'budget': Decimal('2000'), 'style': 'cultural',
+        #Viaje público de la demo: genera una página indexable (/viaje/…).
+        'public': True,
         'days': [
             [
                 item('transport', 'Narita Express → Shinjuku', '10:30', '12:00',
@@ -611,6 +613,18 @@ TRIPS = [
 ]
 
 
+def _ensure_public_trip(trip, spec):
+    """Garantiza slug y publicación en los viajes marcados 'public' en la demo.
+
+    No republica si el usuario lo despublicó (el slug se conserva al
+    despublicar): solo actúa si el viaje nunca ha estado publicado.
+    """
+    if spec.get('public') and not trip.public_slug:
+        trip.public_slug = trip.build_public_slug()
+        trip.is_public = True
+        trip.save(update_fields=['public_slug', 'is_public'])
+
+
 class Command(BaseCommand):
     help = ('Rellena los viajes de la cuenta demo con itinerarios, gastos, '
             'reservas y documentos realistas (idempotente).')
@@ -640,16 +654,19 @@ class Command(BaseCommand):
                     currency='EUR', budget=spec['budget'],
                     travel_style=spec['style'],
                 )
-            elif not options['force']:
-                # Sin --force: solo rellena viajes vacíos y garantiza presupuesto.
-                if trip.days.exists():
-                    continue
-                if not trip.budget:
+                _ensure_public_trip(trip, spec)
+            else:
+                _ensure_public_trip(trip, spec)
+                if not options['force']:
+                    # Sin --force: solo rellena viajes vacíos y garantiza presupuesto.
+                    if trip.days.exists():
+                        continue
+                    if not trip.budget:
+                        trip.budget = spec['budget']
+                        trip.save(update_fields=['budget'])
+                elif not trip.budget:
                     trip.budget = spec['budget']
                     trip.save(update_fields=['budget'])
-            elif not trip.budget:
-                trip.budget = spec['budget']
-                trip.save(update_fields=['budget'])
 
             # Reconstruye desde cero (solo viajes de este usuario demo).
             ItineraryItem.objects.filter(day__trip=trip).delete()

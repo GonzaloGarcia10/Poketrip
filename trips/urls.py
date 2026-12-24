@@ -10,6 +10,7 @@ urlpatterns = [
     path('<int:pk>/', views.trip_detail, name='trip_detail'),
     path('<int:pk>/edit/', views.trip_edit, name='trip_edit'),
     path('<int:pk>/delete/', views.trip_delete, name='trip_delete'),
+    path('<int:pk>/share/', views.trip_share, name='trip_share'),
     # Documentos
     path('<int:trip_pk>/documents/', views.document_list, name='document_list'),
     path('<int:trip_pk>/documents/<int:doc_pk>/delete/', views.document_delete, name='document_delete'),

@@ -215,6 +215,59 @@
     </a>
   </div>
 
+  <!-- Viaje público (solo propietario): página compartible e indexable -->
+  {% if role == 'owner' %}
+  <div class="trip-section trip-section--share">
+    <div class="trip-section__head">
+      <h2>Viaje público</h2>
+      {% if trip.is_public %}
+      <span class="share-badge share-badge--on">Publicado</span>
+      {% else %}
+      <span class="share-badge">Privado</span>
+      {% endif %}
+    </div>
+    <p class="trip-section__hint">
+      {% if trip.is_public %}
+      Cualquiera con el enlace puede ver el itinerario y los gastos por categoría. No se muestran documentos, localizadores de reserva ni datos personales.
+      {% else %}
+      Publica tu viaje para compartir su itinerario con un enlace — y que Google pueda encontrarlo. El detalle de gastos y las reservas siguen siendo privadas.
+      {% endif %}
+    </p>
+    {% if trip.is_public and public_trip_url %}
+    <div class="invite-link-card">
+      <div class="invite-link-card__row">
+        <input type="text" id="public-link-input" class="form-input" value="{{ public_trip_url }}" readonly onclick="this.select()">
+        <button type="button" class="btn-primary btn-primary--sm" onclick="copyPublicLink(this)">Copiar</button>
+      </div>
+    </div>
+    {% endif %}
+    <div class="share-actions">
+      <form method="post" action="{% url 'trip_share' trip.pk %}">
+        {% csrf_token %}
+        {% if trip.is_public %}
+        <button type="submit" name="action" value="unpublish" class="btn-secondary">Dejar de publicar</button>
+        {% else %}
+        <button type="submit" name="action" value="publish" class="btn-primary">Publicar viaje</button>
+        {% endif %}
+      </form>
+      {% if trip.is_public and public_trip_url %}
+      <a class="btn-secondary" href="{{ public_trip_url }}" target="_blank" rel="noopener">Ver página pública</a>
+      {% endif %}
+    </div>
+    <script>
+      function copyPublicLink(btn) {
+        const i = document.getElementById('public-link-input');
+        i.select();
+        navigator.clipboard.writeText(i.value).then(() => {
+          const old = btn.textContent;
+          btn.textContent = '¡Copiado!';
+          setTimeout(() => { btn.textContent = old; }, 1500);
+        });
+      }
+    </script>
+  </div>
+  {% endif %}
+
   <!-- Miembros del viaje -->
   <div class="trip-section trip-section--members">
     <div class="trip-section__head">

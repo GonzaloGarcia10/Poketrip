@@ -1,6 +1,7 @@
 import secrets
 from django.db import models
 from django.contrib.auth.models import User
+from django.utils.text import slugify
 
 
 class Trip(models.Model):
@@ -30,12 +31,33 @@ class Trip(models.Model):
     currency = models.CharField(max_length=3, choices=CURRENCY_CHOICES, default='EUR')
     travel_style = models.CharField(max_length=20, choices=TRAVEL_STYLE_CHOICES, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
+    # Página pública compartible (/viaje/<slug>/): opt-in del propietario.
+    is_public = models.BooleanField(default=False)
+    public_slug = models.SlugField(max_length=220, unique=True, null=True, blank=True)
 
     class Meta:
         ordering = ['-start_date']
 
     def __str__(self):
         return f'{self.title} — {self.destination}'
+
+    def build_public_slug(self):
+        """Slug único para la página pública.
+
+        Base: título (con el año del viaje solo si el título no incluye
+        ya uno, para evitar 'tokio-2027-2027'). Sufijo -2, -3… si colisiona.
+        """
+        import re
+        base_text = self.title
+        if not re.search(r'\b(19|20)\d{2}\b', self.title):
+            base_text = f'{self.title} {self.start_date.year}'
+        base = (slugify(base_text) or 'viaje')[:200]
+        slug = base
+        suffix = 2
+        while Trip.objects.filter(public_slug=slug).exclude(pk=self.pk).exists():
+            slug = f'{base}-{suffix}'
+            suffix += 1
+        return slug
 
 
 class TripDay(models.Model):

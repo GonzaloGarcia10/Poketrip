@@ -1,0 +1,204 @@
+{% load static trips_extras %}<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ trip.title }} · Itinerario de {{ days_count }} {{ days_count|pluralize:"día,días" }} por {{ trip.destination }} | PokeTrip</title>
+  <meta name="description" content="{{ meta_description }}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PokeTrip">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="{{ trip.title }} · {{ trip.destination }}">
+  <meta property="og:description" content="{{ meta_description }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  {% trip_cover trip as cover %}
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ cover }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ trip.title }} · {{ trip.destination }}">
+  <meta name="twitter:description" content="{{ meta_description }}">
+  <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{{ cover }}">
+  <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'css/global.css' %}">
+  <link rel="stylesheet" href="{% static 'css/public_trip.css' %}">
+  {{ ld_json }}
+</head>
+<body class="pt-body">
+
+  <header class="pt-header">
+    <a class="pt-brand" href="{% url 'home' %}">
+      <span class="pt-brand__mark">P</span>
+      <span>PokeTrip</span>
+    </a>
+    <nav class="pt-header__nav" aria-label="Accesos">
+      <a class="pt-header__link" href="{% url 'login' %}">Iniciar sesión</a>
+      <a class="pt-cta pt-cta--sm" href="{% url 'register' %}">Crear viaje gratis</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="pt-hero">
+      <img class="pt-hero__img" src="{{ cover }}" alt="Ilustración del viaje a {{ trip.destination }}" width="1200" height="450" fetchpriority="high">
+      <div class="pt-hero__scrim" aria-hidden="true"></div>
+      <div class="pt-hero__body">
+        <p class="pt-hero__kicker">Viaje planificado con PokeTrip</p>
+        <h1 class="pt-hero__title">{{ trip.title }}</h1>
+        <p class="pt-hero__meta">
+          {{ trip.destination }} &nbsp;·&nbsp;
+          {{ trip.start_date|date:"d M Y" }} → {{ trip.end_date|date:"d M Y" }} &nbsp;·&nbsp;
+          {{ days_count }} {{ days_count|pluralize:"día,días" }}
+        </p>
+        <div class="pt-hero__chips">
+          {% if trip.travel_style %}
+          <span class="pt-chip">{{ trip.get_travel_style_display }}</span>
+          {% endif %}
+          <span class="pt-chip">{{ items_count }} {{ items_count|pluralize:"actividad,actividades" }}</span>
+          {% if reservations %}
+          <span class="pt-chip">{{ reservations|length }} {{ reservations|length|pluralize:"reserva,reservas" }}</span>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Métricas -->
+    <section class="pt-section pt-section--stats" aria-label="Resumen del viaje">
+      <div class="pt-container pt-stats">
+        <div class="pt-stat">
+          <dt>Duración</dt>
+          <dd>{{ days_count }} {{ days_count|pluralize:"día,días" }}</dd>
+        </div>
+        <div class="pt-stat">
+          <dt>Actividades</dt>
+          <dd>{{ items_count }}</dd>
+        </div>
+        <div class="pt-stat">
+          <dt>Presupuesto</dt>
+          <dd>{% if trip.budget %}{{ trip.budget }} {{ trip.currency }}{% else %}—{% endif %}</dd>
+        </div>
+        <div class="pt-stat">
+          <dt>Gastado</dt>
+          <dd>{% if total_spent %}{{ total_spent|floatformat:2 }} {{ trip.currency }}{% else %}0,00 {{ trip.currency }}{% endif %}</dd>
+        </div>
+      </div>
+      {% if has_budget %}
+      <div class="pt-container">
+        <div class="pt-budget" role="img" aria-label="{{ spent_pct }} por ciento del presupuesto gastado">
+          <div class="pt-budget__bar"><span style="width: {{ spent_pct }}%"></span></div>
+          <p class="pt-budget__label">{{ spent_pct }}% del presupuesto usado</p>
+        </div>
+      </div>
+      {% endif %}
+    </section>
+
+    <!-- Itinerario -->
+    <section class="pt-section" aria-labelledby="pt-itinerario">
+      <div class="pt-container">
+        <h2 class="pt-section__title" id="pt-itinerario">Itinerario día a día</h2>
+        {% if days %}
+        <ol class="pt-days">
+          {% for day in days %}
+          <li class="pt-day">
+            <header class="pt-day__head">
+              <span class="pt-day__num">Día {{ day.day_index }}</span>
+              <span class="pt-day__date">{{ day.date|date:"d M" }}</span>
+            </header>
+            {% if day.items.all %}
+            <ul class="pt-day__items">
+              {% for item in day.items.all %}
+              <li class="pt-item">
+                <span class="pt-item__time">
+                  {% if item.start_time %}{{ item.start_time|time:"H:i" }}{% else %}—{% endif %}
+                </span>
+                <span class="pt-item__body">
+                  <strong class="pt-item__title">{{ item.title }}</strong>
+                  {% if item.location_text %}
+                  <span class="pt-item__loc">{{ item.location_text }}</span>
+                  {% endif %}
+                </span>
+                <span class="pt-item__type">{{ item.get_item_type_display }}</span>
+              </li>
+              {% endfor %}
+            </ul>
+            {% else %}
+            <p class="pt-day__empty">Día sin actividades aún.</p>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ol>
+        {% else %}
+        <p class="pt-empty">Este viaje todavía no tiene días generados.</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <!-- Gastos por categoría -->
+    {% if expense_rows %}
+    <section class="pt-section pt-section--alt" aria-labelledby="pt-gastos">
+      <div class="pt-container">
+        <h2 class="pt-section__title" id="pt-gastos">Gastos por categoría</h2>
+        <ul class="pt-expenses">
+          {% for row in expense_rows %}
+          <li class="pt-expense">
+            <span class="pt-expense__label">{{ row.label }}</span>
+            <span class="pt-expense__bar" aria-hidden="true">
+              {% widthratio row.total total_spent 100 as pct %}
+              <i style="width: {{ pct }}%"></i>
+            </span>
+            <span class="pt-expense__amount">{{ row.total|floatformat:2 }} {{ trip.currency }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        <p class="pt-expenses__total">
+          Total: <strong>{{ total_spent|floatformat:2 }} {{ trip.currency }}</strong>
+          {% if has_budget %} · presupuesto {{ trip.budget }} {{ trip.currency }}{% endif %}
+        </p>
+        <p class="pt-note">Solo se muestran totales por categoría: el detalle de gastos es privado.</p>
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- Reservas (sin localizadores ni notas) -->
+    {% if reservations %}
+    <section class="pt-section" aria-labelledby="pt-reservas">
+      <div class="pt-container">
+        <h2 class="pt-section__title" id="pt-reservas">Reservas del viaje</h2>
+        <ul class="pt-reservations">
+          {% for r in reservations %}
+          <li class="pt-reservation">
+            <span class="pt-reservation__type">{{ r.get_reservation_type_display }}</span>
+            <span class="pt-reservation__provider">{{ r.provider }}</span>
+            {% if r.start_date %}
+            <span class="pt-reservation__date">{{ r.start_date|date:"d M Y" }}</span>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+        <p class="pt-note">Localizadores y notas son privados: nunca se publican en esta página.</p>
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- CTA -->
+    <section class="pt-cta-band">
+      <div class="pt-container pt-cta-band__inner">
+        <h2>¿Te gusta este plan?</h2>
+        <p>Crea tu viaje gratis con PokeTrip: itinerario día a día, gastos, reservas, documentos y un asistente de IA que planifica contigo.</p>
+        <a class="pt-cta pt-cta--lg" href="{% url 'register' %}">Crear mi viaje gratis</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pt-footer">
+    <div class="pt-container pt-footer__inner">
+      <p>© {% now "Y" %} PokeTrip · <a href="{% url 'home' %}">poketrip.es</a></p>
+      <nav aria-label="Enlaces legales">
+        <a href="{% url 'cookie_policy' %}">Cookies</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

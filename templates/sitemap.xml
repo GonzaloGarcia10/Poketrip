@@ -11,5 +11,12 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  {% for slug in public_trips %}
+  <url>
+    <loc>{{ site_url }}/viaje/{{ slug }}/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  {% endfor %}
   {% endif %}
 </urlset>

@@ -28,9 +28,24 @@ def robots_txt(request):
 
 
 def sitemap_xml(request):
-    """sitemap.xml de las páginas públicas indexables."""
+    """sitemap.xml de las páginas públicas indexables.
+
+    Incluye la home, la política de cookies y cada viaje marcado como
+    público por su propietario (/viaje/<slug>/).
+    """
+    url = _public_url(request)
+    public_trips = []
+    if url:
+        from trips.models import Trip
+        public_trips = list(
+            Trip.objects.filter(is_public=True)
+            .exclude(public_slug__isnull=True)
+            .order_by('-start_date')
+            .values_list('public_slug', flat=True)[:1000]
+        )
     body = render_to_string('sitemap.xml', {
-        'site_url': _public_url(request),
+        'site_url': url,
+        'public_trips': public_trips,
     })
     return HttpResponse(body, content_type='application/xml')
 

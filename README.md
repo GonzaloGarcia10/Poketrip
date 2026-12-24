@@ -21,6 +21,10 @@ confirmación del usuario con un clic.
 - **Reservas**: vuelos, hoteles, coches y actividades con localizador y fechas.
 - **Documentos**: subida de billetes, confirmaciones y PDFs por viaje.
 - **Colaboración**: invitaciones por enlace con token para compartir viajes.
+- **Viaje público compartible**: cada viaje puede publicarse con un link
+  (`/viaje/<slug>/`) con itinerario, presupuesto y gastos por categoría —
+  sin documentos, localizadores ni datos personales. Las páginas públicas
+  entran al sitemap y son indexables (SEO + compartir).
 - **Asistente IA** con streaming (SSE) y acciones confirmables con un clic.
 - **Restaurantes recomendados por zona** vía Foursquare Places, mostrados en el
   chat como tarjetas confirmables que se añaden al itinerario (dormante hasta
