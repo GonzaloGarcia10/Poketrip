@@ -316,9 +316,12 @@
   }
 
   var map = L.map('trip-map', { scrollWheelZoom: false }).setView([20, 0], 2);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  // Tiles Esri (World Topo Map): gratis con atribución, sin API key y sin
+  // bloquear ráfagas. Su estilo apagado hace destacar nuestros marcadores
+  // teal y las líneas de ruta.
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
     maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+    attribution: 'Tiles &copy; Esri &mdash; Esri, Garmin, GEBCO, USGS, NGA, other providers',
   }).addTo(map);
 
   var markers = [];
