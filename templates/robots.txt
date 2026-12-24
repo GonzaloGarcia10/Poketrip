@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Allow: /guias/
 
 # Zonas privadas: todo lo que exige sesión y datos de usuario
 Disallow: /trips/

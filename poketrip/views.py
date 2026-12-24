@@ -6,7 +6,11 @@ from django.template.loader import render_to_string
 def home(request):
     if request.user.is_authenticated:
         return redirect('dashboard')
-    return render(request, 'public/home.html')
+    from trips.guides import GUIDES
+    return render(request, 'public/home.html', {
+        'featured_guides': GUIDES[:3],
+        'guide_count': len(GUIDES),
+    })
 
 
 def _public_url(request):
@@ -34,8 +38,10 @@ def sitemap_xml(request):
     público por su propietario (/viaje/<slug>/).
     """
     url = _public_url(request)
+    from django.utils import timezone
+    lastmod = timezone.localdate().isoformat()
     public_trips = []
-    guide_slugs = []
+    guides = []
     if url:
         from trips.models import Trip
         from trips.guides import GUIDES
@@ -45,11 +51,15 @@ def sitemap_xml(request):
             .order_by('-start_date')
             .values_list('public_slug', flat=True)[:1000]
         )
-        guide_slugs = [g['slug'] for g in GUIDES]
+        guides = [
+            {'slug': g['slug'], 'cover': g['cover'], 'title': g['h1']}
+            for g in GUIDES
+        ]
     body = render_to_string('sitemap.xml', {
         'site_url': url,
         'public_trips': public_trips,
-        'guide_slugs': guide_slugs,
+        'guides': guides,
+        'lastmod': lastmod,
     })
     return HttpResponse(body, content_type='application/xml')
 

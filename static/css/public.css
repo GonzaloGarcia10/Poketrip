@@ -687,3 +687,114 @@ body.pk { background: #f7f6f2; }
   .pk-destination a { font-size: .85rem; min-height: 48px; }
   .pk-footer__nav { justify-content: center; }
 }
+
+/* ── Utilidades de accesibilidad ── */
+.pk-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Guías de viaje en la landing ── */
+.pk-guides { background: #efefe8; border-block: 1px solid #e2e5dc; }
+.pk-guides__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.pk-guide-card {
+  background: #fff;
+  border: 1px solid #dfe3d9;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform .2s var(--pk-ease), box-shadow .2s var(--pk-ease);
+}
+.pk-guide-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px #173f3612;
+}
+.pk-guide-card__link { display: flex; flex-direction: column; height: 100%; }
+.pk-guide-card__cover {
+  width: 100%;
+  height: 168px;
+  object-fit: cover;
+  background: #eef0e7;
+}
+.pk-guide-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  flex: 1;
+}
+.pk-guide-card__title {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+.pk-guide-card__text {
+  color: #60685f;
+  font-size: .83rem;
+  line-height: 1.75;
+  flex: 1;
+}
+.pk-guide-card__cta {
+  color: #174f43;
+  font-size: .78rem;
+  font-weight: 700;
+  padding-top: 4px;
+}
+.pk-guides__actions { margin-top: 26px; display: flex; justify-content: center; }
+
+/* ── Comparativa ── */
+.pk-compare__wrap {
+  overflow-x: auto;
+  border: 1px solid #dfe3d9;
+  border-radius: 14px;
+  background: #fff;
+  -webkit-overflow-scrolling: touch;
+}
+.pk-compare__table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: .84rem;
+  text-align: left;
+}
+.pk-compare__table th,
+.pk-compare__table td {
+  padding: 16px 18px;
+  border-bottom: 1px solid #edf0e9;
+  vertical-align: top;
+  line-height: 1.55;
+}
+.pk-compare__table tbody tr:last-child th,
+.pk-compare__table tbody tr:last-child td { border-bottom: 0; }
+.pk-compare__table thead th {
+  font-family: var(--pk-font-display);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: #4a554f;
+  background: #f7f6f2;
+}
+.pk-compare__table tbody th { font-weight: 600; color: var(--pk-ink); }
+.pk-compare__table td { color: #60685f; }
+.pk-compare__table .pk-compare__us {
+  background: #f2f7f4;
+  color: #173f36;
+}
+.pk-compare__table thead .pk-compare__us { color: #174f43; }
+.pk-compare__table td strong { color: #174f43; font-weight: 700; }
+
+@media (max-width: 760px) {
+  .pk-guides__grid { grid-template-columns: 1fr; }
+  .pk-guide-card__cover { height: auto; aspect-ratio: 16 / 8; }
+}

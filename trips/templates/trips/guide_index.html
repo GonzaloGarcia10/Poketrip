@@ -5,21 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ page_title|default:"Guías de viaje: destinos, presupuesto y consejos" }} | PokeTrip</title>
   <meta name="description" content="{{ meta_description }}">
+  <meta name="author" content="PokeTrip">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+  <meta name="theme-color" content="#173f36">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <link rel="alternate" hreflang="es" href="{{ canonical_url }}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PokeTrip">
   <meta property="og:locale" content="es_ES">
   <meta property="og:title" content="Guías de viaje de PokeTrip">
   <meta property="og:description" content="{{ meta_description }}">
-  <meta property="og:url" content="{{ request.build_absolute_uri }}">
-  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/poketrip-social.png' %}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:image" content="{{ site_url }}{% static 'img/poketrip-social.png' %}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Guías de viaje gratuitas de PokeTrip">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Guías de viaje de PokeTrip">
+  <meta name="twitter:description" content="{{ meta_description }}">
+  <meta name="twitter:image" content="{{ site_url }}{% static 'img/poketrip-social.png' %}">
+  <meta name="twitter:image:alt" content="Guías de viaje gratuitas de PokeTrip">
+  <link rel="preload" href="{% static 'fonts/outfit-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/jakarta-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
   <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
   <link rel="stylesheet" href="{% static 'css/global.css' %}">
   <link rel="stylesheet" href="{% static 'css/public_trip.css' %}">
   <link rel="stylesheet" href="{% static 'css/guides.css' %}">
+  {{ ld_json }}
 </head>
 <body class="pt-body">
 
@@ -55,7 +69,7 @@
           <a class="gd-card__link" href="{% url 'guide_detail' guide.slug %}">
             <img class="gd-card__cover" src="{% static guide.cover %}"
                  alt="Ilustración de {{ guide.destination }}" width="400" height="200"
-                 {% if not forloop.first %}loading="lazy"{% endif %}>
+                 decoding="async" {% if not forloop.first %}loading="lazy"{% endif %}>
             <div class="gd-card__body">
               <p class="gd-card__kicker">{{ guide.kicker }}</p>
               <h2 class="gd-card__title">{{ guide.h1 }}</h2>
@@ -81,6 +95,7 @@
     <div class="pt-container pt-footer__inner">
       <p>© {% now "Y" %} PokeTrip · <a href="{% url 'home' %}">poketrip.es</a></p>
       <nav aria-label="Enlaces legales">
+        <a href="{% url 'home' %}">Inicio</a>
         <a href="{% url 'cookie_policy' %}">Cookies</a>
       </nav>
     </div>

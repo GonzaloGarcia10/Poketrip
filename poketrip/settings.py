@@ -133,6 +133,10 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+# Los estáticos con hash del manifest son inmutables: caché de 1 año en el
+# navegador para que las visitas repetidas no vuelvan a descargar CSS, fuentes
+# ni imágenes.
+WHITENOISE_MAX_AGE = 60 * 60 * 24 * 365
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'

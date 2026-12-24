@@ -1548,8 +1548,55 @@ from .guides import GUIDES, get_guide  # noqa: E402
 
 def guides_index(request):
     """Hub de guías: listado de todas las guías de destino."""
+    canonical_url = request.build_absolute_uri(reverse('guides_index'))
+    from django.templatetags.static import static as static_url
+    ld_payload = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'CollectionPage',
+                '@id': canonical_url,
+                'name': 'Guías de viaje de PokeTrip',
+                'description': (
+                    'Guías de viaje prácticas y gratuitas: qué ver, '
+                    'presupuesto, transporte y consejos por destino.'
+                ),
+                'url': canonical_url,
+                'inLanguage': 'es',
+                'isPartOf': {'@type': 'WebSite', 'name': 'PokeTrip',
+                             'url': request.build_absolute_uri(reverse('home'))},
+                'mainEntity': {
+                    '@type': 'ItemList',
+                    'numberOfItems': len(GUIDES),
+                    'itemListElement': [
+                        {
+                            '@type': 'ListItem',
+                            'position': i + 1,
+                            'url': request.build_absolute_uri(
+                                reverse('guide_detail', args=[g['slug']])),
+                            'name': g['h1'],
+                            'image': request.build_absolute_uri(
+                                static_url(g['cover'])),
+                        }
+                        for i, g in enumerate(GUIDES)
+                    ],
+                },
+            },
+            {
+                '@type': 'BreadcrumbList',
+                'itemListElement': [
+                    {'@type': 'ListItem', 'position': 1, 'name': 'PokeTrip',
+                     'item': request.build_absolute_uri(reverse('home'))},
+                    {'@type': 'ListItem', 'position': 2,
+                     'name': 'Guías de viaje', 'item': canonical_url},
+                ],
+            },
+        ],
+    }
     return render(request, 'trips/guide_index.html', {
         'guides': GUIDES,
+        'canonical_url': canonical_url,
+        'ld_json': json_script(ld_payload),
         'meta_description': (
             'Guías de viaje prácticas y gratuitas: qué ver, presupuesto, '
             'transporte y consejos por destino. Planifica mejor tu próximo '
@@ -1589,7 +1636,24 @@ def guide_detail(request, slug):
                 'url': canonical_url,
                 'image': request.build_absolute_uri(
                     static_url(guide['cover'])),
-                'author': {'@type': 'Organization', 'name': 'PokeTrip'},
+                'inLanguage': 'es',
+                'mainEntityOfPage': canonical_url,
+                'author': {'@type': 'Organization', 'name': 'PokeTrip',
+                           'url': request.build_absolute_uri(reverse('home'))},
+                'publisher': {
+                    '@type': 'Organization',
+                    'name': 'PokeTrip',
+                    'logo': {
+                        '@type': 'ImageObject',
+                        'url': request.build_absolute_uri(
+                            static_url('img/poketrip-social.png')),
+                    },
+                },
+                'isPartOf': {
+                    '@type': 'CollectionPage',
+                    'name': 'Guías de viaje de PokeTrip',
+                    'url': request.build_absolute_uri(reverse('guides_index')),
+                },
             },
             {
                 '@type': 'FAQPage',
