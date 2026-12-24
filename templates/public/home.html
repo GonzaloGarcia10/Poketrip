@@ -408,6 +408,16 @@
       <div class="pk-guides__actions">
         <a href="{% url 'guides_index' %}" class="pk-btn pk-btn--ghost">Ver las {{ guide_count }} guías de viaje →</a>
       </div>
+
+      {% if example_trip %}
+      <a class="pk-example-cta" href="{% url 'public_trip' example_trip.public_slug %}">
+        <span class="pk-eyebrow">Viaje público de ejemplo</span>
+        <strong class="pk-example-cta__title">{{ example_trip.title }} · {{ example_trip.destination }}</strong>
+        <span class="pk-example-cta__text">Itinerario día a día, gastos y mapa reales que una persona
+          publicó con su PokeTrip. Ábrelo y comprueba cómo funciona por dentro.</span>
+        <span class="pk-example-cta__go">Ver el viaje de ejemplo →</span>
+      </a>
+      {% endif %}
     </div>
   </section>
 

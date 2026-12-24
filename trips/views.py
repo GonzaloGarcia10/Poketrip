@@ -1546,6 +1546,15 @@ def public_trip(request, slug):
 from .guides import GUIDES, get_guide  # noqa: E402
 
 
+def example_public_trip():
+    """Viaje público para el CTA "mira un viaje de ejemplo" de la landing y
+    del hub de guías: el más reciente marcado como público con slug."""
+    return (Trip.objects.filter(is_public=True)
+            .exclude(public_slug__isnull=True)
+            .order_by('-start_date')
+            .first())
+
+
 def guides_index(request):
     """Hub de guías: listado de todas las guías de destino."""
     canonical_url = request.build_absolute_uri(reverse('guides_index'))
@@ -1595,6 +1604,7 @@ def guides_index(request):
     }
     return render(request, 'trips/guide_index.html', {
         'guides': GUIDES,
+        'example_trip': example_public_trip(),
         'canonical_url': canonical_url,
         'ld_json': json_script(ld_payload),
         'meta_description': (

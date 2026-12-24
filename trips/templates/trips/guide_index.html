@@ -62,6 +62,17 @@
       </div>
     </section>
 
+    {% if example_trip %}
+    <section class="gd-example pt-container">
+      <a class="gd-example__link" href="{% url 'public_trip' example_trip.public_slug %}">
+        <span class="gd-example__kicker">Viaje público de ejemplo</span>
+        <strong class="gd-example__title">{{ example_trip.title }} · {{ example_trip.destination }}</strong>
+        <span class="gd-example__text">Itinerario, gastos y mapa reales que una persona publicó con su
+          PokeTrip. Ábrelo y míralo por dentro →</span>
+      </a>
+    </section>
+    {% endif %}
+
     <section class="gd-list">
       <div class="pt-container gd-grid">
         {% for guide in guides %}

@@ -176,3 +176,35 @@ class SeedPublicTripTests(PoketripTestCase):
         trip.refresh_from_db()
         self.assertFalse(trip.is_public)
         self.assertFalse(trip.public_slug)
+
+class ExampleCTAInLandingAndHubTests(PoketripTestCase):
+    """La landing y el hub de guías promocionan el viaje público más
+    reciente: si no hay ninguno, el bloque no debe aparecer."""
+
+    def _publish(self):
+        self.owner = self.make_user('owner_cta')
+        self.trip = self.make_trip(
+            self.owner, title='Tokio 2027', destination='Tokio, Japón')
+        self.trip.public_slug = self.trip.build_public_slug()
+        self.trip.is_public = True
+        self.trip.save()
+
+    def test_landing_muestra_viaje_ejemplo_si_hay_publico(self):
+        self._publish()
+        body = self.client.get(reverse('home')).content.decode()
+        self.assertIn(f'/viaje/{self.trip.public_slug}/', body)
+        self.assertIn('Viaje público de ejemplo', body)
+
+    def test_landing_oculta_cta_sin_viaje_publico(self):
+        self.make_user('owner_cta')
+        body = self.client.get(reverse('home')).content.decode()
+        self.assertNotIn('pk-example-cta', body)
+
+    def test_hub_guias_muestra_viaje_ejemplo_si_hay_publico(self):
+        self._publish()
+        body = self.client.get(reverse('guides_index')).content.decode()
+        self.assertIn(f'/viaje/{self.trip.public_slug}/', body)
+
+    def test_hub_guias_oculta_cta_sin_viaje_publico(self):
+        body = self.client.get(reverse('guides_index')).content.decode()
+        self.assertNotIn('gd-example', body)

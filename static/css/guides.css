@@ -336,3 +336,27 @@
 @media (prefers-reduced-motion: reduce) {
     .gd-card { transition: none; }
 }
+/* ── Banner "viaje público de ejemplo" (hub de guías) ── */
+.gd-example { padding: 18px 0 4px; }
+.gd-example__link {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 22px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  text-decoration: none;
+  color: var(--black);
+  transition: border-color 0.15s, background 0.15s;
+}
+.gd-example__link:hover { border-color: var(--teal); background: var(--teal-soft, rgba(15,118,110,0.04)); }
+.gd-example__kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.gd-example__title { font-size: 1.05rem; font-weight: 800; }
+.gd-example__text { font-size: 0.88rem; color: var(--gray-600); line-height: 1.5; }

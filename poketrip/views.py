@@ -7,9 +7,11 @@ def home(request):
     if request.user.is_authenticated:
         return redirect('dashboard')
     from trips.guides import GUIDES
+    from trips.views import example_public_trip
     return render(request, 'public/home.html', {
         'featured_guides': GUIDES[:3],
         'guide_count': len(GUIDES),
+        'example_trip': example_public_trip(),
     })
 
 
