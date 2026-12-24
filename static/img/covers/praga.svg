@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-label="Ilustración de Praga: castillo en la colina y torres del puente">
+  <defs>
+    <linearGradient id="s" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f6f4f0"/>
+      <stop offset="1" stop-color="#fce9b4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="300" fill="url(#s)"/>
+  <circle cx="688" cy="66" r="28" fill="#f5c542" opacity=".9"/>
+  <path d="M60 252 L170 168 H330 L440 252 Z" fill="#115e59"/>
+  <g fill="#134e4a">
+    <rect x="196" y="112" width="26" height="58"/>
+    <rect x="240" y="96" width="30" height="74"/>
+    <rect x="292" y="120" width="24" height="50"/>
+  </g>
+  <g fill="#1c1917">
+    <path d="M192 112 L209 86 L226 112 Z"/>
+    <path d="M236 96 L255 66 L274 96 Z"/>
+    <path d="M288 120 L304 98 L320 120 Z"/>
+  </g>
+  <g fill="#134e4a">
+    <rect x="540" y="140" width="30" height="100"/>
+    <rect x="640" y="152" width="26" height="88"/>
+  </g>
+  <g fill="#1c1917">
+    <path d="M534 140 L555 106 L576 140 Z"/>
+    <path d="M634 152 L653 122 L672 152 Z"/>
+  </g>
+  <rect x="500" y="234" width="220" height="10" fill="#1c1917" opacity=".9"/>
+  <g stroke="#1c1917" stroke-width="6" fill="none" opacity=".8">
+    <path d="M520 244 q22 26 44 0 M586 244 q22 26 44 0 M652 244 q22 26 44 0"/>
+  </g>
+  <rect y="262" width="800" height="38" fill="#0f766e" opacity=".16"/>
+</svg>

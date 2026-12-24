@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-label="Ilustración de Marrakech: minarete Koutoubia y palmera">
+  <defs>
+    <linearGradient id="s" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f6f4f0"/>
+      <stop offset="1" stop-color="#fce9b4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="300" fill="url(#s)"/>
+  <circle cx="662" cy="72" r="32" fill="#f5c542" opacity=".9"/>
+  <g fill="#115e59">
+    <rect x="356" y="96" width="60" height="156"/>
+    <rect x="370" y="64" width="32" height="34"/>
+    <path d="M370 64 q16 -18 32 0 Z"/>
+  </g>
+  <g fill="#f8ecd2">
+    <path d="M374 130 q12 -18 24 0 v30 h-24 Z"/>
+    <path d="M374 186 q12 -18 24 0 v30 h-24 Z"/>
+  </g>
+  <rect x="352" y="238" width="200" height="14" fill="#134e4a" opacity=".85"/>
+  <g stroke="#1c1917" stroke-width="7" fill="none" stroke-linecap="round">
+    <path d="M170 252 q8 -54 -4 -84"/>
+    <path d="M166 168 q-30 -10 -46 8"/>
+    <path d="M166 168 q30 -12 48 6"/>
+    <path d="M166 168 q-10 -26 6 -40"/>
+    <path d="M166 168 q20 -22 40 -14"/>
+  </g>
+  <g fill="#134e4a" opacity=".85">
+    <rect x="560" y="196" width="52" height="56"/>
+    <rect x="620" y="210" width="44" height="42"/>
+  </g>
+  <rect y="262" width="800" height="38" fill="#0f766e" opacity=".16"/>
+</svg>

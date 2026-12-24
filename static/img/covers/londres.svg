@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-label="Ilustración de Londres: Big Ben y ómnibus ámbar">
+  <defs>
+    <linearGradient id="s" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f6f4f0"/>
+      <stop offset="1" stop-color="#fce9b4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="300" fill="url(#s)"/>
+  <circle cx="128" cy="72" r="28" fill="#f5c542" opacity=".9"/>
+  <g fill="#134e4a">
+    <rect x="360" y="92" width="46" height="160"/>
+  </g>
+  <path d="M356 92 L383 50 L410 92 Z" fill="#1c1917"/>
+  <circle cx="383" cy="126" r="15" fill="#f6f4f0"/>
+  <g stroke="#1c1917" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M383 126 L383 116 M383 126 L391 130"/>
+  </g>
+  <g fill="#f6f4f0" opacity=".85">
+    <rect x="370" y="158" width="10" height="14"/>
+    <rect x="386" y="158" width="10" height="14"/>
+    <rect x="370" y="188" width="10" height="14"/>
+    <rect x="386" y="188" width="10" height="14"/>
+  </g>
+  <rect x="520" y="188" width="150" height="60" rx="12" fill="#f5c542"/>
+  <g fill="#f6f4f0">
+    <rect x="534" y="200" width="26" height="16" rx="3"/>
+    <rect x="570" y="200" width="26" height="16" rx="3"/>
+    <rect x="606" y="200" width="26" height="16" rx="3"/>
+    <rect x="642" y="200" width="18" height="16" rx="3"/>
+  </g>
+  <circle cx="552" cy="252" r="9" fill="#1c1917"/>
+  <circle cx="640" cy="252" r="9" fill="#1c1917"/>
+  <rect y="262" width="800" height="38" fill="#0f766e" opacity=".16"/>
+</svg>

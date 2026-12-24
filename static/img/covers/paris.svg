@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-label="Ilustración de París: torre Eiffel y tejados parisinos">
+  <defs>
+    <linearGradient id="s" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f6f4f0"/>
+      <stop offset="1" stop-color="#fce9b4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="300" fill="url(#s)"/>
+  <circle cx="118" cy="72" r="30" fill="#f5c542" opacity=".9"/>
+  <g stroke="#1c1917" stroke-width="7" fill="none" stroke-linecap="round">
+    <path d="M540 252 C566 190 588 138 600 92"/>
+    <path d="M700 252 C674 190 652 138 640 92"/>
+    <path d="M556 210 H684"/>
+    <path d="M572 164 H668"/>
+    <path d="M586 122 H654"/>
+  </g>
+  <path d="M616 92 L620 56 L624 92 Z" fill="#1c1917"/>
+  <g fill="#134e4a" opacity=".85">
+    <rect x="90" y="196" width="52" height="56"/>
+    <rect x="150" y="182" width="44" height="70"/>
+    <rect x="202" y="200" width="58" height="52"/>
+    <rect x="268" y="188" width="46" height="64"/>
+  </g>
+  <g fill="#f6f4f0">
+    <rect x="102" y="208" width="12" height="16"/>
+    <rect x="162" y="194" width="10" height="14"/>
+    <rect x="216" y="212" width="12" height="14"/>
+    <rect x="280" y="200" width="10" height="14"/>
+  </g>
+  <rect y="262" width="800" height="38" fill="#0f766e" opacity=".16"/>
+</svg>

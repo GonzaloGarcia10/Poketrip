@@ -1,12 +1,52 @@
 """Tests de las guías de destino públicas (/guias/) y de error 404/500."""
+import os
 from datetime import date
 
+from django.conf import settings
 from django.template.loader import get_template, render_to_string
-from django.test import RequestFactory, override_settings
+from django.test import RequestFactory, SimpleTestCase, override_settings
 from django.urls import reverse
 
 from tests.base import PoketripTestCase
-from trips.guides import GUIDES, get_guide
+from trips.guides import GUIDES, GUIDES_BY_SLUG, get_guide
+
+
+class GuidesDataIntegrityTests(SimpleTestCase):
+    """Los datos editoriales deben mantenerse coherentes: los slugs de
+    related existe, las portadas están en disco y las metas cumplen los
+    límites de longitud que renderiza Google."""
+
+    REQUIRED_KEYS = (
+        'slug', 'cover', 'meta_title', 'meta_description', 'h1', 'kicker',
+        'destination', 'intro', 'sections', 'faq', 'related',
+        'example_trip_slug',
+    )
+
+    def test_related_apunta_a_guias_existentes(self):
+        for guide in GUIDES:
+            for slug in guide['related']:
+                self.assertIn(slug, GUIDES_BY_SLUG, f"{guide['slug']} → {slug}")
+                self.assertNotEqual(slug, guide['slug'])
+
+    def test_covers_existen_en_disc(self):
+        for guide in GUIDES:
+            path = os.path.join(settings.BASE_DIR, 'static', guide['cover'])
+            self.assertTrue(os.path.exists(path), guide['cover'])
+
+    def test_campos_completos_y_meta_dentro_de_limites(self):
+        for guide in GUIDES:
+            for key in self.REQUIRED_KEYS:
+                self.assertIn(key, guide, guide['slug'])
+            self.assertLessEqual(len(guide['meta_title']), 75, guide['slug'])
+            self.assertLessEqual(
+                len(guide['meta_description']), 170, guide['slug'])
+            self.assertGreaterEqual(len(guide['faq']), 3, guide['slug'])
+            self.assertGreaterEqual(len(guide['sections']), 4, guide['slug'])
+            self.assertTrue(guide['intro'], guide['slug'])
+
+    def test_slugs_unicos(self):
+        slugs = [guide['slug'] for guide in GUIDES]
+        self.assertEqual(len(slugs), len(set(slugs)))
 
 
 class GuidesTests(PoketripTestCase):

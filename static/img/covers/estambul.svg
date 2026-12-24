@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-label="Ilustración de Estambul: cúpula e minaretes de mezquita">
+  <defs>
+    <linearGradient id="s" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f6f4f0"/>
+      <stop offset="1" stop-color="#fce9b4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="300" fill="url(#s)"/>
+  <circle cx="672" cy="70" r="28" fill="#f5c542" opacity=".9"/>
+  <g fill="#115e59">
+    <path d="M300 200 a74 74 0 0 1 148 0 Z"/>
+    <rect x="290" y="200" width="168" height="52"/>
+    <path d="M232 226 a30 30 0 0 1 60 0 Z"/>
+    <path d="M456 226 a30 30 0 0 1 60 0 Z"/>
+  </g>
+  <g fill="#134e4a">
+    <rect x="212" y="96" width="14" height="156"/>
+    <rect x="524" y="96" width="14" height="156"/>
+    <rect x="252" y="140" width="12" height="112"/>
+    <rect x="486" y="140" width="12" height="112"/>
+  </g>
+  <g fill="#1c1917">
+    <path d="M212 96 L219 70 L226 96 Z"/>
+    <path d="M524 96 L531 70 L538 96 Z"/>
+    <path d="M252 140 L258 118 L264 140 Z"/>
+    <path d="M486 140 L492 118 L498 140 Z"/>
+  </g>
+  <circle cx="374" cy="112" r="9" fill="#f5c542"/>
+  <circle cx="378" cy="109" r="7" fill="#f6f4f0"/>
+  <g stroke="#1c1917" stroke-width="4" fill="none" opacity=".7" stroke-linecap="round">
+    <path d="M110 84 q9 -9 18 0 q9 -9 18 0"/>
+    <path d="M150 110 q7 -7 14 0 q7 -7 14 0"/>
+  </g>
+  <rect y="262" width="800" height="38" fill="#0f766e" opacity=".16"/>
+</svg>

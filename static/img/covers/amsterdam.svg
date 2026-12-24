@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-label="Ilustración de Ámsterdam: casas de canal con frontones y puente">
+  <defs>
+    <linearGradient id="s" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f6f4f0"/>
+      <stop offset="1" stop-color="#fce9b4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="300" fill="url(#s)"/>
+  <circle cx="120" cy="70" r="28" fill="#f5c542" opacity=".9"/>
+  <g fill="#134e4a" opacity=".9">
+    <path d="M150 252 V150 l24 -26 24 26 V252 Z"/>
+    <path d="M206 252 V156 q22 -30 44 0 V252 Z"/>
+    <path d="M258 252 V150 l22 -24 22 24 V252 Z"/>
+    <path d="M310 252 V158 q20 -28 40 0 V252 Z"/>
+    <path d="M358 252 V150 l22 -24 22 24 V252 Z"/>
+  </g>
+  <g fill="#f6f4f0">
+    <rect x="164" y="166" width="10" height="14"/>
+    <rect x="180" y="166" width="10" height="14"/>
+    <rect x="218" y="172" width="10" height="14"/>
+    <rect x="232" y="172" width="10" height="14"/>
+    <rect x="270" y="166" width="10" height="14"/>
+    <rect x="286" y="166" width="10" height="14"/>
+    <rect x="320" y="174" width="10" height="14"/>
+    <rect x="334" y="174" width="10" height="14"/>
+    <rect x="370" y="166" width="10" height="14"/>
+    <rect x="386" y="166" width="10" height="14"/>
+  </g>
+  <path d="M470 252 q55 -64 110 0" stroke="#1c1917" stroke-width="8" fill="none"/>
+  <rect x="452" y="248" width="146" height="10" fill="#1c1917" opacity=".9"/>
+  <path d="M640 236 h96 l-16 18 h-64 Z" fill="#134e4a"/>
+  <rect y="262" width="800" height="38" fill="#0f766e" opacity=".16"/>
+</svg>
