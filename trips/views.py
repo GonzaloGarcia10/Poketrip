@@ -29,6 +29,7 @@ def _ld_script(payload):
 from .models import Trip, TripMembership, Document, Expense, ItineraryItem, TripDay, Reservation, AIGeneration
 from .forms import TripForm, DocumentForm, ExpenseForm, ReservationForm, InviteForm
 from .geocoding import refresh_item_geo
+from poketrip.cache import cache_public_html
 
 
 def _build_trip_summary(trip, *, expenses=None, reservations=None, documents=None, members=None):
@@ -1457,6 +1458,9 @@ def api_ia_add_trip_data(request, trip_pk):
 # nombres de usuario ni localizadores de reserva.
 # ─────────────────────────────────────────────────────────────────────────────
 
+# TTL corto: el propietario puede editar el viaje y los cambios se reflejan
+# como mucho en 2 minutos (además, ?cache=1 fuerza la versión fresca).
+@cache_public_html(ttl=120)
 def public_trip(request, slug):
     trip = get_object_or_404(Trip.objects.filter(is_public=True), public_slug=slug)
 
@@ -1571,6 +1575,7 @@ def example_public_trip():
             .first())
 
 
+@cache_public_html(ttl=3600)
 def guides_index(request):
     """Hub de guías: listado de todas las guías de destino."""
     canonical_url = request.build_absolute_uri(reverse('guides_index'))
@@ -1631,6 +1636,7 @@ def guides_index(request):
     })
 
 
+@cache_public_html(ttl=3600)
 def guide_detail(request, slug):
     guide = get_guide(slug)
     if guide is None:

@@ -54,6 +54,9 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
+    # Compresión gzip del HTML (los estáticos ya los comprime WhiteNoise):
+    # las páginas públicas bajan de ~60 KB a ~12 KB transferidos.
+    'django.middleware.gzip.GZipMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -140,6 +143,21 @@ WHITENOISE_MAX_AGE = 60 * 60 * 24 * 365
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+# Caché en memoria por worker para las páginas públicas (home, guías y
+# viajes públicos): evita re-renderizar contenido estático en cada visita.
+# Con varios workers de gunicorn cada uno tiene su caché; es aceptable
+# porque el contenido cacheado es idéntico entre workers.
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+        'LOCATION': 'poketrip-public-pages',
+        'TIMEOUT': 300,
+    }
+}
+# Flag maestro de la caché de páginas públicas; los tests la desactivan
+# (ver tests/base.py) para no arrastrar estado entre casos.
+CACHE_PUBLIC_PAGES = True
 
 LOGIN_URL = '/accounts/login/'
 LOGIN_REDIRECT_URL = '/trips/dashboard/'

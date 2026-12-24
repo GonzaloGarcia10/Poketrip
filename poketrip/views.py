@@ -2,7 +2,10 @@ from django.http import HttpResponse
 from django.shortcuts import redirect, render
 from django.template.loader import render_to_string
 
+from poketrip.cache import cache_public_html
 
+
+@cache_public_html(ttl=300)
 def home(request):
     if request.user.is_authenticated:
         return redirect('dashboard')

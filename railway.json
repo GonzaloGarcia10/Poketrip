@@ -4,7 +4,7 @@
     "builder": "NIXPACKS"
   },
   "deploy": {
-    "startCommand": "sh -c 'python manage.py migrate --noinput && python manage.py collectstatic --noinput && python manage.py seed_demo --user demo_poketrip; (python manage.py geocode_itinerary 2>&1 | sed \"s/^/[geocode] /\") & exec gunicorn poketrip.wsgi:application --bind 0.0.0.0:${PORT:-8000} --workers ${WEB_CONCURRENCY:-3} --log-file -'",
+    "startCommand": "sh -c 'python manage.py migrate --noinput && python manage.py collectstatic --noinput && python manage.py seed_demo --user demo_poketrip; (python manage.py geocode_itinerary 2>&1 | sed \"s/^/[geocode] /\") & exec gunicorn poketrip.wsgi:application --bind 0.0.0.0:${PORT:-8000} --workers ${WEB_CONCURRENCY:-3} --worker-class gthread --threads 4 --timeout 60 --log-file -'",
     "healthcheckPath": "/accounts/login/",
     "healthcheckTimeout": 120,
     "restartPolicyType": "ON_FAILURE",
