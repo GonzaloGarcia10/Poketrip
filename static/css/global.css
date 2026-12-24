@@ -2777,3 +2777,11 @@ img { display: block; max-width: 100%; }
     .share-actions form, .share-actions .btn-secondary { width: 100%; }
     .share-actions .btn-secondary { text-align: center; }
 }
+
+/* ── Fix de layout: sin scroll horizontal fantasma en pantallas pequeñas.
+   main es un contenedor flex y .page-content hereda el min-content de sus
+   hijos (pestañas del viaje con nowrap, cabeceras)… lo ensanchaba más allá
+   del viewport. Este guard ancla el ancho al 100% sin tocar la estética. */
+.main-content { min-width: 0; }
+.page-content { min-width: 0; }
+.main-content > .page-content { width: 100%; }
