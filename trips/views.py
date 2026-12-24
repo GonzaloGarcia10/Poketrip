@@ -5,10 +5,26 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db.models import Q, Sum, Count
 from django.http import JsonResponse, StreamingHttpResponse, Http404
-from django.utils.html import json_script
+from django.utils.safestring import mark_safe
 from django.views.decorators.http import require_POST
 import os
 import json
+
+
+def _ld_script(payload):
+    """JSON-LD como <script type="application/ld+json">.
+
+    ``json_script`` de Django emite ``type="application/json"``, que Google
+    ignora para datos estructurados: las guías y viajes públicos perdían
+    Article/FAQPage/BreadcrumbList. Aquí el tipo correcto, con el mismo
+    escapado que usa json_script para evitar cerrar la etiqueta antes de
+    tiempo con datos de usuario.
+    """
+    data = (json.dumps(payload, ensure_ascii=False)
+            .replace('<', '\\u003C')
+            .replace('>', '\\u003E')
+            .replace('&', '\\u0026'))
+    return mark_safe(f'<script type="application/ld+json">{data}</script>')
 
 from .models import Trip, TripMembership, Document, Expense, ItineraryItem, TripDay, Reservation, AIGeneration
 from .forms import TripForm, DocumentForm, ExpenseForm, ReservationForm, InviteForm
@@ -1535,7 +1551,7 @@ def public_trip(request, slug):
         'reservations': reservations,
         'meta_description': meta_description,
         'canonical_url': canonical_url,
-        'ld_json': json_script(ld_payload),
+        'ld_json': _ld_script(ld_payload),
     })
 
 
@@ -1606,7 +1622,7 @@ def guides_index(request):
         'guides': GUIDES,
         'example_trip': example_public_trip(),
         'canonical_url': canonical_url,
-        'ld_json': json_script(ld_payload),
+        'ld_json': _ld_script(ld_payload),
         'meta_description': (
             'Guías de viaje prácticas y gratuitas: qué ver, presupuesto, '
             'transporte y consejos por destino. Planifica mejor tu próximo '
@@ -1698,5 +1714,5 @@ def guide_detail(request, slug):
         'related': related,
         'meta_description': guide['meta_description'],
         'canonical_url': canonical_url,
-        'ld_json': json_script(ld_payload),
+        'ld_json': _ld_script(ld_payload),
     })

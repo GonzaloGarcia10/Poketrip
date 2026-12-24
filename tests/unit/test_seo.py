@@ -1,5 +1,6 @@
 """Tests del SEO técnico: robots.txt, sitemap.xml y meta robots."""
 from django.test import override_settings
+from django.urls import reverse
 
 from tests.base import PoketripTestCase
 
@@ -60,3 +61,54 @@ class RobotsSitemapTests(PoketripTestCase):
         self.assertIn('<urlset', body)
         self.assertIn('<loc>https://poketrip.es/</loc>', body)
         self.assertIn('<loc>https://poketrip.es/politica-de-cookies/</loc>', body)
+
+
+class JsonLdEmitidoTests(PoketripTestCase):
+    """El JSON-LD de guías y viajes públicos debe emitirse con el tipo
+    application/ld+json: con application/json (json_script de Django) Google
+    ignora los datos estructurados y perdemos los rich results."""
+
+    def test_guia_detalle_emite_ld_json(self):
+        response = self.client.get('/guias/que-hacer-en-tokio/')
+        body = response.content.decode()
+        self.assertIn('<script type="application/ld+json">', body)
+        for kind in ('Article', 'FAQPage', 'BreadcrumbList'):
+            self.assertIn(f'"@type": "{kind}"', body)
+
+    def test_hub_guias_emite_ld_json(self):
+        body = self.client.get('/guias/').content.decode()
+        self.assertIn('<script type="application/ld+json">', body)
+        self.assertIn('"@type": "CollectionPage"', body)
+
+    def _publicar(self):
+        from datetime import date
+        from trips.models import Trip
+        owner = self.make_user('owner_ld')
+        trip = self.make_trip(
+            owner, title='Tokio 2027', destination='Tokio, Japón',
+            start=date(2027, 4, 5), end=date(2027, 4, 8))
+        trip.public_slug = trip.build_public_slug()
+        trip.is_public = True
+        trip.save()
+        return trip
+
+    def test_viaje_publico_emite_ld_json(self):
+        trip = self._publicar()
+        body = self.client.get(
+            reverse('public_trip', args=[trip.public_slug])).content.decode()
+        self.assertIn('<script type="application/ld+json">', body)
+
+    def test_ld_json_escapa_cierre_de_script(self):
+        # Un título malicioso no debe poder cerrar la etiqueta JSON-LD.
+        from datetime import date
+        owner = self.make_user('owner_ld2')
+        trip = self.make_trip(
+            owner, title='</script><img src=x onerror=alert(1)>',
+            destination='X')
+        trip.public_slug = trip.build_public_slug()
+        trip.is_public = True
+        trip.save()
+        body = self.client.get(
+            reverse('public_trip', args=[trip.public_slug])).content.decode()
+        self.assertEqual(body.count('<script type="application/ld+json">'), 1)
+        self.assertNotIn('<img src=x', body)
